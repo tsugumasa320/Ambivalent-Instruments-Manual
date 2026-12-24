@@ -1,0 +1,88 @@
+model: Grainer
+name: Grainer
+tagline:
+  en: "Cuts the last 6 seconds of sound into tiny grains and layers them into clouds and textures"
+  ja: "直前 6 秒の音を細かい粒に切り、重ね直して雲のような響きを作るエフェクト"
+labels:
+  Grain Length: size
+  Density: dens
+  Stereo Spread: stereo
+  Pitch Quantize: quant
+  Window Shape: window
+  Position: position
+  Pitch: pitch
+  Pitch Random: "rand ⇅"
+  Position Random: "rand ⇄"
+  Audio input gain: in gain
+  Dry/Wet: wet
+  Reverb Amount: reverb
+  Freeze On: freeze!
+  Reverse On: rev
+# at: 引き出し線の調整用。線がパネルの文字やほかのスライダーを横切らないように、線の先と記号の高さを決める
+# x が -300 / 600 の点は画面の外にあり、見えない（記号の高さだけを動かす）
+controls:
+  A: {params: [Window Shape], at: [[53, 31, 2, 2], [600, 22]], side: left}
+  B: {params: [Position], at: [[53, 56, 2, 2], [600, 47]], side: left}
+  C: {params: [Pitch]}
+  D: {params: [Reverse On]}
+  E: {params: [Pitch Random]}
+  F: {params: [Position Random]}
+  G: {params: [Freeze On]}
+  H: {at: [[117.5, 67.3, 71, 19], [-300, 49]], side: right}
+  I: {params: [Grain Length], at: [[600, 115]], side: left}
+  J: {params: [Density], at: [[103.5, 88, 2, 2], [-300, 8]], side: right}
+  K: {params: [Stereo Spread], at: [[129, 205, 2, 2], [-300, 264]], side: right}
+  L: {params: [Pitch Quantize]}
+  M: {params: [Audio input gain]}
+  N: {params: [Dry/Wet], at: [[98, 229.5, 2, 2], [-300, 204]], side: right}
+  O: {params: [Reverb Amount]}
+jacks:
+  1: {in: [Pitch CV (1V/oct)]}
+  2: {in: [Window Shape CV]}
+  3: {in: [Position CV]}
+  4: {in: [Grain Length CV]}
+  5: {in: [Density CV]}
+  6: {in: [Stereo Spread CV]}
+  7: {in: [Audio Input L, Audio Input R]}
+  8: {in: [Dry/Wet CV]}
+  9: {in: [Reverb CV]}
+  10: {out: [Audio Output L, Audio Output R]}
+patches:
+  # 箱を下げ、ケーブルが端子の下を通るようにする。出力は R を上にすると交差しない
+  basic:
+    y: 345
+    columns:
+      - {id: src, label: {en: Synth, ja: シンセ}}
+      - {id: gr, slug: grainer}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [R, L]}
+    cables:
+      - [src, gr.in.Audio Input L]
+      - [gr.out.Audio Output L, out.L]
+      - [gr.out.Audio Output R, out.R]
+scenes:
+  # パネル図の画面にも波形と粒を出すため、初期値のまま音を入れて撮る
+  default: &sig
+    inputs: {Audio Input L: {type: decay, freq: 1.5, len: 0.18, duty: 220, amp: 5}}
+    run: 7.5
+    captureFrom: 6.2
+    capture: true
+  frozen:
+    <<: *sig
+    params: {Grain Length: 810, Density: 75, Stereo Spread: 0.9, Dry/Wet: 1, Reverb Amount: 0.5}
+    also: {freeze!: {en: press last, ja: 最後に押す}}
+  octaves:
+    <<: *sig
+    params: {Pitch: 0.5, Pitch Random: 1.2, Grain Length: 430, Reverb Amount: 0.45}
+  stutter:
+    <<: *sig
+    params: {Grain Length: 145, Density: 12, Position Random: 0.05, Window Shape: -0.6, Dry/Wet: 0.65, Stereo Spread: 1}
+  # 図の測定用。sine = 一定の音を入れ、粒の長さと数だけを変える
+  m-s0d0: &m
+    params: &p {Grain Length: 97.5, Density: 5, Pitch Random: 0, Stereo Spread: 0, Dry/Wet: 1}
+    inputs: {Audio Input L: {type: sine, freq: 300, amp: 2.5}}
+    run: 11
+    captureFrom: 7
+    capture: true
+  m-s0d1: {<<: *m, params: {<<: *p, Density: 80}}
+  m-s1d0: {<<: *m, params: {<<: *p, Grain Length: 810}}
+  m-s1d1: {<<: *m, params: {<<: *p, Grain Length: 810, Density: 80}}

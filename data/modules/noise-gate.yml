@@ -1,0 +1,79 @@
+model: NoiseGate
+name: Noise Gate
+tagline:
+  en: "Silences a sound while it is quiet: remove hiss, chop a pad into rhythm, make room for the kick"
+  ja: "小さい音だけを消すエフェクト。雑音を消す、音をリズムに刻む、キックの間だけベースを下げる"
+labels: {Threshold: thresh, Floor (gain when closed): floor, Attack: attack, Hold: hold, Release: release}
+controls:
+  A: {at: [[45, 51, 64, 32]], side: left}
+  B: {params: [Threshold]}
+  C: {at: [[13.287, 136.417, 12, 12]], side: left}
+  D: {params: [Floor (gain when closed)]}
+  E: {params: [Attack]}
+  F: {params: [Hold], side: left}
+  G: {params: [Release]}
+jacks:
+  1: {in: [Threshold CV]}
+  2: {in: [Sidechain]}
+  3: {out: [Envelope (0-10 V)]}
+  4: {in: [Left, Right]}
+  5: {out: [Open (10 V while above threshold)]}
+  6: {out: [Left, Right]}
+patches:
+  basic:
+    columns:
+      - - {id: drum, label: {en: Drum, ja: ドラム}, ports: [out]}
+        - {id: noise, label: {en: Quiet noise, ja: 小さなノイズ}, ports: [out]}
+      - {id: mix, label: {en: Mixer, ja: ミキサー}, ports: [in 1, in 2, out]}
+      - {id: ng, slug: noise-gate}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [drum.out, mix.in 1]
+      - [noise.out, mix.in 2]
+      - [mix.out, ng.in.Left]
+      - [ng.out.Left, out.L]
+      - [ng.out.Right, out.R]
+  duck:
+    columns:
+      - - {id: kick, label: {en: Kick, ja: キック}, ports: [out]}
+        - {id: bass, label: {en: Bass, ja: ベース}, ports: [out]}
+      - {id: ng, slug: noise-gate, scene: duck}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [kick.out, ng.in.Sidechain]
+      - [bass.out, ng.in.Left]
+      - [ng.out.Left, out.L]
+      - [ng.out.Right, out.R]
+scenes:
+  clean:
+    params: {Threshold: -35, Floor (gain when closed): -20}
+    inputs: &hiss   # 左に打音、右に小さな雑音。大きいほうで開閉する
+      Left: {type: noisedecay, freq: 2, len: 0.06, amp: 4}
+      Right: {type: noise, amp: 0.012}
+    run: 2.4
+    capture: true
+  chop:
+    params: {Hold: 0, Release: 4.906891}
+    inputs: {Left: {type: saw, freq: 110, amp: 5}, Sidechain: {type: gate, freq: 8, duty: 0.4, amp: 10}}
+    run: 2.4
+    capture: true
+  duck:
+    data: {duck: true}
+    also: {Mode: Duck}
+    params: {Threshold: -12, Floor (gain when closed): -12, Release: 7.643856}
+    inputs: {Left: {type: saw, freq: 55, amp: 5}, Sidechain: {type: decay, freq: 2, len: 0.08, duty: 55, amp: 5}}
+    run: 2.4
+    capture: true
+  # 図の測定用
+  m-screen: {params: {Threshold: -40}, inputs: *hiss, run: 2.02, capture: true}
+  m-times:   # 一定の電圧を入れると、出力がそのまま音量の動きになる
+    params: {Threshold: -12, Attack: 5.322, Hold: 6.644, Release: 7.966, Floor (gain when closed): -12}
+    inputs: {Left: {type: const, amp: 5}, Sidechain: {type: noisedecay, freq: 0, start: 0.1, len: 0.12, amp: 5}}
+    run: 0.8
+    capture: true
+  m-gate: &g
+    params: {Threshold: -12}
+    inputs: {Left: {type: tri, freq: 60, amp: 5}, Sidechain: {type: decay, freq: 2, len: 0.05, duty: 55, amp: 5, start: 0.1}}
+    run: 1.1
+    capture: true
+  m-duck: {<<: *g, data: {duck: true}, params: {Threshold: -12, Floor (gain when closed): -12, Release: 7.643856}}

@@ -1,0 +1,69 @@
+model: Cheby
+name: Cheby
+tagline:
+  en: "Adds overtones one by one: eight sliders build a new tone from a simple wave"
+  ja: "単純な音に倍音を 1 本ずつ足して、新しい音色を作るエフェクト"
+labels: {Dry/Wet: drywet}
+controls:
+  A: {params: [H1, H2, H3, H4, H5, H6, H7, H8]}
+  B: {params: [Dry/Wet]}
+jacks:
+  1: {in: [Left audio, Right audio]}
+  2: {out: [Left audio, Right audio]}
+patches:
+  basic:
+    y: 300   # ジャックの高さに寄せ、ケーブルが隣の端子に重ならないようにする
+    columns:
+      - {id: vco, label: {en: Oscillator, ja: 発振器}, ports: [SIN]}
+      - {id: ch, slug: cheby}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [vco.SIN, ch.in.Left audio]
+      - [ch.out.Left audio, out.L]
+      - [ch.out.Right audio, out.R]
+  pluck:
+    y: 285
+    columns:
+      - {id: key, label: {en: Keyboard, ja: 鍵盤（MIDI）}, ports: [V/OCT, GATE]}
+      - - {id: vco, label: {en: Oscillator, ja: 発振器}, ports: [V/OCT, SIN]}
+        - {id: env, label: {en: Envelope, ja: エンベロープ}, ports: [GATE, ENV]}
+      - {id: vca, label: {en: Volume (VCA), ja: 音量（VCA）}, ports: [IN, CV, OUT]}
+      - {id: ch, slug: cheby, scene: pluck}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [key.V/OCT, vco.V/OCT, cv]
+      - [key.GATE, env.GATE, gate]
+      - [vco.SIN, vca.IN]
+      - [env.ENV, vca.CV, cv]
+      - [vca.OUT, ch.in.Left audio]
+      - [ch.out.Left audio, out.L]
+      - [ch.out.Right audio, out.R]
+scenes:
+  # 値 v の表示は 60v−60 dB
+  organ:
+    params: &organ {Dry/Wet: 1, H1: 0.8667, H2: 0.8333, H3: 0.7333, H4: 0.6667}
+  reed:
+    params: &reed {Dry/Wet: 1, H1: 0.9, H3: 0.8333, H5: 0.7333}
+  pluck:
+    params: &pluck {Dry/Wet: 1, H1: 0.8667, H3: 0.7667, H5: 0.7667, H7: 0.7667}
+  # 図の測定用
+  m-h1: &m
+    params: {Dry/Wet: 1}
+    inputs: {Left audio: {type: sine, freq: 220.5, amp: 5}}
+    run: 0.6
+    captureFrom: 0.1
+    capture: true
+  m-h2: {<<: *m, params: {Dry/Wet: 1, H1: 0, H2: 1}}
+  m-h3: {<<: *m, params: {Dry/Wet: 1, H1: 0, H3: 1}}
+  m-h4: {<<: *m, params: {Dry/Wet: 1, H1: 0, H4: 1}}
+  m-h5: {<<: *m, params: {Dry/Wet: 1, H1: 0, H5: 1}}
+  m-h6: {<<: *m, params: {Dry/Wet: 1, H1: 0, H6: 1}}
+  m-h7: {<<: *m, params: {Dry/Wet: 1, H1: 0, H7: 1}}
+  m-h8: {<<: *m, params: {Dry/Wet: 1, H1: 0, H8: 1}}
+  m-loud: {<<: *m, params: *pluck}
+  m-mid: {<<: *m, params: *pluck, inputs: {Left audio: {type: sine, freq: 220.5, amp: 2.5}}}
+  m-soft: {<<: *m, params: *pluck, inputs: {Left audio: {type: sine, freq: 220.5, amp: 1}}}
+  # 設定例の音量確認用
+  m-lvorgan: {<<: *m, params: *organ}
+  m-lvreed: {<<: *m, params: *reed}
+  m-lvpluck: {<<: *m, params: *pluck, inputs: {Left audio: {type: decay, freq: 2, len: 0.15, duty: 220.5}}}

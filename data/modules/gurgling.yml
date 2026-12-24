@@ -1,0 +1,34 @@
+model: Gurgling
+name: Gurgling
+tagline:
+  en: "Bubbling water sounds, from slow drips to a rolling boil"
+  ja: "つなぐだけで鳴る水の音。ぽつぽつ落ちる滴から沸き立つ泡まで"
+labels: {Density: density, Clarity: clarity, Freq: freq, Stereo Width: width}
+controls:
+  A: {params: [Density]}
+  B: {params: [Clarity]}
+  C: {params: [Freq]}
+  D: {params: [Stereo Width]}
+jacks:
+  1: {in: [Density CV]}
+  2: {in: [Clarity CV]}
+  3: {in: [Freq CV]}
+  4: {in: [Width CV]}
+  5: {out: [Left audio, Right audio]}
+patches:
+  basic:
+    columns:
+      - {id: m, slug: gurgling}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [m.out.Left audio, out.L]
+      - [m.out.Right audio, out.R]
+scenes:
+  drips: {params: {Density: 5, Clarity: 60, Freq: 15}, run: 8, capture: true}
+  bubbles: {params: {Density: 60, Clarity: 40, Freq: 25}, run: 8, capture: true}
+  boil: {params: {Density: 100, Clarity: 60, Freq: 20}, run: 8, capture: true}
+  # 図の測定用
+  m-d0: {params: {Density: 5, Clarity: 60, Freq: 10}, run: 12, capture: true}
+  m-d1: {params: {Density: 100, Clarity: 60, Freq: 10}, run: 12, capture: true}
+  m-c0: {params: {Density: 50, Clarity: 15, Freq: 10}, run: 12, capture: true}
+  m-c1: {params: {Density: 50, Clarity: 100, Freq: 10}, run: 12, capture: true}

@@ -1,0 +1,157 @@
+{
+ "model": "Lowsn",
+ "sampleRate": 44100.0,
+ "width": 60.0,
+ "height": 380.0,
+ "columns": [
+  "out:Left audio",
+  "out:Right audio"
+ ],
+ "params": [
+  {
+   "id": 0,
+   "name": "Drive",
+   "description": "Pre-gain into the arctan saturator. A fixed gain curve offsets the added loudness; the input noise floor becomes audible at high settings.",
+   "x": 30.0,
+   "y": 53.149604797363281,
+   "w": 36.0,
+   "h": 36.001499176025391,
+   "min": 0.0,
+   "max": 100.0,
+   "default": 100.0,
+   "dispMin": "0",
+   "dispDefault": "100",
+   "dispMid": "50",
+   "dispMax": "100",
+   "value": 100.0,
+   "display": "100"
+  },
+  {
+   "id": 2,
+   "name": "Mix",
+   "description": "Dry/wet mix.",
+   "x": 30.0,
+   "y": 113.68110656738281,
+   "w": 36.0,
+   "h": 36.001499176025391,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "dispMin": "0 %",
+   "dispDefault": "100 %",
+   "dispMid": "50 %",
+   "dispMax": "100 %",
+   "value": 1.0,
+   "display": "100 %"
+  },
+  {
+   "id": 3,
+   "name": "Output level",
+   "description": "",
+   "x": 30.0,
+   "y": 174.21260070800781,
+   "w": 36.0,
+   "h": 36.001499176025391,
+   "min": -6.0,
+   "max": 6.0,
+   "default": 0.0,
+   "dispMin": "-6 dB",
+   "dispDefault": "0 dB",
+   "dispMid": "0 dB",
+   "dispMax": "6 dB",
+   "value": 0.0,
+   "display": "0 dB"
+  },
+  {
+   "id": 1,
+   "name": "Drive CV amount",
+   "description": "",
+   "x": 15.236220359802246,
+   "y": 256.8897705078125,
+   "w": 17.855520248413086,
+   "h": 17.859380722045898,
+   "min": -1.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "-10 /V",
+   "dispDefault": "0 /V",
+   "dispMid": "0 /V",
+   "dispMax": "10 /V",
+   "value": 0.0,
+   "display": "0 /V"
+  }
+ ],
+ "inputs": [
+  {
+   "id": 2,
+   "name": "Drive CV",
+   "description": "",
+   "x": 44.763778686523438,
+   "y": 256.8897705078125,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Left audio",
+   "description": "",
+   "x": 15.236220359802246,
+   "y": 295.27560424804688,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right audio (normalled to left)",
+   "description": "",
+   "x": 44.763778686523438,
+   "y": 295.27560424804688,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "outputs": [
+  {
+   "id": 0,
+   "name": "Left audio",
+   "description": "",
+   "x": 15.236220359802246,
+   "y": 333.66140747070312,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right audio",
+   "description": "",
+   "x": 44.763778686523438,
+   "y": 333.66140747070312,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "lights": [
+  {
+   "id": 0,
+   "x": 15.236221313476562,
+   "y": 223.52362060546875,
+   "name": "Left output level"
+  },
+  {
+   "id": 1,
+   "x": 44.763778686523438,
+   "y": 223.52362060546875,
+   "name": "Right output level"
+  }
+ ],
+ "bypass": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ]
+}

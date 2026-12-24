@@ -1,0 +1,54 @@
+model: Lowsn
+name: Lowsn
+tagline:
+  en: "Extreme distortion that turns almost any sound into a buzzing wall"
+  ja: "どんな音もジリジリと潰れた壁のような音に変える、強烈な歪みエフェクト"
+labels: {Drive: drive, Mix: mix, Output level: level, Drive CV amount: att}
+controls:
+  A: {params: [Drive]}
+  B: {params: [Mix]}
+  C: {params: [Output level]}
+  D: {params: [Drive CV amount]}
+jacks:
+  1: {in: [Drive CV]}
+  2: {in: [Left audio, Right audio (normalled to left)]}
+  3: {out: [Left audio, Right audio]}
+patches:
+  basic:
+    y: 300   # ジャックの高さに寄せ、ケーブルが隣の端子に重ならないようにする
+    columns:
+      - {id: src, label: {en: Synth / drums, ja: シンセ・ドラム}, ports: [OUT]}
+      - {id: ls, slug: lowsn}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.OUT, ls.in.Left audio]
+      - [ls.out.Left audio, out.L]
+      - [ls.out.Right audio, out.R]
+scenes:
+  warm:
+    params: &warm {Drive: 12, Mix: 0.6}
+  fuzz:
+    params: &fuzz {Drive: 40, Mix: 1}
+  halo:
+    params: &halo {Drive: 80, Mix: 0.35, Output level: 2}
+  # 図の測定用
+  m-d0: &m
+    params: {Drive: 0}
+    inputs: {Left audio: {type: sine, freq: 100, amp: 5}}
+    run: 1
+    captureFrom: 0.95
+    capture: true
+  m-d20: {<<: *m, params: {Drive: 20}}
+  m-d100: {<<: *m, params: {Drive: 100}}
+  m-t0: &t
+    params: {Drive: 0}
+    inputs: {Left audio: {type: decay, freq: 0, start: 0.6, len: 0.12, duty: 110, amp: 5}}
+    run: 2.6
+    captureFrom: 0.5
+    capture: true
+  m-t40: {<<: *t, params: {Drive: 40}}
+  m-t100: {<<: *t, params: {Drive: 100}}
+  # 設定例の音量確認用
+  m-lvwarm: &v {params: *warm, inputs: {Left audio: {type: decay, freq: 2, len: 0.12, duty: 110}}, run: 1.5, captureFrom: 0.5, capture: true}
+  m-lvfuzz: {<<: *v, params: *fuzz, inputs: {Left audio: {type: saw, freq: 110}}}
+  m-lvhalo: {<<: *v, params: *halo}

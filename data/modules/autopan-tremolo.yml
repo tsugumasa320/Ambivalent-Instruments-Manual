@@ -1,0 +1,66 @@
+model: AutoPanTremolo
+name: AutoPanTremolo
+tagline:
+  en: "Moves a sound between left and right, or pulses its volume"
+  ja: "音を左右に動かす、または音量を揺らすエフェクト"
+labels: {Waveform Morph: wave, Mode: pan / tremolo, Freq: freq, Amount: amount, Shape: shape, Phase: phase}
+controls:
+  A: {params: [Waveform Morph]}
+  B: {params: [Mode]}
+  C: {at: [[59, 112, 71, 33]], side: left}
+  D: {params: [Freq]}
+  E: {params: [Amount]}
+  F: {params: [Shape]}
+  G: {params: [Phase]}
+jacks:
+  1: {in: [Clock]}
+  2: {in: [Freq CV]}
+  3: {in: [Amount CV]}
+  4: {in: [Phase CV]}
+  5: {in: [Left audio, Right audio]}
+  6: {out: [Left audio, Right audio]}
+patches:
+  basic:
+    columns:
+      - {id: src, label: {en: Synth, ja: シンセ}, ports: [out]}
+      - {id: pan, slug: autopan-tremolo}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.out, pan.in.Left audio]
+      - [pan.out.Left audio, out.L]
+      - [pan.out.Right audio, out.R]
+scenes:
+  slowpan:
+    data: &p0 {phaseDegrees: 0, rateCurveVersion: 2, rateCurveExponent: 2.7}
+    params: {Mode: 1, Freq: 6.35657, Amount: 0.7}
+    inputs: {Left audio: {type: saw, freq: 110, amp: 5}}
+    run: 1
+  trem:
+    data: *p0
+    params: {Mode: 0, Freq: 21.30232, Amount: 0.6}
+    inputs: {Left audio: {type: saw, freq: 110, amp: 5}}
+    run: 0.12
+  random:
+    data: *p0
+    params: {Mode: 1, Freq: 21.30232, Waveform Morph: 3}
+    inputs: {Left audio: {type: saw, freq: 110, amp: 5}}
+    run: 1
+  # 測定用。5 V の一定電圧を入れると、出力がそのまま左右の音量の動きになる
+  m-pan0: &m
+    data: *p0
+    params: {Mode: 1, Freq: 11.706}
+    inputs: {Left audio: {type: const, amp: 5}}
+    run: 3
+    capture: true
+  m-pan180: {<<: *m, data: {phaseDegrees: 180, rateCurveVersion: 2}}
+  m-trem0: {<<: *m, params: {Mode: 0, Freq: 11.706}}
+  m-trem180: {<<: *m, data: {phaseDegrees: 180, rateCurveVersion: 2}, params: {Mode: 0, Freq: 11.706}}
+  m-w0: &w {<<: *m, run: 4, params: {Mode: 0, Freq: 11.706, Waveform Morph: 0}}
+  m-w2: {<<: *w, params: {Mode: 0, Freq: 11.706, Waveform Morph: 1}}
+  m-w4: {<<: *w, params: {Mode: 0, Freq: 11.706, Waveform Morph: 2}}
+  m-w6: {<<: *w, run: 5, params: {Mode: 0, Freq: 11.706, Waveform Morph: 3}}
+  m-shape: {<<: *m, params: {Mode: 0, Freq: 11.706, Shape: 1}}
+  m-shapepan: {<<: *m, params: {Mode: 1, Freq: 11.706, Shape: 1}}
+  m-inv: {<<: *m, params: {Mode: 1, Freq: 11.706, Invert: 1}, data: {phaseDegrees: 0, rateCurveVersion: 2, invert: true}}
+  m-clk: {<<: *m, run: 8, params: {Mode: 0, Freq: 31.32}, inputs: {Left audio: {type: const, amp: 5}, Clock: {type: gate, freq: 2, amp: 10}}}
+  m-clkdef: {<<: *m, run: 20, params: {Mode: 0}, inputs: {Left audio: {type: const, amp: 5}, Clock: {type: gate, freq: 2, amp: 10}}}

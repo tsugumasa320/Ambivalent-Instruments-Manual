@@ -1,0 +1,64 @@
+model: Crackl
+name: Crackl
+tagline:
+  en: "Three small voices of crackle, hiss and digital dust"
+  ja: "ぱちぱち、ざらざら。古いレコードやラジオの雑音のような音を出す音源"
+labels:
+  Drive: drive
+  Sample rate: sr
+  Modulo: modulo
+  Out: out
+  Freq 1: freq A
+  Freq 2: freq B
+  Freq 3: freq C
+  Harmonics A: harm A
+  Harmonics B: harm B
+  Harmonics C: harm C
+  Noise Mod A: n.mod A
+  Noise Mod B: n.mod B
+  Noise Mod C: n.mod C
+  Gain A: gain A
+  Gain B: gain B
+  Gain C: gain C
+# at: 画面の外の点。見えず、記号の高さだけを動かす。線が隣のつまみの上を通らないようにしている
+controls:
+  A: {params: [Drive]}
+  B: {params: [Sample rate], at: [[600, 137]], side: left}
+  C: {params: [Modulo], at: [[-300, 39.8]], side: right}
+  D: {params: [Out]}
+  E: {params: [Harmonics A, Harmonics B, Harmonics C], side: right}
+  F: {params: [Freq 1, Freq 2, Freq 3], side: left}
+  G: {params: [Noise Mod A, Noise Mod B, Noise Mod C], side: right}
+  H: {params: [Gain A, Gain B, Gain C], side: right}
+jacks:
+  1: {in: [Drive CV]}
+  2: {in: [Sample rate CV]}
+  3: {in: [Modulo CV]}
+  4: {out: [Out]}
+  5: {in: [Freq A CV, Freq B CV, Freq C CV]}
+  6: {in: [Gain A CV, Gain B CV, Gain C CV]}
+  7: {in: [Harmonics A CV, Harmonics B CV, Harmonics C CV]}
+  8: {in: [Noise Mod A CV, Noise Mod B CV, Noise Mod C CV]}
+patches:
+  basic:
+    columns:
+      - {id: c, slug: crackl}
+      - - {id: mix, label: {en: Mixer, ja: ミキサー}, ports: [in]}
+        - {id: lfo, label: {en: LFO, ja: LFO}, ports: [out]}
+    cables:
+      - [lfo.out, c.in.Noise Mod C CV, cv]
+      - [c.out.Out, mix.in]
+scenes:
+  fire:
+    params: {Freq 1: 0.1, Freq 2: 0.15, Freq 3: 0.2, Modulo: 0.3, Out: 1.5, Gain A: 0.3, Gain B: 0.3, Gain C: 0.3}
+  hiss:
+    params: {Freq 1: 0.75, Freq 2: 0.8, Freq 3: 0.9, Noise Mod A: 0.6, Noise Mod B: 0.5, Noise Mod C: 0.7, Modulo: 0.5}
+  radio:
+    params: {Freq 1: 0.35, Freq 2: 0.45, Freq 3: 0.6, Sample rate: 0.08, Modulo: 1, Harmonics A: 0.5, Drive: 0.3}
+  # 図 modulo.svg / sr.svg の測定用
+  m-mod0: &m {run: 0.6, captureFrom: 0.5, capture: true}
+  m-mod5: {<<: *m, params: {Modulo: 0.5}}
+  m-mod1: {<<: *m, params: {Modulo: 1}}
+  m-sr100: {<<: *m, run: 2.5, params: &s {Freq 1: 0.4, Harmonics A: 0.5, Gain A: 1, Gain B: 0, Gain C: 0, Modulo: 1}}
+  m-sr20: {<<: *m, run: 2.5, params: {<<: *s, Sample rate: 0.2}}
+  m-sr05: {<<: *m, run: 2.5, params: {<<: *s, Sample rate: 0.05}}

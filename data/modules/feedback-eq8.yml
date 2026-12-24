@@ -1,0 +1,53 @@
+model: FeedbackEQ8
+name: Feedback EQ8
+tagline:
+  en: "An EQ that feeds back into itself, so the sliders you raise ring on, or never stop"
+  ja: "上げた音域が響き出し、やがて鳴り続けるフィードバック付きイコライザー"
+labels: {12kHz High Shelf: 12kHz, 60Hz Low Shelf: 60Hz, Feedback Amount: feedback}
+controls:
+  A: {params: [12kHz High Shelf, 6kHz, 3kHz, 1kHz, 600Hz, 310Hz, 170Hz, 60Hz Low Shelf]}
+  B: {params: [Feedback Amount]}
+jacks:
+  1: {in: [Left, Right]}
+  2: {out: [Left, Right]}
+patches:
+  basic:
+    y: 300   # ジャックの高さに寄せ、ケーブルが隣の端子に重ならないようにする
+    columns:
+      - {id: src, label: {en: Drums, ja: ドラム}, ports: [L, R]}
+      - {id: eq, slug: feedback-eq8}
+      - {id: vca, label: {en: Volume (VCA), ja: 音量（VCA）}, ports: [L, R]}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.L, eq.in.Left]
+      - [src.R, eq.in.Right]
+      - [eq.out.Left, vca.L]
+      - [eq.out.Right, vca.R]
+      - [vca.L, out.L]
+      - [vca.R, out.R]
+scenes:
+  # 番号のつまみ: 0=feedback, 1=60Hz 2=170Hz 3=310Hz 4=600Hz 5=1kHz 6=3kHz 7=6kHz 8=12kHz（数字で始まる名前は書き出しで番号とみなされるため）
+  drone:
+    params: &drone {"0": 0.5789, "3": 0.5}
+  thin:
+    params: &thin {"0": -0.6, "1": -0.5, "6": 0.3333}
+  # 図の測定用
+  m-r0: &m
+    params: {"0": 0, "2": 0.5}
+    inputs: {Left: {type: decay, freq: 0, start: 0.5, len: 0.004, duty: 500, amp: 2}}
+    run: 1.0
+    captureFrom: 0.48
+    capture: true
+  m-r1: {<<: *m, params: {"0": 0.4947, "2": 0.5}}
+  m-r2: {<<: *m, params: {"0": 0.5263, "2": 0.5}}
+  m-r3: {<<: *m, params: {"0": 0.5789, "2": 0.5}}
+  m-pos: &i
+    params: {"0": 0.5263}
+    inputs: {Left: {type: impulse, amp: 0.2, start: 0.5}}
+    run: 1.5
+    captureFrom: 0.5
+    capture: true
+  m-neg: {<<: *i, params: {"0": -0.5263}}
+  # 設定例の音量確認用
+  m-lvdrone: {params: *drone, inputs: {Left: {type: noisedecay, freq: 0, start: 0.2, len: 0.03, amp: 5}}, run: 3, captureFrom: 0.1, capture: true}
+  m-lvthin: {params: *thin, inputs: {Left: {type: saw, freq: 110}}, run: 1.5, captureFrom: 0.5, capture: true}

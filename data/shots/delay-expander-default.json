@@ -1,0 +1,111 @@
+{
+ "model": "DelayExpander",
+ "sampleRate": 44100.0,
+ "width": 30.0,
+ "height": 380.0,
+ "columns": [
+  "out:Clock"
+ ],
+ "params": [
+  {
+   "id": 0,
+   "name": "Tap",
+   "description": "Tap tempo input.\nTap repeatedly to set BPM from interval.",
+   "x": 14.468503952026367,
+   "y": 135.82676696777344,
+   "w": 17.999599456787109,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "",
+   "dispDefault": "",
+   "dispMid": "",
+   "dispMax": "",
+   "value": 0.0,
+   "display": ""
+  },
+  {
+   "id": 1,
+   "name": "Sync On",
+   "description": "Toggle tempo sync mode.\nWhen enabled, delay time quantizes to note divisions.",
+   "x": 14.468503952026367,
+   "y": 63.4842529296875,
+   "w": 17.999599456787109,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "",
+   "dispDefault": "",
+   "dispMid": "",
+   "dispMax": "",
+   "value": 0.0,
+   "display": ""
+  },
+  {
+   "id": 2,
+   "name": "Reset",
+   "description": "Reset tap tempo and sync phase.\nUse to re-sync with external clock.",
+   "x": 14.468503952026367,
+   "y": 177.16535949707031,
+   "w": 17.999599456787109,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "",
+   "dispDefault": "",
+   "dispMid": "",
+   "dispMax": "",
+   "value": 0.0,
+   "display": ""
+  }
+ ],
+ "inputs": [
+  {
+   "id": 1,
+   "name": "Reset",
+   "description": "Reset trigger input.\nSame as Reset button.",
+   "x": 14.468503952026367,
+   "y": 267.22442626953125,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Sync",
+   "description": "External clock input.\nBPM is calculated from pulse interval.",
+   "x": 14.468503952026367,
+   "y": 218.50393676757812,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "outputs": [
+  {
+   "id": 0,
+   "name": "Clock",
+   "description": "Clock output.\nOutputs pulse at current delay time interval.",
+   "x": 14.468503952026367,
+   "y": 311.5157470703125,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "lights": [
+  {
+   "id": 0,
+   "x": 14.468503952026367,
+   "y": 41.338584899902344,
+   "name": "Sync Mode"
+  },
+  {
+   "id": 1,
+   "x": 14.468503952026367,
+   "y": 112.20472717285156,
+   "name": "Tempo Pulse"
+  }
+ ],
+ "bypass": []
+}

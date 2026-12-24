@@ -1,0 +1,200 @@
+{
+ "model": "NoiseGate",
+ "sampleRate": 44100.0,
+ "width": 90.0,
+ "height": 380.0,
+ "columns": [
+  "in:Left",
+  "in:Sidechain",
+  "out:Left",
+  "out:Right",
+  "out:Envelope (0-10 V)",
+  "out:Open (10 V while above threshold)"
+ ],
+ "params": [
+  {
+   "id": 0,
+   "name": "Threshold",
+   "description": "0 dB = 5 V peak",
+   "x": 45.0,
+   "y": 111.02362060546875,
+   "w": 54.0,
+   "h": 54.002250671386719,
+   "min": -80.0,
+   "max": 0.0,
+   "default": -40.0,
+   "dispMin": "-80 dB",
+   "dispDefault": "-40 dB",
+   "dispMid": "-40 dB",
+   "dispMax": "0 dB",
+   "value": -12.0,
+   "display": "-12 dB"
+  },
+  {
+   "id": 1,
+   "name": "Floor (gain when closed)",
+   "description": "",
+   "x": 76.771652221679688,
+   "y": 136.41732788085938,
+   "w": 17.855520248413086,
+   "h": 17.859380722045898,
+   "min": -80.0,
+   "max": 0.0,
+   "default": -80.0,
+   "dispMin": "-inf dB",
+   "dispDefault": "-inf dB",
+   "dispMid": "-40 dB",
+   "dispMax": "0 dB",
+   "value": -12.0,
+   "display": "-12 dB"
+  },
+  {
+   "id": 2,
+   "name": "Attack",
+   "description": "",
+   "x": 15.944882392883301,
+   "y": 196.65353393554688,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": -4.3219280242919922,
+   "max": 6.6438560485839844,
+   "default": 0.0,
+   "dispMin": "0.05 ms",
+   "dispDefault": "1 ms",
+   "dispMid": "2.2361 ms",
+   "dispMax": "100 ms",
+   "value": 0.0,
+   "display": "1 ms"
+  },
+  {
+   "id": 3,
+   "name": "Hold",
+   "description": "",
+   "x": 45.0,
+   "y": 196.65353393554688,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 9.9657840728759766,
+   "default": 4.3219280242919922,
+   "dispMin": "1 ms",
+   "dispDefault": "20 ms",
+   "dispMid": "31.623 ms",
+   "dispMax": "1000 ms",
+   "value": 4.3219280242919922,
+   "display": "20 ms"
+  },
+  {
+   "id": 4,
+   "name": "Release",
+   "description": "",
+   "x": 74.05511474609375,
+   "y": 196.65353393554688,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 2.3219280242919922,
+   "max": 10.965784072875977,
+   "default": 6.6438560485839844,
+   "dispMin": "5 ms",
+   "dispDefault": "100 ms",
+   "dispMid": "100 ms",
+   "dispMax": "2000 ms",
+   "value": 7.6438560485839844,
+   "display": "200 ms"
+  }
+ ],
+ "inputs": [
+  {
+   "id": 3,
+   "name": "Threshold CV",
+   "description": "8 dB/V",
+   "x": 15.944882392883301,
+   "y": 246.85038757324219,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 2,
+   "name": "Sidechain",
+   "description": "Audio or gate voltage that opens the gate instead of the input. For gate voltages keep Detector low cut off",
+   "x": 45.0,
+   "y": 246.85038757324219,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Left",
+   "description": "",
+   "x": 15.944882392883301,
+   "y": 284.05511474609375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right",
+   "description": "Normalled to Left",
+   "x": 45.0,
+   "y": 284.05511474609375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "outputs": [
+  {
+   "id": 2,
+   "name": "Envelope (0-10 V)",
+   "description": "",
+   "x": 74.05511474609375,
+   "y": 246.85038757324219,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 3,
+   "name": "Open (10 V while above threshold)",
+   "description": "",
+   "x": 74.05511474609375,
+   "y": 284.05511474609375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Left",
+   "description": "",
+   "x": 45.0,
+   "y": 320.66928100585938,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right",
+   "description": "",
+   "x": 74.05511474609375,
+   "y": 320.66928100585938,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "lights": [
+  {
+   "id": 0,
+   "x": 13.28740119934082,
+   "y": 136.41732788085938,
+   "name": "Open (above threshold)"
+  }
+ ],
+ "bypass": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ]
+}

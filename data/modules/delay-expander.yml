@@ -1,0 +1,37 @@
+model: DelayExpander
+name: Delay Expander
+tagline:
+  en: "Locks Delay to your tempo: tap a button or plug in a clock"
+  ja: "Delay の間隔を曲のテンポに合わせる拡張モジュール。ボタンを叩くかクロックをつなぐだけ"
+labels: {Sync On: sync on, Tap: tap, Reset: reset, Sync: gate in, Clock: clock out}
+controls:
+  A: {params: [Sync On]}
+  B: {params: [Tap]}
+  C: {params: [Reset]}
+jacks:
+  1: {in: [Sync]}
+  2: {in: [Reset]}
+  3: {out: [Clock]}
+patches:
+  basic:
+    y: 335   # 出力の線が clock out の端子と文字の下を通る高さ
+    columns:
+      - {id: src, label: {en: Synth, ja: シンセ}, ports: [L, R]}
+      - {id: dly, slug: delay, scene: quick, adjacent: true}
+      - {id: exp, slug: delay-expander, scene: "on"}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.L, dly.in.Audio L]
+      - [src.R, dly.in.Audio R]
+      - [dly.out.Audio L, out.L]
+      - [dly.out.Audio R, out.R]
+  clock:
+    y: 185
+    columns:
+      - {id: dly, slug: delay, scene: quick, adjacent: true}
+      - {id: exp, slug: delay-expander, scene: "on"}
+      - {id: clk, label: {en: Clock, ja: クロック}, ports: [1/4]}
+    cables:
+      - [clk.1/4, exp.in.Sync, gate]
+scenes:
+  "on": {params: {Sync On: 1}}   # 接続図で sync on に金の輪を付ける

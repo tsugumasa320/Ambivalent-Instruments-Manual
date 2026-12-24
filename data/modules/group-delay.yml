@@ -1,0 +1,42 @@
+model: GroupDelay
+name: GroupDelay
+tagline:
+  en: "Smears a sound in time, turning drum hits into zaps"
+  ja: "音の一部だけを遅らせ、ドラムのアタックを「ピュン」と伸ばす"
+labels: {Frequency: freq, Amount: amount, Pinch: pinch, Frequency CV: freq − / +, Amount CV: amount − / +, Pinch CV: pinch − / +}
+controls:
+  A: {params: [Frequency]}
+  B: {params: [Amount]}
+  C: {params: [Pinch]}
+  D: {params: [Frequency CV, Amount CV, Pinch CV]}
+jacks:
+  1: {in: [Frequency CV]}
+  2: {in: [Amount CV]}
+  3: {in: [Pinch CV]}
+  4: {in: [Left, Right]}
+  5: {out: [Left, Right]}
+patches:
+  basic:
+    columns:
+      - {id: clk, label: {en: Clock, ja: クロック}, ports: [out]}
+      - {id: src, label: {en: Kick, ja: キック}, ports: [trig, out]}
+      - {id: gd, slug: group-delay, scene: zap}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [clk.out, src.trig, gate]
+      - [src.out, gd.in.Left]
+      - [gd.out.Left, out.L]
+      - [gd.out.Right, out.R]
+scenes:
+  zap: &z
+    params: {Frequency: 0.25, Amount: 16, Pinch: 1}
+    inputs: {Left: {type: decay, freq: 0, start: 0.05, len: 0.004, duty: 150, amp: 9}}
+    run: 0.6
+    capture: true
+  laser: {<<: *z, params: {Frequency: 0.5, Amount: 32, Pinch: 3}}
+  punch: {<<: *z, params: {Frequency: 0.2, Amount: 6, Pinch: 0.5}}
+  # 図の測定用
+  m-zap: *z
+  m-f2: {<<: *z, params: {Frequency: 0.35, Amount: 16, Pinch: 1}}
+  m-a2: {<<: *z, params: {Frequency: 0.25, Amount: 6, Pinch: 1}}
+  m-p2: {<<: *z, run: 1, params: {Frequency: 0.25, Amount: 16, Pinch: 3}}

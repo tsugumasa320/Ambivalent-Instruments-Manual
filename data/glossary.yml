@@ -1,0 +1,25 @@
+# 専門用語の短い説明。本文に出ると自動で点線が付き、マウスを載せると表示される（hooks/manual.py）。
+# 「はじめに」ページの用語集とも揃える。
+en:
+  CV: "Control voltage: a signal that turns a knob for you"
+  LFO: "Low-frequency oscillator: a slow, repeating movement used to turn knobs"
+  VCA: "A volume control that a signal can operate"
+  V/Oct: "The standard pitch signal: +1 V raises the note by one octave"
+  HP: "Unit of module width. 1 HP is 5.08 mm"
+  gate: "An on/off signal: on while a key is held"
+  Gate: "An on/off signal: on while a key is held"
+  trigger: "A very short on signal that starts something"
+  clock: "Evenly spaced pulses that set the tempo"
+  polyphonic: "One cable carrying up to 16 separate signals, such as the notes of a chord"
+  Polyphony: "One cable carrying up to 16 separate signals, such as the notes of a chord"
+ja:
+  CV: "つまみを自動で動かすための信号（コントロール電圧）"
+  LFO: "つまみをゆっくり繰り返し動かすための信号源"
+  VCA: "信号で操作できる音量つまみ"
+  V/Oct: "音の高さを伝える標準の信号。+1 V で 1 オクターブ上がる"
+  HP: "モジュールの幅の単位。1 HP = 5.08 mm"
+  ゲート: "鍵盤を押している間だけオンになる信号"
+  トリガー: "何かを始める合図になる、ごく短いオン信号"
+  クロック: "テンポを決める、等間隔の合図"
+  ポリフォニック: "和音の各音など、最大 16 個の信号を 1 本のケーブルで送ること"
+  ポリフォニー: "和音の各音など、最大 16 個の信号を 1 本のケーブルで送ること"
