@@ -1,0 +1,31 @@
+# 「はじめに」とトップページで使う接続図
+patches:
+  one:
+    columns:
+      - {id: g, slug: gurgling, scene: drips}
+      - {id: out, label: {en: Audio 2, ja: Audio 2}, ports: [L/MON, RIGHT]}
+    cables:
+      - [g.out.Left audio, out.L/MON]
+      - [g.out.Right audio, out.RIGHT]
+  two:
+    columns:
+      - {id: g, slug: gurgling, scene: drips}
+      - {id: d, slug: delay, scene: wide}
+      - {id: out, label: {en: Audio 2, ja: Audio 2}, ports: [L/MON, RIGHT]}
+    cables:
+      - [g.out.Left audio, d.in.Audio L]
+      - [g.out.Right audio, d.in.Audio R]
+      - [d.out.Audio L, out.L/MON]
+      - [d.out.Audio R, out.RIGHT]
+  three:
+    columns:
+      - {id: lfo, label: {en: LFO, ja: LFO}, ports: [SIN]}
+      - {id: g, slug: gurgling, scene: drips}
+      - {id: d, slug: delay, scene: wide}
+      - {id: out, label: {en: Audio 2, ja: Audio 2}, ports: [L/MON, RIGHT]}
+    cables:
+      - [lfo.SIN, g.in.Density CV, cv]
+      - [g.out.Left audio, d.in.Audio L]
+      - [g.out.Right audio, d.in.Audio R]
+      - [d.out.Audio L, out.L/MON]
+      - [d.out.Audio R, out.RIGHT]

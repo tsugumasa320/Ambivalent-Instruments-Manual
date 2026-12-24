@@ -1,0 +1,55 @@
+model: Delay
+name: Delay
+tagline:
+  en: "Echo with four kinds of repeats"
+  ja: "返り方を 4 種類から選べるエコー"
+labels: {Mode: mode, Time: time, Tone: tone, Feedback: fb, Modulation: mod, Wet: wet}
+controls:
+  A: {params: [Mode]}
+  B: {params: [Time]}
+  C: {params: [Tone]}
+  D: {params: [Feedback]}
+  E: {params: [Modulation]}
+  F: {params: [Wet]}
+jacks:
+  1: {in: [Time CV]}
+  2: {in: [Tone CV]}
+  3: {in: [Feedback CV]}
+  4: {in: [Wet CV]}
+  5: {in: [Audio L, Audio R]}
+  6: {out: [Audio L, Audio R]}
+patches:
+  basic:
+    columns:
+      - {id: src, label: {en: "Gurgling, etc.", ja: Gurgling など}, ports: [L, R]}
+      - {id: dly, slug: delay, scene: quick}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.L, dly.in.Audio L]
+      - [src.R, dly.in.Audio R]
+      - [dly.out.Audio L, out.L]
+      - [dly.out.Audio R, out.R]
+scenes:
+  quick: {params: {Time: 0.39715}}
+  slapback:
+    also: {mode: Repitch}
+    params: {Time: 0.28003, Feedback: 0.15, Wet: 0.35, Tone: 0.4}
+  shimmer:
+    data: {mode: 1, syncMode: false}
+    also: {mode: Octave}
+    params: {Time: 0.40882, Feedback: 0.7, Wet: 0.45, Tone: 0.38, Modulation: 0.25}
+  wide:
+    data: {mode: 3, syncMode: false}
+    also: {mode: Ping-Pong}
+    params: {Time: 0.37438, Feedback: 0.6, Wet: 0.4}
+  # 図 modes.svg の測定用
+  m-repitch: &m
+    data: {mode: 0, syncMode: false}
+    params: {Time: 0.39715, Feedback: 0.65, Wet: 0.7}
+    inputs: {Audio L: {type: decay, freq: 0, start: 1, len: 0.1, duty: 40, amp: 5}}
+    run: 3.4
+    captureFrom: 1
+    capture: true
+  m-octave: {<<: *m, data: {mode: 1, syncMode: false}}
+  m-reverse: {<<: *m, data: {mode: 2, syncMode: false}}
+  m-pingpong: {<<: *m, data: {mode: 3, syncMode: false}}

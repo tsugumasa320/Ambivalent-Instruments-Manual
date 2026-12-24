@@ -1,0 +1,16 @@
+# トップページの並び。mkdocs.yml の nav と揃える
+- id: delay-space
+  title: {en: "Delay & space", ja: "ディレイ・空間"}
+  modules: [grainer, delay, delay-expander, group-delay, autopan-tremolo]
+- id: eq-dynamics
+  title: {en: "EQ & dynamics", ja: "EQ・ダイナミクス"}
+  modules: [eq8, feedback-eq8]
+- id: distortion
+  title: {en: "Distortion", ja: "歪み"}
+  modules: [cheby, modulo]
+- id: sound-sources
+  title: {en: "Sound sources", ja: "音源"}
+  modules: [xfmn01, noise-err, crackl, rain, gurgling]
+- id: sequencer
+  title: {en: "Sequencer", ja: "シーケンサー"}
+  modules: [seq8]

@@ -1,0 +1,54 @@
+model: Seq8
+name: Seq8
+tagline:
+  en: "Eight-step sequencer: set eight values and they repeat in time"
+  ja: "8 つの値を決めておくと、テンポに合わせて順番に送り出すシーケンサー"
+labels: {Step 1: S1, Step 2: S2, Step 3: S3, Step 4: S4, Step 5: S5, Step 6: S6, Step 7: S7, Step 8: S8, Tempo: tempo, Clock: sync}
+controls:
+  A: {params: [Step 1, Step 2, Step 3, Step 4, Step 5, Step 6, Step 7, Step 8]}
+  B: {params: [Tempo]}
+jacks:
+  1: {in: [Clock]}
+  2: {in: [Reset]}
+  3: {out: [CV]}
+  4: {out: [Gate]}
+patches:
+  first:
+    columns:
+      - {id: seq, slug: seq8}
+      - {id: vco, label: {en: Oscillator, ja: オシレーター}, ports: [V/Oct, out]}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L]}
+    cables:
+      - [seq.out.CV, vco.V/Oct, cv]
+      - [vco.out, out.L]
+  basic:
+    columns:
+      - {id: seq, slug: seq8}
+      - - {id: vco, label: {en: Oscillator, ja: オシレーター}, ports: [V/Oct, out]}
+        - {id: env, label: {en: Envelope, ja: エンベロープ}, ports: [gate, env]}
+      - {id: vca, label: {en: VCA, ja: VCA}, ports: [in, cv, out]}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L]}
+    cables:
+      - [seq.out.CV, vco.V/Oct, cv]
+      - [seq.out.Gate, env.gate, gate]
+      - [vco.out, vca.in]
+      - [env.env, vca.cv, cv]
+      - [vca.out, out.L]
+scenes:
+  bass:
+    params: {Step 3: 0.1, Step 5: 0.025, Step 7: 0.0583, Step 8: 0.0417, Tempo: 1}
+    also: {"S1, S2, S4, S6": 0.00 V}
+    run: 0.7
+  filter:
+    params: {Step 1: 0.1, Step 2: 0.3, Step 3: 0.5, Step 4: 0.8, Step 5: 1, Step 6: 0.7, Step 7: 0.4, Step 8: 0.2, Tempo: 0.875}
+    run: 1.5
+  slow:
+    params: {Step 1: 0.2, Step 2: 0.6, Step 3: 0.4, Step 4: 0.9, Step 5: 0.3, Step 6: 0.7, Step 7: 0.5, Step 8: 1, Tempo: 0.25}
+    inputs: {Clock: {type: gate, freq: 2, amp: 10, duty: 0.1}}
+    run: 1.1
+  # 図 steps.svg の測定用
+  m-steps:
+    params: {Step 1: 0.2, Step 2: 0.6, Step 3: 0.4, Step 4: 0.9, Step 5: 0, Step 6: 0.7, Step 7: 0.5, Step 8: 1}
+    run: 9.1
+    captureFrom: 4
+    capture: true

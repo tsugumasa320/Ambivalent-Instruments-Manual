@@ -1,0 +1,56 @@
+model: NOISE_ERR
+name: NØ!SE//ERR
+tagline:
+  en: "Two-output oscillator that goes from a clean sine to folded, screaming noise"
+  ja: "澄んだサイン波から、折り畳まれて叫ぶノイズまで。2 出力のオシレーター"
+labels: {Wave Bank: "", Volume CV Trim: "−｜+ (volume)", Freq: freq, Filter Cutoff: cutoff, Filter Q: Q, Filter Gain: gain, Wavefold: wavefold, Drive: drive, Volume: volume}
+controls:
+  A: {params: [Wave Bank]}
+  B: {params: [Freq]}
+  C: {params: [Filter Cutoff]}
+  D: {params: [Drive]}
+  E: {params: [Filter Q]}
+  F: {params: [Filter Gain]}
+  G: {params: [Volume]}
+  H: {params: [Wavefold]}
+  I: {params: [Freq CV Trim, Filter Cutoff CV Trim, Filter Gain CV Trim, Wavefold CV Trim, Volume CV Trim], at: [[700, -227]], side: left}   # at は画面外の点。1 本ずつ印を付け、記号の高さを合わせるため
+jacks:
+  1: {in: [V/Oct]}
+  2: {in: [Drive CV]}
+  3: {in: [Filter Cutoff CV]}
+  4: {in: [Filter Gain CV]}
+  5: {in: [Q CV]}
+  6: {in: [Wavefold CV]}
+  7: {in: [Volume CV]}
+  8: {out: [Output 1, Output 2]}
+patches:
+  melody:   # ケーブルがつまみの上を通らないよう、エンベロープは右側に置く
+    y: 300
+    columns:
+      - {id: seq, label: {en: Sequencer, ja: シーケンサー}, ports: [V/Oct, Gate]}
+      - {id: n, slug: noise-err, scene: melody}
+      - - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [in]}
+        - {id: env, label: {en: Envelope, ja: エンベロープ}, ports: [Gate, Env]}
+    cables:
+      - [seq.V/Oct, n.in.V/Oct, cv]
+      - [seq.Gate, env.Gate, gate]
+      - [env.Env, n.in.Volume CV, cv]
+      - [n.out.Output 1, out.in]
+scenes:
+  # つまみの内部値から決めた、切りのよい表示値（gain 2.7 / 3.9 / 23、freq 110 / 40 Hz）
+  bass:
+    params: {Freq: 0.3701813, Filter Gain: 0.0201779, Wavefold: 0.05, Filter Cutoff: 300, Filter Q: 1.5}
+  wind:
+    params: {Wave Bank: 1, Freq: 1, Filter Cutoff: 700, Filter Q: 6, Filter Gain: 0.0297725}
+  error:
+    params: {Wave Bank: 1, Freq: 0.150515, Filter Cutoff: 1200, Filter Q: 4, Filter Gain: 0.1190589, Wavefold: 0.4, Drive: 0.4, Volume: 0.8}
+  melody:   # 「メロディーを弾く」の接続図に使う
+    params: {Volume: 0, Volume CV Trim: 0.5}
+  # 図 waves.svg の測定用（初期値のまま、上のスイッチだけ変える）
+  m-sinsaw: &m {run: 0.6, captureFrom: 0.5, capture: true}
+  m-rectrand: {<<: *m, params: {Wave Bank: 1}}
+  # 図 chain.svg の測定用。1 段ずつ足していく
+  m-gain: {<<: *m, params: {Filter Gain: 0.00775}}
+  m-fold: {<<: *m, params: {Filter Gain: 0.00775, Wavefold: 0.08}}
+  m-drive: {<<: *m, params: {Filter Gain: 0.00775, Wavefold: 0.08, Drive: 0.3}}
+  m-volume: {<<: *m, params: {Filter Gain: 0.00775, Wavefold: 0.08, Drive: 0.3, Volume: 0.5}}

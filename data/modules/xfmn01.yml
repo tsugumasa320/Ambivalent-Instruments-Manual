@@ -1,0 +1,79 @@
+model: XFMN01
+name: XFMN01
+tagline:
+  en: "A sound source that swings from metallic tones to pure noise, with filter and delay built in"
+  ja: "金属的な響きから激しいノイズまで。フィルターとディレイを内蔵した音源"
+# 同じ名前のつまみが 2 本ずつあるので、オペレーター 2 は「2」と表示する。ページの設定例は下線を付けるため手書き。scenes を変えたら docs/xfmn01/ の値も直す
+labels:
+  Algorithm: mode
+  Octave mode: Octaver
+  Filter mode: filter
+  Delay Time: time
+  Delay feedback: fb
+  Delay mix: mix
+  Index 1 depth: index
+  Index 2 depth: index 2
+  Output gain: gain
+  Ratio 1: ratio
+  Ratio 2: ratio 2
+  Filter resonance: Q
+  Operator 1 frequency: freq
+  Operator 2 frequency: freq 2
+  Filter cutoff: cutoff
+# at: 引き出し線の調整用。画面の外（x: -300 / 600）の点は見えず、記号の高さだけを動かす。線が文字や端子の上を通らないようにしている
+controls:
+  A: {params: [Algorithm]}
+  B: {params: [Octave mode], at: [[114.5, 28, 36, 8], [-300, -45]], side: right}
+  C: {params: [Filter mode], at: [[175.5, 28, 22, 8], [-300, 18]], side: right}
+  D: {params: [Delay Time]}
+  E: {params: [Delay feedback], at: [[97, 129, 14, 8], [600, 187.6]], side: left}
+  F: {params: [Delay mix], at: [[-300, 137.6]], side: right}
+  G: {params: [Index 1 depth, Index 2 depth]}
+  H: {params: [Output gain], at: [[-300, 120.6]], side: right}
+  I: {params: [Ratio 1, Ratio 2]}
+  J: {params: [Filter resonance], at: [[-300, 157.5]], side: right}
+  K: {params: [Operator 1 frequency, Operator 2 frequency]}
+  L: {params: [Filter cutoff], at: [[-300, 208.4]], side: right}
+jacks:
+  1: {in: [Delay time CV]}
+  2: {in: [Delay mix CV]}
+  3: {in: [Output gain CV]}
+  4: {in: [Filter cutoff CV]}
+  5: {in: [Op1 frequency CV, Op2 frequency CV]}
+  6: {in: [Op1 ratio CV, Op2 ratio CV]}
+  7: {in: [Op1 index CV, Op2 index CV]}
+  8: {out: [Left, Right]}
+patches:
+  melody:   # ケーブルがつまみの上を通らないよう、エンベロープは gain 入力のある右側に置く
+    y: 300
+    columns:
+      - {id: seq, label: {en: Sequencer, ja: シーケンサー}, ports: [V/Oct, Gate]}
+      - {id: x, slug: xfmn01}
+      - - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+        - {id: env, label: {en: Envelope, ja: エンベロープ}, ports: [Gate, Env]}
+    cables:
+      - [seq.V/Oct, x.in.Op1 frequency CV, cv]
+      - [seq.V/Oct, x.in.Op2 frequency CV, cv]
+      - [seq.Gate, env.Gate, gate]
+      - [env.Env, x.in.Output gain CV, cv]
+      - [x.out.Left, out.L]
+      - [x.out.Right, out.R]
+scenes:
+  metal:
+    params: {Ratio 1: 3.51, Ratio 2: 7.13, Index 2 depth: 5, Operator 1 frequency: -2, Operator 2 frequency: -1.98, Filter cutoff: 2500, Delay Time: 0.62, Delay feedback: 0.55, Delay mix: 0.4}
+  bass:
+    params: {Operator 1 frequency: -3, Operator 2 frequency: -2.99, Ratio 2: 2, Index 1 depth: 2, Filter cutoff: 900, Filter resonance: 1.5, Delay mix: 0}
+  machine:
+    params: {Algorithm: 0, Octave mode: 0, Operator 1 frequency: -3, Operator 2 frequency: -3.4, Index 1 depth: 3, Index 2 depth: 3, Filter cutoff: 700, Filter resonance: 2, Delay Time: 0.7, Delay feedback: 0.7, Delay mix: 0.6}
+  # 図 index.svg の測定用
+  m-low: &m
+    params: &p {Operator 1 frequency: -1, Operator 2 frequency: -1, Ratio 1: 3, Ratio 2: 3, Index 1 depth: 0.1, Index 2 depth: 0.1, Delay mix: 0}
+    run: 1.5
+    captureFrom: 0.5
+    capture: true
+  m-high: {<<: *m, params: {<<: *p, Index 1 depth: 5, Index 2 depth: 5}}
+  m-metal: {<<: *m, params: {<<: *p, Index 1 depth: 5, Index 2 depth: 5, Ratio 1: 7.3, Ratio 2: 7.3}}
+  # 図 modes.svg の測定用
+  m-pure: {<<: *m, params: &q {Operator 1 frequency: -1, Operator 2 frequency: -1, Delay mix: 0}}
+  m-wide: {<<: *m, params: {<<: *q, Algorithm: 1}}
+  m-chaos: {<<: *m, params: {<<: *q, Algorithm: 0}}

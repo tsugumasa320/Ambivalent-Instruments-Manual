@@ -1,0 +1,36 @@
+model: Modulo
+name: Modulo
+tagline:
+  en: "Tiny distortion that wraps the peaks around: buzz, grit and octave jumps"
+  ja: "はみ出した波を反対側へ飛ばす小さな歪み。ブザー音やオクターブ上の響きに"
+labels: {Modulo Value: "% x", Output Gain: gain, Dry/Wet Mix: mix}
+controls:
+  A: {params: [Modulo Value]}
+  B: {params: [Output Gain]}
+  C: {params: [Dry/Wet Mix]}
+jacks:
+  1: {in: [Modulo CV]}
+  2: {in: [Output Gain CV]}
+  3: {in: [Mix CV]}
+  4: {in: [Audio]}
+  5: {out: [Audio]}
+patches:
+  basic:
+    columns:
+      - {id: src, label: {en: VCO, ja: VCO}, ports: [SIN]}
+      - {id: m, slug: modulo}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [in]}
+    cables:
+      - [src.SIN, m.in.Audio]
+      - [m.out.Audio, out.in]
+scenes:
+  octave:
+    params: {Modulo Value: 1, Output Gain: 2, Dry/Wet Mix: 1}
+  pluck:
+    params: {Output Gain: 2, Dry/Wet Mix: 1}
+  grit:
+    params: {Modulo Value: 0.25, Output Gain: 1.5, Dry/Wet Mix: 0.35}
+  # 図 wrap.svg / values.svg の測定用
+  m-100: &m {run: 0.6, captureFrom: 0.5, capture: true, params: {Modulo Value: 1, Output Gain: 1, Dry/Wet Mix: 1}, inputs: {Audio: {type: sine, freq: 100, amp: 5}}}
+  m-050: {<<: *m, params: {Modulo Value: 0.5, Output Gain: 1, Dry/Wet Mix: 1}}
+  m-020: {<<: *m, params: {Modulo Value: 0.2, Output Gain: 1, Dry/Wet Mix: 1}}

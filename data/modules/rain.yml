@@ -1,0 +1,33 @@
+model: Rain
+name: Rain
+tagline:
+  en: "Rain ambience from a single module, from drizzle to downpour"
+  ja: "つなぐだけで鳴る雨の音。小雨から土砂降りまで"
+labels: {Density: density, Filter Cutoff: lp/hp, Reverb: reverb, Stereo Width: width}
+controls:
+  A: {params: [Density]}
+  B: {params: [Filter Cutoff]}
+  C: {params: [Reverb]}
+  D: {params: [Stereo Width]}
+jacks:
+  1: {in: [Density CV]}
+  2: {in: [Filter CV]}
+  3: {in: [Reverb CV]}
+  4: {in: [Width CV]}
+  5: {out: [Audio L, Audio R]}
+patches:
+  basic:
+    columns:
+      - {id: m, slug: rain}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [m.out.Audio L, out.L]
+      - [m.out.Audio R, out.R]
+scenes:
+  window: {params: {Density: 0.9, Filter Cutoff: 0.2, Reverb: 0.3}, run: 3, capture: true}
+  drizzle: {params: {Density: 0.3, Filter Cutoff: 0.8, Reverb: 0.5, Stereo Width: 1.5}, run: 3, capture: true}
+  storm: {params: {Density: 0.8, Filter Cutoff: 0.36, Reverb: 0.7, Stereo Width: 1.5}, run: 3, capture: true}
+  # 図の測定用
+  m-dark: {params: {Filter Cutoff: 0.2, Reverb: 0}, run: 10, capture: true}
+  m-flat: {params: {Reverb: 0}, run: 10, capture: true}
+  m-thin: {params: {Filter Cutoff: 0.9, Reverb: 0}, run: 10, capture: true}

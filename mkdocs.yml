@@ -1,139 +1,115 @@
 site_name: Ambivalent Instruments
-site_description: VCV Rack plugin documentation for Ambivalent Instruments
+site_description: User manual for the Ambivalent Instruments modules for VCV Rack
 site_url: https://tsugumasa320.github.io/Ambivalent-Instruments-Manual/
 
-# Repository
 repo_name: tsugumasa320/Ambivalent-Instruments-Manual
 repo_url: https://github.com/tsugumasa320/Ambivalent-Instruments-Manual
 
-# Configuration
 theme:
   name: material
   palette:
-    # Light mode (similar to Mutable Instruments clean look)
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: white
-      accent: deep orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-    # Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: black
-      accent: orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
-  font:
-    text: Roboto
-    code: Roboto Mono
+  font: false
   features:
-    - navigation.tabs
-    - navigation.sections
-    - navigation.expand
-    - navigation.path
     - navigation.top
+    - navigation.sections
+    - navigation.footer
     - search.highlight
-    - search.share
-    - content.code.copy
+    - toc.follow
+    - content.tooltips
   icon:
     repo: fontawesome/brands/github
 
-# Navigation
+extra_css:
+  - stylesheets/manual.css
+extra_javascript:
+  - javascripts/manual.js
+
+hooks:
+  - hooks/manual.py
+
+# 開発者向けメモ。内容は本体リポジトリの docs/technical/ にあるため公開しない
+exclude_docs: |
+  delay/SIGNAL_PROCESSING.md
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: ja
+          name: 日本語
+          build: true
+          site_description: Ambivalent Instruments（VCV Rack 用モジュール）のユーザーマニュアル
+          nav_translations:
+            Home: ホーム
+            Getting started: はじめに
+            Delay & space: ディレイ・空間
+            EQ & dynamics: EQ・ダイナミクス
+            Distortion: 歪み
+            Sound sources: 音源
+            Sequencer: シーケンサー
+            Changelog: 更新履歴
+
 nav:
   - Home: index.md
-  - Grainer:
-    - Overview: grainer/index.md
-    - Manual (English): grainer/manual.md
-    - Manual (日本語): grainer/manual_jp.md
-  - EQ8:
-    - Overview: eq8/index.md
-    - Manual (English): eq8/manual.md
-    - Manual (日本語): eq8/manual_jp.md
-  - Feedback EQ8:
-    - Overview: feedback-eq8/index.md
-    - Manual (English): feedback-eq8/manual.md
-    - Manual (日本語): feedback-eq8/manual_jp.md
-  - XFMN-01:
-    - Overview: xfmn01/index.md
-    - Manual (English): xfmn01/manual.md
-    - Manual (日本語): xfmn01/manual_jp.md
-  - Delay:
-    - Overview: delay/index.md
-    - Manual (English): delay/manual.md
-    - Manual (日本語): delay/manual_jp.md
-  - Delay Expander:
-    - Overview: delay-expander/index.md
-    - Manual (English): delay-expander/manual.md
-    - Manual (日本語): delay-expander/manual_jp.md
-  - Modulo:
-    - Overview: modulo/index.md
-    - Manual (English): modulo/manual.md
-    - Manual (日本語): modulo/manual_jp.md
-  - Group-Delay:
-    - Overview: group-delay/index.md
-    - Manual (English): group-delay/manual.md
-    - Manual (日本語): group-delay/manual_jp.md
-  - AutoPanTremolo:
-    - Overview: autopan-tremolo/index.md
-    - Manual (English): autopan-tremolo/manual.md
-    - Manual (日本語): autopan-tremolo/manual_jp.md
-  - Cheby:
-    - Overview: cheby/index.md
-    - Manual (English): cheby/manual.md
-    - Manual (日本語): cheby/manual_jp.md
-  - Seq8:
-    - Overview: seq8/index.md
-    - Manual (English): seq8/manual.md
-    - Manual (日本語): seq8/manual_jp.md
-  - Crackl:
-    - Overview: crackl/index.md
-    - Manual (English): crackl/manual.md
-    - Manual (日本語): crackl/manual_jp.md
-  - Rain:
-    - Overview: rain/index.md
-    - Manual (English): rain/manual.md
-    - Manual (日本語): rain/manual_jp.md
-  - Gurgling:
-    - Overview: gurgling/index.md
-    - Manual (English): gurgling/manual.md
-    - Manual (日本語): gurgling/manual_jp.md
+  - Getting started: guide.md
+  - Delay & space:
+      - Grainer: grainer/index.md
+      - Delay: delay/index.md
+      - Delay Expander: delay-expander/index.md
+      - GroupDelay: group-delay/index.md
+      - AutoPanTremolo: autopan-tremolo/index.md
+  - EQ & dynamics:
+      - EQ8: eq8/index.md
+      - Feedback EQ8: feedback-eq8/index.md
+  - Distortion:
+      - Cheby: cheby/index.md
+      - Modulo: modulo/index.md
+  - Sound sources:
+      - XFMN01: xfmn01/index.md
+      - NØ!SE//ERR: noise-err/index.md
+      - Crackl: crackl/index.md
+      - Rain: rain/index.md
+      - Gurgling: gurgling/index.md
+  - Sequencer:
+      - Seq8: seq8/index.md
   - Changelog: changelog.md
 
-# Markdown extensions
 markdown_extensions:
+  - abbr
   - toc:
       permalink: true
+      toc_depth: 2-3
   - admonition
-  - codehilite:
-      guess_lang: false
-  - def_list
-  - footnotes
-  - meta
-  - pymdownx.arithmatex
-  - pymdownx.betterem:
-      smart_enable: all
-  - pymdownx.caret
-  - pymdownx.critic
+  - attr_list
+  - md_in_html
+  - tables
   - pymdownx.details
-  - pymdownx.emoji:
-      emoji_index: !!python/name:pymdownx.emoji.twemoji
-      emoji_generator: !!python/name:pymdownx.emoji.to_svg
-  - pymdownx.inlinehilite
   - pymdownx.keys
-  - pymdownx.magiclink
-  - pymdownx.mark
-  - pymdownx.smartsymbols
   - pymdownx.superfences
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - pymdownx.tilde
 
-# Extra
+validation:
+  links:
+    anchors: warn
+
 extra:
   generator: false
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/tsugumasa320/Ambivalent-Instruments
