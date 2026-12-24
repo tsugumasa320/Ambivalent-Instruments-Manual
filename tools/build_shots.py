@@ -2,7 +2,7 @@
 """マニュアル用のパネル画像・座標・測定波形を、実際のプラグインから書き出す。
 
 data/modules/*.yml の scenes を集め、VCV Rack のスクリーンショット機能で撮影する。
-  python3 tools/build_shots.py [slug ...]      # 省略時は全モジュール
+  python3 tools/build_shots.py [slug | slug/シーン名 ...]      # 省略時は全モジュール
 
 出力:
   docs/assets/shots/<slug>-<scene>.webp   パネル画像
@@ -44,10 +44,13 @@ def main(slugs):
     scenes = []
     for f in sorted(glob.glob(os.path.join(ROOT, "data/modules/*.yml"))):
         slug = os.path.splitext(os.path.basename(f))[0]
-        if slugs and slug not in slugs:
+        only = {s.split("/")[1] for s in slugs if s.startswith(slug + "/")}
+        if slugs and slug not in slugs and not only:
             continue
         d = yaml.safe_load(open(f, encoding="utf-8"))
         for name, sc in {"default": {}, **(d.get("scenes") or {})}.items():
+            if only and name not in only:
+                continue
             sc = dict(sc or {})
             sc.update(id=f"{slug}-{name}", model=d["model"], measure=name.startswith("m-"))
             sc.setdefault("run", 0.02)
@@ -71,7 +74,7 @@ def main(slugs):
                    CFFIXED_USER_HOME=u)   # 前回の異常終了後に出る「ウインドウを復元」の確認を避ける
         try:
             subprocess.run([RACK, "-u", u, "-t", "3"], env=env, stdout=subprocess.DEVNULL,
-                           stderr=subprocess.DEVNULL, timeout=110)
+                           stderr=subprocess.DEVNULL, timeout=110 + sum(s.get("live", 0) for s in scenes))
         except subprocess.TimeoutExpired:
             print("時間切れ: シーン数か run の秒数を減らしてください")
         lp = os.path.join(u, "log.txt")

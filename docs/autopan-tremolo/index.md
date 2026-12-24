@@ -109,6 +109,8 @@ Positions are approximate. Fine-tune by ear.
 
 Only the speed follows the clock. The start of the movement does not line up with the beat.
 
+If the clock stops, the movement carries on at the last speed. Unplug the cable to make **freq** set the speed in Hz again.
+
 ## Settings to try
 
 Gold rings mark the knobs that differ from the default. Leave any knob not listed at its default.

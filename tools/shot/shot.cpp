@@ -41,14 +41,19 @@ struct SceneModel: plugin::Model { json_t* s; bool done=false;
    for(auto&q:sigs){float y=q.second.next(t,1/sr); for(int c=0;c<q.second.ch;c++)m->inputs[q.first].setVoltage(y,c);} m->process(a);
    if(wantCap&&t>=from){ for(int i:capIn)cap.push_back(m->inputs[i].getVoltage()); for(auto&o:m->outputs)cap.push_back(o.getVoltage()); } }
   app::ModuleWidget* w=mo->createModuleWidget(m);
+  // live: 秒。音を鳴らしながら画面も実時間で動かし、時間とともに育つ表示（Hive の稜線など）を撮れるようにする
+  double live=json_number_value(json_object_get(s,"live"));
+  if(!done&&live>0){ int64_t n=N; double t0=system::getTime(); while(system::getTime()-t0<live){ int64_t to=N+(int64_t)((system::getTime()-t0)*sr);
+    for(;n<to;n++){ a.frame=n; for(auto&q:sigs){float y=q.second.next(n/sr,1/sr); for(int c=0;c<q.second.ch;c++)m->inputs[q.first].setVoltage(y,c);} m->process(a); }
+    w->step(); system::sleep(0.02); } }
   if(!done){ done=true; std::string dir=env("SHOT_OUT","/tmp");
    if(wantCap){ std::ofstream f(dir+"/"+slug+".f32",std::ios::binary); f.write((char*)cap.data(),cap.size()*4); }
    json_t*r=json_object(); json_object_set_new(r,"model",json_string(mo->slug.c_str())); json_object_set_new(r,"sampleRate",json_real(sr)); json_object_set_new(r,"width",json_real(w->box.size.x)); json_object_set_new(r,"height",json_real(w->box.size.y));
    json_t*cols=json_array(); for(int i:capIn)json_array_append_new(cols,json_string(("in:"+(m->inputInfos[i]?m->inputInfos[i]->name:"")).c_str())); for(size_t i=0;i<m->outputs.size();i++)json_array_append_new(cols,json_string(("out:"+(m->outputInfos[i]?m->outputInfos[i]->name:"")).c_str())); json_object_set_new(r,"columns",cols);
    json_t*P=json_array(); for(auto*q:w->getParams()){ auto*pq=q->getParamQuantity(); json_t*j=pos(q,q->paramId,pq?pq->name:"",pq?pq->description:""); if(pq){ float cur=pq->getValue(); auto disp=[&](float x){pq->setImmediateValue(x);std::string z=pq->getDisplayValueString()+pq->getUnit();return z;};
      json_object_set_new(j,"min",json_real(pq->minValue));json_object_set_new(j,"max",json_real(pq->maxValue));json_object_set_new(j,"default",json_real(pq->defaultValue)); json_object_set_new(j,"dispMin",json_string(disp(pq->minValue).c_str()));json_object_set_new(j,"dispDefault",json_string(disp(pq->defaultValue).c_str()));json_object_set_new(j,"dispMid",json_string(disp((pq->minValue+pq->maxValue)/2).c_str()));json_object_set_new(j,"dispMax",json_string(disp(pq->maxValue).c_str())); pq->setImmediateValue(cur); json_object_set_new(j,"value",json_real(cur)); json_object_set_new(j,"display",json_string((pq->getDisplayValueString()+pq->getUnit()).c_str())); } json_array_append_new(P,j);} json_object_set_new(r,"params",P);
-   json_t*I=json_array(); for(auto*q:w->getInputs()){auto*pp=q->getPortInfo(); json_array_append_new(I,pos(q,q->portId,pp?pp->name:"",pp?pp->description:""));} json_object_set_new(r,"inputs",I);
-   json_t*O=json_array(); for(auto*q:w->getOutputs()){auto*pp=q->getPortInfo(); json_array_append_new(O,pos(q,q->portId,pp?pp->name:"",pp?pp->description:""));} json_object_set_new(r,"outputs",O);
+   json_t*I=json_array(); for(auto*q:w->getInputs()){ if(!q->isVisible())continue; auto*pp=q->getPortInfo(); json_array_append_new(I,pos(q,q->portId,pp?pp->name:"",pp?pp->description:""));} json_object_set_new(r,"inputs",I);
+   json_t*O=json_array(); for(auto*q:w->getOutputs()){ if(!q->isVisible())continue; auto*pp=q->getPortInfo(); json_array_append_new(O,pos(q,q->portId,pp?pp->name:"",pp?pp->description:""));} json_object_set_new(r,"outputs",O);
    json_t*L=json_array(); findLights(w,math::Vec(),L); json_object_set_new(r,"lights",L);
    json_t*bp=json_array(); for(auto&b:m->bypassRoutes){json_array_append_new(bp,json_pack("[i,i]",b.inputId,b.outputId));} json_object_set_new(r,"bypass",bp);
    json_dump_file(r,(dir+"/"+slug+".json").c_str(),JSON_INDENT(1)); }

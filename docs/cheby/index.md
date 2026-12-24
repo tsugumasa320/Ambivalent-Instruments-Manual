@@ -23,7 +23,7 @@ Adds higher tones (overtones), such as the octave above, to a simple sound, one 
 At the defaults you **won't hear any effect**. Go in this order:
 
 1. Patch the **SIN** output of an oscillator (a module that makes a raw tone, such as Rack's **VCO**) into **inL** ((1)), and **outL / outR** ((2)) into your audio output (**Audio**).
-2. Move **drywet** ((B)) to the right end (100 %). It distorts a little on the way, but at the right end you are back to the original sound.
+2. Move **drywet** ((B)) to the right end (100 %). Only **H1** is up, so it sounds like the original wherever you leave the knob.
 3. Move **H1** ((A)) to the left end. The sound goes silent for now. Then move **H2** ((A)) to the right end. The note should jump **one octave up**.
 4. Set **H1** just short of the right end (−8 dB) and **H2** to about −10 dB. The two blend into one brighter tone.
 
@@ -146,6 +146,6 @@ How to patch the bright pluck. The keyboard's **GATE** starts the envelope, and 
 ## Good to know
 
 - **Nothing changes.** Either **drywet** is at 0 %, or only **H1** is up. **H1** is the original note, so raise **H2** or higher.
-- **It distorts.** The sliders add up. When you use two or more, keep each at −6 to −12 dB. With **drywet** in the middle, the original is added on top, which also makes it louder.
+- **It distorts.** The sliders add up. When you use two or more, keep each at −6 to −12 dB.
 - **It hardly differs from the input.** The input is too quiet. Patch the oscillator straight in, at full level.
 - **I hear a thump when notes start or end.** When the level changes suddenly, **H2**, **H4**, **H6** and **H8** briefly push the output to one side. Use only odd sliders, or add a filter that removes lows (high-pass) after Cheby.

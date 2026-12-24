@@ -65,11 +65,14 @@ mkdocs serve          # hooks/ を変えたら再起動
     decay は `duty` Hz の減衰音（`len` 秒）を毎秒 `freq` 回（0 なら `start` 秒に 1 回）
   - `automation: [{param, t, value}]` 途中でつまみを動かす
   - `capture: true`、`captureFrom: 秒` 波形を保存。測定専用のシーンは名前を `m-` で始める
+  - `live: 秒` 音を鳴らしながら画面も実時間で動かしてから撮る（時間とともに育つ画面用。Hive）
 - 接続図 `patches`: 相手は一般名（シンセ、キック、LFO…）の箱にする。ケーブルの種類は audio / cv / gate。自社モジュール同士は `slug` で並べられる（`adjacent: true` で隙間なし）。
 
 ## 図の幅と、うまく動かないとき
 
 - 図（SVG）は幅 440 前後で作る。スマホでも切れず、文字も読める。広い図は横スクロールになり、目印が自動で付く。
 - `build_shots.py` は画面が点いていて、ロックされていないときだけ動く（Rack が画面情報を読めないと終了するため）。まれに 1 回だけ失敗することがあるので、もう一度実行する。
+- `build_shots.py loop/slow` のように書くと、1 シーンだけ撮れる。
+- 撮ったあとは必ず `tools/figures/<slug>.py` も実行する（図の作り直しと、長い表示値の短縮をするモジュールがある）。
 - モジュール名は `plugin.json` の `name`（Rack の一覧に出る名前）を使う。
 - 本体の動作を変えたら、画像・測定・図を作り直し、設定例の音も確かめる（`build_shots.py` → `tools/figures/*.py` → `mkdocs build --strict`）。

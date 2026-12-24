@@ -50,6 +50,8 @@ Time runs left to right. The note you played is at the far left; everything afte
 | **Reverse** | Play backwards, for dreamlike swells | A wider, thicker sound (chorus) |
 | **Ping-Pong** (png^2 on the panel) | Alternate left, right, left | Pitch drifts slowly |
 
+In **Octave**, setting **time** below 0.025 seconds does not bring the sound back any sooner. Below 0.05 seconds, low chords sound a little muddy.
+
 **Reverse** records a stretch as long as **time**, then plays it backwards. When you move **time**, the new length starts with the next stretch.
 
 ## Controls
