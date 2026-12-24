@@ -1,0 +1,233 @@
+{
+ "model": "Refractor",
+ "sampleRate": 44100.0,
+ "width": 120.0,
+ "height": 380.0,
+ "columns": [
+  "in:Left audio (each polyphonic channel gets its own reverb)",
+  "out:Left audio",
+  "out:Right audio"
+ ],
+ "params": [
+  {
+   "id": 6,
+   "name": "Shimmer",
+   "description": "How much the selected effect changes the reverb each time it goes around.",
+   "x": 36.02362060546875,
+   "y": 89.76377868652344,
+   "w": 45.0,
+   "h": 45.0000114440918,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dispMin": "0%",
+   "dispDefault": "50%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.550000011920929,
+   "display": "55%"
+  },
+  {
+   "id": 5,
+   "name": "Mode",
+   "description": "",
+   "x": 99.9212646484375,
+   "y": 137.00787353515625,
+   "w": 17.99959945678711,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 5.0,
+   "default": 4.0,
+   "dispMin": "Clean (plain reverb)",
+   "dispDefault": "Pitch (pitch shifter)",
+   "dispMid": "Ring (ring modulator)",
+   "dispMax": "Grain (scattered pitch shifter)",
+   "value": 4.0,
+   "display": "pitch"
+  },
+  {
+   "id": 17,
+   "name": "Space",
+   "description": "Room size and decay time together. Set them separately in the right-click menu.",
+   "x": 28.346458435058594,
+   "y": 164.1732177734375,
+   "w": 35.999969482421875,
+   "h": 36.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.550000011920929,
+   "dispMin": "0%",
+   "dispDefault": "55%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.6800000071525574,
+   "display": "68%"
+  },
+  {
+   "id": 10,
+   "name": "Freeze",
+   "description": "Holds the current reverb. Press again to release.",
+   "x": 99.9212646484375,
+   "y": 178.34646606445312,
+   "w": 17.99959945678711,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "",
+   "dispDefault": "",
+   "dispMid": "",
+   "dispMax": "",
+   "value": 0.0,
+   "display": ""
+  },
+  {
+   "id": 7,
+   "name": "Pitch",
+   "description": "Pitch, grain: transposition. Ring: modulator frequency. Warp: warp time. Rectify: how much of the reverb is rectified.",
+   "x": 20.0787410736084,
+   "y": 224.40945434570312,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": -24.0,
+   "max": 24.0,
+   "default": 12.0,
+   "dispMin": "-24 st",
+   "dispDefault": "+12 st",
+   "dispMid": "+0 st",
+   "dispMax": "+24 st",
+   "value": -12.0,
+   "display": "-12 st"
+  },
+  {
+   "id": 2,
+   "name": "Damping",
+   "description": "Makes the highs fade faster than the rest.",
+   "x": 60.0,
+   "y": 224.40945434570312,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.4000000059604645,
+   "dispMin": "0%",
+   "dispDefault": "40%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.25,
+   "display": "25%"
+  },
+  {
+   "id": 8,
+   "name": "Dry/wet mix",
+   "description": "",
+   "x": 99.9212646484375,
+   "y": 224.40945434570312,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.4000000059604645,
+   "dispMin": "0%",
+   "dispDefault": "40%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.5,
+   "display": "50%"
+  }
+ ],
+ "inputs": [
+  {
+   "id": 10,
+   "name": "Space CV (±5 V moves the knob ±50%)",
+   "description": "",
+   "x": 16.535432815551758,
+   "y": 273.4252014160156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 5,
+   "name": "Shimmer CV (±5 V moves the knob ±50%)",
+   "description": "",
+   "x": 45.51171112060547,
+   "y": 273.4252014160156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 7,
+   "name": "Pitch CV (1 V/oct; in pitch and grain, knob + CV stop at ±24 semitones)",
+   "description": "",
+   "x": 74.48828887939453,
+   "y": 273.4252014160156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 9,
+   "name": "Freeze trigger or gate",
+   "description": "",
+   "x": 103.46456909179688,
+   "y": 273.4252014160156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Left audio (each polyphonic channel gets its own reverb)",
+   "description": "",
+   "x": 16.535432815551758,
+   "y": 314.1732482910156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right audio (uses left when unplugged)",
+   "description": "",
+   "x": 45.51171112060547,
+   "y": 314.1732482910156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "outputs": [
+  {
+   "id": 0,
+   "name": "Left audio",
+   "description": "",
+   "x": 74.48828887939453,
+   "y": 314.1732482910156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right audio",
+   "description": "",
+   "x": 103.46456909179688,
+   "y": 314.1732482910156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "lights": [
+  {
+   "id": 6,
+   "x": 99.92125701904297,
+   "y": 178.34646606445312,
+   "name": "Freeze"
+  }
+ ],
+ "bypass": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ]
+}

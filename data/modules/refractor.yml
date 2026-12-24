@@ -1,0 +1,68 @@
+model: Refractor
+name: Refractor
+tagline:
+  en: "Reverb that changes as it fades: rising octaves, bells, tremolo, rust"
+  ja: "音のあとの響きが、消えていく間に姿を変えるリバーブ。昇るオクターブ、鐘、トレモロ、錆びた響き"
+labels: {Shimmer: shimmer, Mode: mode, Space: space, Freeze: freeze, Pitch: pitch, Damping: damp, Dry/wet mix: mix}
+controls:
+  A: {params: [Shimmer]}
+  B: {params: [Mode]}
+  C: {params: [Space]}
+  D: {params: [Freeze]}
+  E: {params: [Pitch]}
+  F: {params: [Damping]}
+  G: {params: [Dry/wet mix]}
+jacks:   # 端子は番号で指定（10=space 5=shimmer 7=v/oct 9=freeze 0,1=in / 0,1=out）
+  1: {in: [10]}
+  2: {in: [5]}
+  3: {in: [7]}
+  4: {in: [9]}
+  5: {in: [0, 1]}
+  6: {out: [0, 1]}
+patches:
+  basic:
+    columns:
+      - {id: src, label: {en: "Synth, etc.", ja: シンセなど}, ports: [L, R]}
+      - {id: r, slug: refractor}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.L, r.in.0]
+      - [src.R, r.in.1]
+      - [r.out.0, out.L]
+      - [r.out.1, out.R]
+scenes:
+  default: {run: 2, inputs: &play {0: {type: decay, freq: 3, len: 0.2, duty: 220, amp: 5}}}
+  # 付属プリセットと同じ値
+  choir:     # 03_Sinking choir
+    params: {Shimmer: 0.55, Space: 0.68, Pitch: -12, Damping: 0.25, Dry/wet mix: 0.5}
+    inputs: *play
+    run: 2
+  grain:     # 04_Grain cloud
+    params: {Shimmer: 0.7, Mode: 5, Space: 0.8, Damping: 0.3, Dry/wet mix: 0.6}
+    inputs: *play
+    run: 2
+  tremolo:   # 06_Tremolo room
+    params: {Shimmer: 0.8, Mode: 3, Pitch: -12.9, Dry/wet mix: 0.5}
+    inputs: *play
+    run: 2
+  # 図の測定用。200 Hz の短い音を 1 つ入れ、返ってくる音だけを録る
+  m-clean: &m
+    params: {Mode: 0, Dry/wet mix: 1}
+    inputs: {0: {type: decay, freq: 0, start: 0.1, len: 0.06, duty: 200, amp: 5}}
+    run: 4
+    capture: true
+  m-rectify: {<<: *m, params: {Mode: 1, Dry/wet mix: 1}}
+  m-warp: {<<: *m, params: {Mode: 2, Dry/wet mix: 1}}
+  m-ring: {<<: *m, params: {Mode: 3, Dry/wet mix: 1}}
+  m-pitch: {<<: *m, params: {Mode: 4, Dry/wet mix: 1}}
+  m-grain: {<<: *m, params: {Mode: 5, Dry/wet mix: 1}}
+  m-ss: {<<: *m, params: {Shimmer: 0.2, Space: 0.35, Dry/wet mix: 1}}
+  m-sl: {<<: *m, params: {Shimmer: 0.2, Space: 0.7, Dry/wet mix: 1}}
+  m-ls: {<<: *m, params: {Shimmer: 0.8, Space: 0.35, Dry/wet mix: 1}}
+  m-ll: {<<: *m, params: {Shimmer: 0.8, Space: 0.7, Dry/wet mix: 1}}
+  m-freeze: {<<: *m, params: {Mode: 4, Dry/wet mix: 1}, run: 6, automation: [{param: Freeze, t: 0.8, value: 1}]}
+  m-tremolo: {<<: *m, params: {Shimmer: 0.8, Mode: 3, Pitch: -12.9, Dry/wet mix: 1}}
+  m-tn: &t {params: {Shimmer: 0.8, Mode: 3, Pitch: -12.9, Dry/wet mix: 1}, inputs: {0: {type: noise, amp: 3}}, run: 8, capture: true}
+  m-tn0: {<<: *t, params: {Mode: 0, Dry/wet mix: 1}}
+  m-ts: {<<: *t, inputs: {0: {type: saw, freq: 110, amp: 5}}}
+  m-ts100: {<<: *t, params: {Shimmer: 1, Mode: 3, Pitch: -12.9, Dry/wet mix: 1, Space: 0}, inputs: {0: {type: noise, amp: 3}}}

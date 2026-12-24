@@ -1,0 +1,95 @@
+model: CodecDecay
+name: Codec Decay
+tagline:
+  en: "Turns a clean sound into a bad stream: watery, muffled, dropping out"
+  ja: "きれいな音を、圧縮しすぎた動画や途切れる通話の音に変える"
+labels: {Loss: loss, Character: switch, Dropout: dropout, Freeze: freeze, Tone: tone, Time: time, Tail: tail, Mix: mix}
+controls:
+  A: {params: [Loss], side: left}
+  B: {params: [Character]}
+  C: {params: [Dropout], side: right}
+  D: {params: [Freeze]}
+  E: {params: [Tone]}
+  F: {params: [Time]}
+  G: {params: [Tail]}
+  H: {params: [Mix]}
+jacks:   # 端子は番号で指定（5=tone 3=time 8=tail 6=mix 2=loss 4=dropout 7=freeze 0,1=in / 2=drop 0,1=out）
+  1: {in: [5]}
+  2: {in: [3]}
+  3: {in: [8]}
+  4: {in: [6]}
+  5: {in: [2]}
+  6: {in: [4]}
+  7: {in: [7]}
+  8: {out: [2]}
+  9: {in: [0, 1]}
+  10: {out: [0, 1]}
+patches:
+  basic:
+    columns:
+      - {id: src, label: {en: "Synth, drums", ja: シンセ、ドラム}, ports: [L, R]}
+      - {id: c, slug: codec-decay}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.L, c.in.0]
+      - [src.R, c.in.1]
+      - [c.out.0, out.L]
+      - [c.out.1, out.R]
+scenes:
+  call:
+    params: {Loss: 0.85, Dropout: 0.17, Time: 0.35}
+    inputs: &saw {0: {type: saw, freq: 110, amp: 5}}
+    run: 2
+    capture: true
+  ghost:
+    params: {Loss: 0.6, Character: 1, Tail: 0.3}
+    inputs: *saw
+    run: 2
+    capture: true
+  glitch:
+    params: {Dropout: -0.45, Time: 0.3}
+    inputs: *saw
+    run: 2
+    capture: true
+  # 図の測定用
+  m-l0: &n   # のこぎり波（倍音が等間隔に並ぶ）を入れ、残る音を見る
+    params: {Loss: 0}
+    inputs: *saw
+    run: 1.6
+    capture: true
+  m-l30: {<<: *n, params: {Loss: 0.3}}
+  m-l60: {<<: *n, params: {Loss: 0.6}}
+  m-l80: {<<: *n, params: {Loss: 0.8}}
+  m-l90: {<<: *n, params: {Loss: 0.9}}
+  m-l100: {<<: *n, params: {Loss: 1}}
+  m-n0: &w   # ノイズの打音
+    params: {Loss: 0}
+    inputs: &hit {0: {type: noisedecay, freq: 2, start: 0.2, len: 0.06, amp: 5}}
+    run: 2.2
+    capture: true
+  m-n60: {<<: *w, params: {Loss: 0.6}}
+  m-n80: {<<: *w, params: {Loss: 0.8}}
+  m-n95: {<<: *w, params: {Loss: 0.95}}
+  m-g60: {<<: *w, params: {Loss: 0.6, Character: 1}}
+  m-b60: {<<: *w, params: {Loss: 0.6, Character: 2}}
+  m-b100: {<<: *w, params: {Loss: 1, Character: 2}}
+  m-sg60: {<<: *n, params: {Loss: 0.6, Character: 1}}
+  m-sg0: {<<: *n, params: {Loss: 0, Character: 1}}
+  m-sb60: {<<: *n, params: {Loss: 0.6, Character: 2}}
+  m-stut: &d
+    params: {Loss: 0, Dropout: -0.4, Time: 0.2}
+    inputs: {0: {type: decay, freq: 6, len: 0.04, duty: 150, amp: 5}}
+    run: 3
+    capture: true
+  m-mute: {<<: *d, params: {Loss: 0, Dropout: 0.4, Time: 0.2}}
+  m-tail0: {<<: *w, params: {Loss: 0.6, Tail: 0}, inputs: &one {0: {type: noisedecay, freq: 0, start: 0.2, len: 0.06, amp: 5}}, run: 4}
+  m-tail50: {<<: *w, params: {Loss: 0.6, Tail: 0.5}, inputs: *one, run: 4}
+  m-tail90: {<<: *w, params: {Loss: 0.6, Tail: 0.9}, inputs: *one, run: 4}
+  m-tail100: {<<: *w, params: {Loss: 0.6, Tail: 1}, inputs: *one, run: 6}
+  m-tail100b: {<<: *w, params: {Loss: 0.8, Tail: 1, Time: 0.2}, inputs: *one, run: 6}
+  m-g80: {<<: *w, params: {Loss: 0.8, Character: 1}}
+  m-b80: {<<: *w, params: {Loss: 0.8, Character: 2}}
+  m-freeze: {<<: *n, params: {Loss: 0.6, Time: 0, Freeze: 1}, inputs: {0: {type: decay, freq: 0, start: 0.5, len: 0.3, duty: 220, amp: 5}}, run: 4}
+  m-freeze50: {<<: *n, params: {Loss: 0.6, Time: 0.5, Freeze: 1}, inputs: {0: {type: decay, freq: 0, start: 0.5, len: 0.3, duty: 220, amp: 5}}, run: 4}
+  m-freeze100: {<<: *n, params: {Loss: 0.6, Time: 1, Freeze: 1}, inputs: {0: {type: decay, freq: 0, start: 0.5, len: 0.3, duty: 220, amp: 5}}, run: 4}
+  m-cv: {<<: *n, params: {Loss: 0}, inputs: {0: {type: saw, freq: 110, amp: 5}, 4: {type: const, amp: 5}}}

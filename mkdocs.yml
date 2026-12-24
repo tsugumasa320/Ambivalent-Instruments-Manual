@@ -78,6 +78,9 @@ nav:
       - Delay Expander: delay-expander/index.md
       - GroupDelay: group-delay/index.md
       - AutoPanTremolo: autopan-tremolo/index.md
+      - Spatial 360: spatial360/index.md
+      - Refractor: refractor/index.md
+      - Loop: loop/index.md
   - EQ & dynamics:
       - EQ8: eq8/index.md
       - Feedback EQ8: feedback-eq8/index.md
@@ -86,12 +89,16 @@ nav:
       - Lowsn: lowsn/index.md
       - Cheby: cheby/index.md
       - Modulo: modulo/index.md
+      - Codec Decay: codec-decay/index.md
   - Sound sources:
       - XFMN01: xfmn01/index.md
       - NØ!SE//ERR: noise-err/index.md
       - Crackl: crackl/index.md
       - Rain: rain/index.md
       - Gurgling: gurgling/index.md
+      - Hive: hive/index.md
+      - Glitch Osc: glitch-osc/index.md
+      - Forbidden Boids: forbidden-boids/index.md
   - Sequencer:
       - Seq8: seq8/index.md
   - Changelog: changelog.md

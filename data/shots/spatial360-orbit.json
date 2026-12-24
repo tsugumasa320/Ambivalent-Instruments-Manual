@@ -1,0 +1,154 @@
+{
+ "model": "Spatial360",
+ "sampleRate": 44100.0,
+ "width": 90.0,
+ "height": 380.0,
+ "columns": [
+  "in:Sound",
+  "out:Left ear",
+  "out:Right ear"
+ ],
+ "params": [
+  {
+   "id": 4,
+   "name": "Spin",
+   "description": "Circles the sound around your head. Center stops it where it is",
+   "x": 45.0,
+   "y": 164.1732177734375,
+   "w": 35.999969482421875,
+   "h": 36.0,
+   "min": -1.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "-4 turns/s",
+   "dispDefault": "0 turns/s",
+   "dispMid": "0 turns/s",
+   "dispMax": "4 turns/s",
+   "value": 0.32465800642967224,
+   "display": "0.1 turns/s"
+  },
+  {
+   "id": 5,
+   "name": "Distance",
+   "description": "Farther away: quieter and duller, with more of the room in the balance",
+   "x": 15.649606704711914,
+   "y": 223.2283477783203,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "0%",
+   "dispDefault": "0%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.0,
+   "display": "0%"
+  },
+  {
+   "id": 6,
+   "name": "Room",
+   "description": "Walls around you: from no echo to a large hall",
+   "x": 45.0,
+   "y": 223.2283477783203,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "0%",
+   "dispDefault": "0%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.25,
+   "display": "25%"
+  },
+  {
+   "id": 7,
+   "name": "Drift",
+   "description": "Lets the sound wander slowly around its spot",
+   "x": 74.35039520263672,
+   "y": 223.2283477783203,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "0%",
+   "dispDefault": "0%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.0,
+   "display": "0%"
+  }
+ ],
+ "inputs": [
+  {
+   "id": 4,
+   "name": "Distance CV",
+   "description": "10 V is the full range. Adds to the knob",
+   "x": 15.649606704711914,
+   "y": 273.4252014160156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 5,
+   "name": "Room CV",
+   "description": "10 V is the full range. Adds to the knob",
+   "x": 45.0,
+   "y": 273.4252014160156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 3,
+   "name": "Angle CV",
+   "description": "10 V is one full turn, clockwise: front, right, back, left",
+   "x": 74.35039520263672,
+   "y": 273.4252014160156,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Sound",
+   "description": "Each channel of a polyphonic cable is placed on its own",
+   "x": 15.649606704711914,
+   "y": 312.99212646484375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "outputs": [
+  {
+   "id": 0,
+   "name": "Left ear",
+   "description": "",
+   "x": 45.0,
+   "y": 312.99212646484375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right ear",
+   "description": "",
+   "x": 74.35039520263672,
+   "y": 312.99212646484375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "lights": [],
+ "bypass": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ]
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "model": "CodecDecay",
+ "sampleRate": 44100.0,
+ "width": 120.0,
+ "height": 380.0,
+ "columns": [
+  "in:Left audio",
+  "out:Left audio",
+  "out:Right audio",
+  "out:Dropout gate (10V while the sound stutters or cuts out)"
+ ],
+ "params": [
+  {
+   "id": 0,
+   "name": "Loss",
+   "description": "How much sound the codec throws away: from clean, through watery artefacts, to a thin remnant of the strongest tones. The volume stays steady",
+   "x": 60.0,
+   "y": 87.40157318115234,
+   "w": 53.859291076660156,
+   "h": 53.859371185302734,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.6000000238418579,
+   "dispMin": "0%",
+   "dispDefault": "60%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.6000000238418579,
+   "display": "60%"
+  },
+  {
+   "id": 1,
+   "name": "Character",
+   "description": "",
+   "x": 11.515748023986816,
+   "y": 161.22047424316406,
+   "w": 13.456999778747559,
+   "h": 28.347660064697266,
+   "min": 0.0,
+   "max": 2.0,
+   "default": 0.0,
+   "dispMin": "Codec (low bit-rate)",
+   "dispDefault": "Codec (low bit-rate)",
+   "dispMid": "Ghost (only what the codec throws away)",
+   "dispMax": "Blur (phase smear)",
+   "value": 1.0,
+   "display": "ghost"
+  },
+  {
+   "id": 5,
+   "name": "Dropout",
+   "description": "How often packets fail. Left: the sound sticks and stutters (blue). Right: it cuts out (red). Centre: never",
+   "x": 65.90550994873047,
+   "y": 157.6771697998047,
+   "w": 28.34758949279785,
+   "h": 28.347679138183594,
+   "min": -1.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "Stutter 100%",
+   "dispDefault": "Off",
+   "dispMid": "Off",
+   "dispMax": "Mute 100%",
+   "value": 0.0,
+   "display": "Off"
+  },
+  {
+   "id": 8,
+   "name": "Freeze",
+   "description": "Holds the current sound. If the input is silent, waits for the next sound (dim light) and holds that. Time sets how quickly the held sound follows the input",
+   "x": 103.93701171875,
+   "y": 157.6771697998047,
+   "w": 17.99959945678711,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "Off",
+   "dispDefault": "Off",
+   "dispMid": "On",
+   "dispMax": "On",
+   "value": 0.0,
+   "display": "Off"
+  },
+  {
+   "id": 2,
+   "name": "Tone",
+   "description": "Where the codec saves bits: dark loses the highs first, bright loses the lows first. Also sets the centre of Focus (see the menu)",
+   "x": 16.535432815551758,
+   "y": 204.33070373535156,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 2.0,
+   "default": 1.0,
+   "dispMin": "Dark 100%",
+   "dispDefault": "Neutral",
+   "dispMid": "Neutral",
+   "dispMax": "Bright 100%",
+   "value": 1.0,
+   "display": "Neutral"
+  },
+  {
+   "id": 3,
+   "name": "Time",
+   "description": "How fast the damage changes, and how long each dropout lasts. Left: slow and smeared. Right: fast and garbled",
+   "x": 45.51171112060547,
+   "y": 204.33070373535156,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dispMin": "0% (128 ms packets)",
+   "dispDefault": "50% (35 ms packets)",
+   "dispMid": "50% (35 ms packets)",
+   "dispMax": "100% (12 ms packets)",
+   "value": 0.5,
+   "display": "50% (35 ms)"
+  },
+  {
+   "id": 6,
+   "name": "Tail",
+   "description": "First half: a diffuse smear. Second half: the smear lasts longer and the output is fed back into the codec, so it decays a little more each time",
+   "x": 74.48828887939453,
+   "y": 204.33070373535156,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "0% (smear 0%)",
+   "dispDefault": "0% (smear 0%)",
+   "dispMid": "50% (smear 100%)",
+   "dispMax": "100% (smear + re-encode 100%)",
+   "value": 0.30000001192092896,
+   "display": "30% (smear 60%)"
+  },
+  {
+   "id": 7,
+   "name": "Mix",
+   "description": "",
+   "x": 103.46456909179688,
+   "y": 204.33070373535156,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "dispMin": "0%",
+   "dispDefault": "100%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 1.0,
+   "display": "100%"
+  }
+ ],
+ "inputs": [
+  {
+   "id": 5,
+   "name": "Tone CV (from centre: -5V = dark, +5V = bright)",
+   "description": "",
+   "x": 16.535432815551758,
+   "y": 245.0787353515625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 3,
+   "name": "Time CV (10V = full range, adds to the knob)",
+   "description": "",
+   "x": 45.51171112060547,
+   "y": 245.0787353515625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 8,
+   "name": "Tail CV (10V = full range, adds to the knob)",
+   "description": "",
+   "x": 74.48828887939453,
+   "y": 245.0787353515625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 6,
+   "name": "Mix CV (10V = full range, adds to the knob)",
+   "description": "",
+   "x": 103.46456909179688,
+   "y": 245.0787353515625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 2,
+   "name": "Loss CV (10V = full range, adds to the knob)",
+   "description": "",
+   "x": 16.535432815551758,
+   "y": 282.283447265625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 4,
+   "name": "Dropout CV (from centre: -5V = full stutter, +5V = full mute)",
+   "description": "",
+   "x": 45.51171112060547,
+   "y": 282.283447265625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 7,
+   "name": "Freeze gate (holds while high)",
+   "description": "",
+   "x": 74.48828887939453,
+   "y": 282.283447265625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Left audio",
+   "description": "",
+   "x": 16.535432815551758,
+   "y": 319.4881896972656,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right audio (normalled to left)",
+   "description": "",
+   "x": 45.51171112060547,
+   "y": 319.4881896972656,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "outputs": [
+  {
+   "id": 2,
+   "name": "Dropout gate (10V while the sound stutters or cuts out)",
+   "description": "",
+   "x": 103.46456909179688,
+   "y": 282.283447265625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Left audio",
+   "description": "",
+   "x": 74.48828887939453,
+   "y": 319.4881896972656,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right audio",
+   "description": "",
+   "x": 103.46456909179688,
+   "y": 319.4881896972656,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "lights": [
+  {
+   "id": 0,
+   "x": 103.93700408935547,
+   "y": 157.6771697998047,
+   "name": ""
+  }
+ ],
+ "bypass": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ]
+}

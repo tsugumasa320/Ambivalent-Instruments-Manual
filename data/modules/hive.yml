@@ -1,0 +1,79 @@
+model: Hive
+name: Hive
+tagline:
+  en: "A slowly shifting drone that plays by itself, or a moving filter for any sound you patch in"
+  ja: "つなぐだけで鳴り、ゆっくり姿を変え続けるドローン音源。音を入れると、動くフィルターになる"
+labels: {Color: color, Sharp: sharp, Freeze: freeze, Pitch: pitch, Spread: spread, Detune: detune, Motion: motion, Speed: speed}
+controls:
+  A: {at: [[90, 93.8, 153.5, 104.8]], side: left}
+  B: {params: [Color]}
+  C: {params: [Freeze], side: right}
+  D: {params: [Sharp]}
+  E: {params: [Pitch]}
+  F: {params: [Spread]}
+  G: {params: [Detune]}
+  H: {params: [Motion]}
+  I: {params: [Speed]}
+jacks:
+  1: {in: [Pitch (1V/oct)]}
+  2: {in: [Color CV (10%/V)]}
+  3: {in: [Sharp CV (10%/V)]}
+  4: {in: [Motion CV (10%/V)]}
+  5: {in: [Speed CV (0.75 oct/V)]}
+  6: {in: [Left audio, Right audio]}
+  7: {in: [Freeze gate]}
+  8: {out: [Left audio, Right audio]}
+patches:
+  basic:
+    columns:
+      - {id: h, slug: hive}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [h.out.Left audio, out.L]
+      - [h.out.Right audio, out.R]
+  filter:
+    columns:
+      - {id: src, label: {en: Any sound, ja: 好きな音}, ports: [out]}
+      - {id: h, slug: hive, scene: filter}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.out, h.in.Left audio]
+      - [h.out.Left audio, out.L]
+      - [h.out.Right audio, out.R]
+scenes:
+  # live: 画面の稜線は 2 秒に 1 本ずつ育つので、鳴らしながら実時間で動かして撮る秒数（撮影側が対応していないと画面が平らになる）
+  default: {run: 3, live: 32}
+  choir:
+    params: {Color: 0.25, Sharp: 0.55, Detune: 0.353553, Speed: 1.584963}
+    run: 3
+    live: 24
+    capture: true
+  wind:
+    params: {Color: 0.8, Sharp: 0.85, Pitch: 12, Motion: 0.7, Speed: 2.584963}
+    run: 3
+    live: 24
+    capture: true
+  note:
+    params: {Pitch: 3, Spread: 0, Detune: 0.353553, Motion: 0.2}
+    run: 3
+    live: 24
+    capture: true
+  filter:
+    params: {Color: 0.6, Sharp: 0.65, Speed: 2.584963}
+    inputs: {Left audio: {type: noise, amp: 5}}
+    run: 3
+    live: 24
+    capture: true
+  # 図 shapes の測定用: 動きを止め、あらゆる高さを同じだけ含むノイズを入れて、フィルターの形を測る
+  m-c50: &m
+    params: {Motion: 0}
+    inputs: {Left audio: {type: noise, amp: 5}}
+    run: 6
+    captureFrom: 1
+    capture: true
+  m-c20: {<<: *m, params: {Motion: 0, Color: 0.2}}
+  m-c80: {<<: *m, params: {Motion: 0, Color: 0.8}}
+  m-s10: {<<: *m, params: {Motion: 0, Sharp: 0.1}}
+  m-s90: {<<: *m, params: {Motion: 0, Sharp: 0.9}}
+  # 図 screen の測定用
+  m-move: {params: {Speed: 2.584963}, inputs: {Left audio: {type: noise, amp: 5}}, run: 30.2, captureFrom: 1, capture: true}

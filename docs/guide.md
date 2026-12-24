@@ -79,7 +79,7 @@ You can't break anything. When you get lost, double-click the knobs and start ov
 
 - **Left and right.** With only one cable, use **in L**. Stereo effects send it to both sides.
 - **Knob and jack together.** A signal at a jack is normally added to the knob's position. Set the knob first; the signal moves it from there.
-- **Chords.** Effects accept polyphonic cables and treat each note separately. [Grainer](grainer/index.md) is the exception: it mixes the notes into one.
+- **Chords.** Effects accept polyphonic cables and treat each note separately. [Grainer](grainer/index.md) and [Loop](loop/index.md) are the exceptions: they mix the notes into one.
 - **Compare with and without.** Right-click the panel and choose **Bypass**. An effect then lets the sound through unchanged.
 - **More options.** Some modules have extra settings in the same right-click menu. Their pages list them.
 

@@ -1,0 +1,69 @@
+model: Spatial360
+name: Spatial 360
+tagline:
+  en: "Places a sound anywhere around your head, and circles it. For headphones"
+  ja: "音を頭のまわりの好きな場所に置き、ぐるぐる回すエフェクト。ヘッドホン用"
+labels: {Spin: spin, Distance: distance, Room: room, Drift: drift}
+controls:
+  A: {at: [[45, 80.3, 81.7, 93.3]], side: left}
+  B: {params: [Spin], side: right}
+  C: {params: [Distance]}
+  D: {params: [Room], side: left}
+  E: {params: [Drift]}
+jacks:
+  1: {in: [Distance CV]}
+  2: {in: [Room CV]}
+  3: {in: [Angle CV]}
+  4: {in: [Sound]}
+  5: {out: [Left ear, Right ear]}
+patches:
+  basic:
+    columns:
+      - {id: src, label: {en: "Synth, drums", ja: シンセ、ドラム等}, ports: [out]}
+      - {id: s, slug: spatial360}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.out, s.in.Sound]
+      - [s.out.Left ear, out.L]
+      - [s.out.Right ear, out.R]
+  lfo:
+    columns:
+      - - {id: src, label: {en: Synth, ja: シンセ}, ports: [out]}
+        - {id: lfo, label: {en: "LFO", ja: LFO}, ports: [SAW]}
+      - {id: s, slug: spatial360}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.out, s.in.Sound]
+      - [lfo.SAW, s.in.Angle CV, cv]
+      - [s.out.Left ear, out.L]
+      - [s.out.Right ear, out.R]
+scenes:
+  default: {run: 0.5, inputs: {Sound: {type: saw, freq: 110, amp: 5}}}
+  orbit:
+    params: {Spin: 0.324658, Room: 0.25}
+    inputs: {Sound: {type: saw, freq: 110, amp: 5}}
+    run: 6
+  distant:
+    params: {Left / right: -0.707, Front / back: -0.707, Distance: 0.7, Room: 0.6}
+    also: {ball: {en: "left, behind you", ja: 左の後ろ}}
+    inputs: {Sound: {type: saw, freq: 110, amp: 5}}
+    run: 0.5
+  wander:
+    params: {Left / right: 0, Front / back: 1, Room: 0.3, Drift: 0.6}
+    also: {ball: {en: straight ahead, ja: 正面}}
+    inputs: {Sound: {type: saw, freq: 110, amp: 5}}
+    run: 0.5
+  # 図の測定用
+  m-turn:   # 正面から時計回りに 1 周
+    params: {Left / right: 0, Front / back: 1}
+    inputs: {Sound: {type: noise, amp: 5}, Angle CV: {type: ramp, amp: 10, len: 8}}
+    run: 8
+    capture: true
+  m-near: &d
+    params: {Left / right: 0, Front / back: 1}
+    inputs: {Sound: {type: noisedecay, freq: 0, start: 0.05, len: 0.015, amp: 5}}
+    run: 1.3
+    capture: true
+  m-far: {<<: *d, params: {Left / right: 0, Front / back: 1, Distance: 0.6}}
+  m-room: {<<: *d, params: {Left / right: 0, Front / back: 1, Room: 0.6}}
+  m-farroom: {<<: *d, params: {Left / right: 0, Front / back: 1, Distance: 0.6, Room: 0.6}}

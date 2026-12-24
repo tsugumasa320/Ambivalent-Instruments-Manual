@@ -1,0 +1,78 @@
+model: ForbiddenBoids
+name: Forbidden Boids
+tagline:
+  en: "A flock of birds picks which pitches you hear: whistles, wind, frozen chords"
+  ja: "鳥の群れが、聞こえる音を決めるノイズ音源。口笛、風、止まった和音"
+labels:
+  Flock (tight to scattered): flock
+  Where the flock gathers (pitch): where
+  Height (higher = louder): height
+  Level: level
+  Birds: birds
+  Flight speed: speed
+  Hold (birds leave their sound behind): hold
+controls:
+  A: {at: [[105, 93.2, 190, 104.8]], side: left}
+  B: {params: [Where the flock gathers (pitch)], side: left}
+  C: {params: [Height (higher = louder)], side: right}
+  D: {params: [Level], side: right}
+  E: {params: [Flock (tight to scattered)], side: left}
+  F: {params: [Birds], side: left}
+  G: {params: [Flight speed], side: right}
+  H: {params: [Hold (birds leave their sound behind)], side: right}
+jacks:
+  1: {in: [Flock CV (±5 V = ±50%)]}
+  2: {in: [Where CV (±5 V = ±50%)]}
+  3: {in: [Height CV (±5 V = ±50%)]}
+  4: {in: [Level CV (±5 V = ±50%)]}
+  5: {in: [Birds CV (25 birds per volt)]}
+  6: {in: [Speed CV (±5 V = ±50%)]}
+  7: {in: ["3", "5"]}
+  8: {in: ["2"]}
+  9: {in: [Hold gate (holds while high)]}
+  10: {out: [Left, Right]}
+patches:
+  basic:
+    columns:
+      - {id: b, slug: forbidden-boids}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [b.out.Left, out.L]
+      - [b.out.Right, out.R]
+  carve:
+    columns:
+      - - {id: src, label: {en: Pad or drums, ja: パッド、ドラム}, ports: [out]}
+        - {id: lfo, label: {en: "Slow LFO", ja: 遅い LFO}, ports: [SIN]}
+      - {id: b, slug: forbidden-boids}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.out, b.in.3]
+      - [lfo.SIN, b.in.0, cv]
+      - [b.out.Left, out.L]
+      - [b.out.Right, out.R]
+scenes:
+  default: {run: 6}
+  whistle:
+    params: {Flock (tight to scattered): 0, Where the flock gathers (pitch): 0.596306, Birds: 40}
+    run: 6
+  wind:
+    params: {Flock (tight to scattered): 0.85, Where the flock gathers (pitch): 0.403694, Flight speed: 0.2474874, Birds: 180, Level: 0.476597}
+    run: 10
+  chord:
+    params: {Birds: 8, Flight speed: 0}
+    run: 10   # 置いた直後は約 8 秒かけて集まってから止まる
+  # 図の測定用
+  m-tight: {params: {Flock (tight to scattered): 0}, run: 12, captureFrom: 4, capture: true}
+  m-mid: {run: 12, captureFrom: 4, capture: true}
+  m-wide: {params: {Flock (tight to scattered): 1}, run: 12, captureFrom: 4, capture: true}
+  m-move: &h   # where を低い所から高い所へ動かす。hold なし
+    params: {Flock (tight to scattered): 0, Where the flock gathers (pitch): 0.2}
+    automation: &a [{param: Where the flock gathers (pitch), t: 4, value: 0.3}, {param: Where the flock gathers (pitch), t: 5, value: 0.4}, {param: Where the flock gathers (pitch), t: 6, value: 0.5}, {param: Where the flock gathers (pitch), t: 7, value: 0.6}, {param: Where the flock gathers (pitch), t: 8, value: 0.7}, {param: Where the flock gathers (pitch), t: 9, value: 0.8}]
+    run: 11
+    captureFrom: 2.5
+    capture: true
+  m-hold:
+    <<: *h
+    params: {Flock (tight to scattered): 0, Where the flock gathers (pitch): 0.2, Hold (birds leave their sound behind): 1}
+  m-low: {params: {Height (higher = louder): 0.1}, run: 8, captureFrom: 4, capture: true}
+  m-saw: {inputs: {"3": {type: saw, freq: 110, amp: 5}}, run: 8, captureFrom: 4, capture: true}

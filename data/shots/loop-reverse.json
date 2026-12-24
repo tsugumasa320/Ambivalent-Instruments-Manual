@@ -1,0 +1,231 @@
+{
+ "model": "Loop",
+ "sampleRate": 44100.0,
+ "width": 90.0,
+ "height": 380.0,
+ "columns": [
+  "in:Left / mono audio",
+  "in:Right audio",
+  "out:Left audio",
+  "out:Right audio"
+ ],
+ "params": [
+  {
+   "id": 4,
+   "name": "Record",
+   "description": "Press to record, press again to loop. Hold for 0.6 seconds to erase everything",
+   "x": 45.0,
+   "y": 104.52756500244141,
+   "w": 54.625984191894531,
+   "h": 51.673229217529297,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "",
+   "dispDefault": "",
+   "dispMid": "",
+   "dispMax": "",
+   "value": 0.0,
+   "display": ""
+  },
+  {
+   "id": 5,
+   "name": "Undo",
+   "description": "Back to the previous take; press again to redo. While recording, throws the take away",
+   "x": 15.649606704711914,
+   "y": 157.67716979980469,
+   "w": 17.999599456787109,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "",
+   "dispDefault": "",
+   "dispMid": "",
+   "dispMax": "",
+   "value": 0.0,
+   "display": ""
+  },
+  {
+   "id": 7,
+   "name": "Freeze",
+   "description": "Keeps the loop as it is and stops adding the input to it",
+   "x": 74.350395202636719,
+   "y": 157.67716979980469,
+   "w": 17.999599456787109,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "Off",
+   "dispDefault": "Off",
+   "dispMid": "On",
+   "dispMax": "On",
+   "value": 1.0,
+   "display": "On"
+  },
+  {
+   "id": 1,
+   "name": "Rate",
+   "description": "Playback speed. Negative plays backwards, 0 stops the tape",
+   "x": 45.0,
+   "y": 157.67716979980469,
+   "w": 35.999969482421875,
+   "h": 36.0,
+   "min": -2.0,
+   "max": 2.0,
+   "default": 1.0,
+   "dispMin": "-2x",
+   "dispDefault": "1x",
+   "dispMid": "0x",
+   "dispMax": "2x",
+   "value": -1.0,
+   "display": "-1x"
+  },
+  {
+   "id": 2,
+   "name": "Keep",
+   "description": "How much of the loop survives each pass. 100% never fades",
+   "x": 30.324806213378906,
+   "y": 206.69291687011719,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "dispMin": "0%",
+   "dispDefault": "100%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 1.0,
+   "display": "100%"
+  },
+  {
+   "id": 6,
+   "name": "Mix",
+   "description": "Center: input and loop both at full level",
+   "x": 59.675193786621094,
+   "y": 206.69291687011719,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dispMin": "0% loop",
+   "dispDefault": "50% loop",
+   "dispMid": "50% loop",
+   "dispMax": "100% loop",
+   "value": 0.5,
+   "display": "50% loop"
+  }
+ ],
+ "inputs": [
+  {
+   "id": 1,
+   "name": "Reset",
+   "description": "Restarts the loop from its beginning",
+   "x": 15.649606704711914,
+   "y": 242.12599182128906,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 2,
+   "name": "Record gate",
+   "description": "Records while high",
+   "x": 45.0,
+   "y": 242.12599182128906,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 5,
+   "name": "Freeze gate",
+   "description": "Freezes while high",
+   "x": 74.350395202636719,
+   "y": 242.12599182128906,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 3,
+   "name": "Rate CV",
+   "description": "+5 V adds 1x",
+   "x": 45.0,
+   "y": 279.33071899414062,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 4,
+   "name": "Place CV",
+   "description": "Moves the playback point. ±5 V moves it by ±45% of the loop",
+   "x": 45.0,
+   "y": 316.53543090820312,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Left / mono audio",
+   "description": "Polyphonic cables are summed",
+   "x": 15.649606704711914,
+   "y": 279.33071899414062,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 6,
+   "name": "Right audio",
+   "description": "Copies the left input when unpatched",
+   "x": 15.649606704711914,
+   "y": 316.53543090820312,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "outputs": [
+  {
+   "id": 0,
+   "name": "Left audio",
+   "description": "",
+   "x": 74.350395202636719,
+   "y": 279.33071899414062,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right audio",
+   "description": "",
+   "x": 74.350395202636719,
+   "y": 316.53543090820312,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "lights": [
+  {
+   "id": 2,
+   "x": 15.649606704711914,
+   "y": 157.67716979980469,
+   "name": "Undo available"
+  },
+  {
+   "id": 3,
+   "x": 74.350387573242188,
+   "y": 157.67716979980469,
+   "name": "Frozen"
+  }
+ ],
+ "bypass": [
+  [
+   0,
+   0
+  ],
+  [
+   6,
+   1
+  ]
+ ]
+}

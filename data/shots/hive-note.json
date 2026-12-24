@@ -1,0 +1,259 @@
+{
+ "model": "Hive",
+ "sampleRate": 44100.0,
+ "width": 180.0,
+ "height": 380.0,
+ "columns": [
+  "out:Left audio",
+  "out:Right audio"
+ ],
+ "params": [
+  {
+   "id": 4,
+   "name": "Color",
+   "description": "Left: a few wide peaks, like a vowel. Right: many fine peaks, like metal",
+   "x": 45.767715454101562,
+   "y": 182.48031616210938,
+   "w": 45.0,
+   "h": 45.000011444091797,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dispMin": "0%",
+   "dispDefault": "50%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.5,
+   "display": "50%"
+  },
+  {
+   "id": 5,
+   "name": "Sharp",
+   "description": "Left: a soft tint. Right: narrow peaks that whistle",
+   "x": 134.23228454589844,
+   "y": 182.48031616210938,
+   "w": 45.0,
+   "h": 45.000011444091797,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dispMin": "0%",
+   "dispDefault": "50%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.5,
+   "display": "50%"
+  },
+  {
+   "id": 8,
+   "name": "Freeze",
+   "description": "Holds all movement where it is",
+   "x": 90.0,
+   "y": 182.48031616210938,
+   "w": 17.999599456787109,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "Off",
+   "dispDefault": "Off",
+   "dispMid": "On",
+   "dispMax": "On",
+   "value": 0.0,
+   "display": "Off"
+  },
+  {
+   "id": 0,
+   "name": "Pitch",
+   "description": "Built-in drone only",
+   "x": 20.374015808105469,
+   "y": 239.76377868652344,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": -24.0,
+   "max": 24.0,
+   "default": 0.0,
+   "dispMin": "-24 semitones",
+   "dispDefault": "0 semitones",
+   "dispMid": "0 semitones",
+   "dispMax": "24 semitones",
+   "value": 3.0,
+   "display": "3 semitones"
+  },
+  {
+   "id": 1,
+   "name": "Spread",
+   "description": "Distance between the ten voices: 0% is unison. Built-in drone only",
+   "x": 55.187007904052734,
+   "y": 239.76377868652344,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 2.0,
+   "default": 1.0,
+   "dispMin": "0%",
+   "dispDefault": "100%",
+   "dispMid": "100%",
+   "dispMax": "200%",
+   "value": 0.0,
+   "display": "0%"
+  },
+  {
+   "id": 3,
+   "name": "Detune",
+   "description": "How far each saw wanders from its pitch. Built-in drone only",
+   "x": 90.0,
+   "y": 239.76377868652344,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.1581140011548996,
+   "dispMin": "0 semitones",
+   "dispDefault": "0.05 semitones",
+   "dispMid": "0.5 semitones",
+   "dispMax": "2 semitones",
+   "value": 0.35355299711227417,
+   "display": "0.25 semitones"
+  },
+  {
+   "id": 6,
+   "name": "Motion",
+   "description": "How far the filter and the voices move by themselves",
+   "x": 124.81299591064453,
+   "y": 239.76377868652344,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dispMin": "0%",
+   "dispDefault": "50%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.20000000298023224,
+   "display": "20%"
+  },
+  {
+   "id": 7,
+   "name": "Speed",
+   "description": "Speed of all movement",
+   "x": 159.6259765625,
+   "y": 239.76377868652344,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": -4.3219280242919922,
+   "max": 3.3219280242919922,
+   "default": 0.0,
+   "dispMin": "0.05x",
+   "dispDefault": "1x",
+   "dispMid": "0.70711x",
+   "dispMax": "10x",
+   "value": 0.0,
+   "display": "1x"
+  }
+ ],
+ "inputs": [
+  {
+   "id": 0,
+   "name": "Pitch (1V/oct)",
+   "description": "",
+   "x": 20.374015808105469,
+   "y": 279.9212646484375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Color CV (10%/V)",
+   "description": "",
+   "x": 55.187004089355469,
+   "y": 279.9212646484375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 2,
+   "name": "Sharp CV (10%/V)",
+   "description": "",
+   "x": 90.0,
+   "y": 279.9212646484375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 3,
+   "name": "Motion CV (10%/V)",
+   "description": "",
+   "x": 124.81299591064453,
+   "y": 279.9212646484375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 4,
+   "name": "Speed CV (0.75 oct/V)",
+   "description": "",
+   "x": 159.6259765625,
+   "y": 279.9212646484375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 5,
+   "name": "Freeze gate",
+   "description": "",
+   "x": 90.0,
+   "y": 318.60235595703125,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 6,
+   "name": "Left audio",
+   "description": "Replaces the built-in drone. Also feeds the right side when In R is empty",
+   "x": 20.374015808105469,
+   "y": 318.60235595703125,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 7,
+   "name": "Right audio",
+   "description": "Replaces the built-in drone. Also feeds the left side when In L is empty",
+   "x": 55.18701171875,
+   "y": 318.60235595703125,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "outputs": [
+  {
+   "id": 0,
+   "name": "Left audio",
+   "description": "",
+   "x": 124.81299591064453,
+   "y": 318.60235595703125,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right audio",
+   "description": "",
+   "x": 159.62599182128906,
+   "y": 318.60235595703125,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "lights": [
+  {
+   "id": 0,
+   "x": 89.999992370605469,
+   "y": 182.48031616210938,
+   "name": "Freeze"
+  }
+ ],
+ "bypass": []
+}

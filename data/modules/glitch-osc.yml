@@ -1,0 +1,70 @@
+model: GlitchOsc
+name: Glitch Osc
+tagline:
+  en: "Two tones that bend each other's pitch, from a clean chord to a tangled, broken noise"
+  ja: "2 つの音が互いの音程を曲げ合う音源。澄んだ和音から、もつれて壊れた音まで"
+labels: {Cross: cross, Pitch: pitch, Interval: interval, Feedback: fb, Dirt: dirt, Chaos: chaos, FM amount: fm amt}
+controls:
+  A: {at: [[45, 50.9, 64.2, 32.1]], side: left}
+  B: {params: [Cross]}
+  C: {params: [Pitch]}
+  D: {params: [Interval]}
+  E: {params: [Feedback]}
+  F: {params: [Dirt]}
+  G: {params: [Chaos]}
+  H: {params: [FM amount]}
+jacks:
+  1: {in: ["Pitch (1 V/oct, both voices, polyphonic)"]}
+  2: {in: ["Interval (1 V/oct, right voice only)"]}
+  3: {in: [Feedback (5 V = 50%)]}
+  4: {in: [Cross (5 V = 50%)]}
+  5: {in: [Chaos (5 V = 50%)]}
+  6: {in: ["FM (exponential, scaled by fm amt)"]}
+  7: {out: [Left, Right]}
+patches:
+  basic:
+    columns:
+      - {id: g, slug: glitch-osc}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [g.out.Left, out.L]
+      - [g.out.Right, out.R]
+  melody:
+    columns:
+      - {id: seq, label: {en: Sequencer, ja: シーケンサー}, ports: [V/Oct, Gate]}
+      - {id: g, slug: glitch-osc, scene: pluck}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [seq.V/Oct, "g.in.Pitch (1 V/oct, both voices, polyphonic)", cv]
+      - [seq.Gate, g.in.Feedback (5 V = 50%), gate]
+      - [g.out.Left, out.L]
+      - [g.out.Right, out.R]
+scenes:
+  default: {run: 1}
+  soft:
+    params: {Cross: 0.25, Chaos: 0.1, Dirt: 0, Interval: 0.625, Pitch: 0.375}
+    run: 1.5
+    capture: true
+  pluck:
+    params: {Feedback: 0.6, Cross: 0.25, Chaos: 0}
+    inputs: {Feedback (5 V = 50%): {type: gate, freq: 2, duty: 0.2, amp: 10}}
+    run: 1.55
+    capture: true
+  broken:
+    params: {Cross: 0.85, Chaos: 0.7, Dirt: 0.7, Pitch: 0.25, Interval: 0.65}
+    run: 1.5
+    capture: true
+  # 図 path の測定用
+  m-0: &m {params: {Cross: 0, Chaos: 0, Dirt: 0.3}, run: 2, captureFrom: 1, capture: true}
+  m-42: {<<: *m, params: {Cross: 0.42, Chaos: 0, Dirt: 0.3}}
+  m-25: {<<: *m, params: {Cross: 0.25, Chaos: 0, Dirt: 0.3}}
+  m-65: {<<: *m, params: {Cross: 0.65, Chaos: 0, Dirt: 0.3}}
+  m-100: {<<: *m, params: {Cross: 1, Chaos: 0, Dirt: 0.3}}
+  # 図 fb の測定用: 同じゲート信号を fb 端子に入れ、fb つまみだけを変える
+  m-fb1: &f
+    params: {Feedback: 0.45, Cross: 0, Chaos: 0}
+    inputs: {Feedback (5 V = 50%): {type: gate, freq: 1, duty: 0.2, amp: 10, start: 0.1}}
+    run: 1.1
+    capture: true
+  m-fb2: {<<: *f, params: {Feedback: 0.66, Cross: 0, Chaos: 0}}
+  m-fb3: {<<: *f, params: {Feedback: 0.9, Cross: 0, Chaos: 0}}
