@@ -12,7 +12,7 @@ controls:
   E: {params: [Attack]}
   F: {params: [Hold], side: left}
   G: {params: [Release]}
-  H: {params: [Keep open]}
+  H: {params: [Open while pressed]}
 jacks:
   1: {in: [Threshold CV]}
   2: {in: [Sidechain]}

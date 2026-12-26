@@ -77,7 +77,7 @@ Top: the sound coming in. Bottom: the volume going out. Measured.
 | ((E)) | **attack** | Time to open fully | 0.05 – 100 ms (1 ms) |
 | ((F)) | **hold** | How long it waits before closing once the sound gets quiet. Actual time is about 25 ms longer than shown | 1 – 1000 ms (20 ms) |
 | ((G)) | **release** | Time to close | 5 – 2000 ms (100 ms) |
-| ((H)) | Red button | Keeps the g&#97;te open however quiet the sound is. Press again to release. The red line shows its link to **open** ((4)), which stays at 10 V | Off / On (Off) |
+| ((H)) | Red button | Opens the g&#97;te while you hold it, however quiet the sound is. Let go and it returns to normal. The red line shows its link to **open** ((4)), which also stays at 10 V | |
 
 ## Opening it with another sound
 
@@ -152,11 +152,11 @@ Select **Duck** under **Mode** in the right-click menu.
 | ((1)) | **thresh** in | +1 V raises it by 8 dB |
 | ((2)) | **side** in | Sound or gate signal that does the opening. With nothing patched, the input opens the g&#97;te by itself |
 | ((3)) | **in L / in R** | Audio. **in L** alone feeds both sides |
-| ((4)) | **open** out | 10 V while open (or while the red button ((H)) is lit), 0 V while closed. Use it to trigger other modules from a sound |
+| ((4)) | **open** out | 10 V while open (or while you hold the red button ((H))), 0 V while closed. Use it to trigger other modules from a sound |
 | ((5)) | **out L / out R** | Audio |
 | ((6)) | **env** out | How far the g&#97;te is open, 0 – 10 V |
 
-In **Duck** mode, **env** and **open** go high while the sound is turned down, and the red button ((H)) keeps it turned down.
+In **Duck** mode, **env** and **open** go high while the sound is turned down, and holding the red button ((H)) turns it down.
 
 ## Right-click menu
 
@@ -170,7 +170,6 @@ In **Duck** mode, **env** and **open** go high while the sound is turned down, a
 
 ## Good to know
 
-- **The g&#97;te never closes.** Check that the red button ((H)) is not lit. Press it to turn it off.
 - **I hear nothing.** **thresh** ((B)) is too high. Play a sound and turn it left until the bars on the screen turn gold.
 - **The noise won't go away.** If the noise sits just below the line on the screen, a g&#97;te that has opened cannot close again. Set **thresh** about 5 dB above the noise.
 - **A gate signal at side closes too early.** This happens when **Detector low cut** in the right-click menu is on. Set it back to Off (the default).

@@ -102,8 +102,8 @@
   },
   {
    "id": 5,
-   "name": "Keep open",
-   "description": "Holds the gate open whatever the input does. In Duck mode this holds the sound down",
+   "name": "Open while pressed",
+   "description": "Opens the gate while you hold the button. In Duck mode this turns the sound down",
    "x": 45.0,
    "y": 246.85038757324219,
    "w": 17.999599456787109,
@@ -111,12 +111,12 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
-   "dispMin": "Off",
-   "dispDefault": "Off",
-   "dispMid": "On",
-   "dispMax": "On",
+   "dispMin": "",
+   "dispDefault": "",
+   "dispMid": "",
+   "dispMax": "",
    "value": 0.0,
-   "display": "Off"
+   "display": ""
   }
  ],
  "inputs": [
@@ -161,7 +161,7 @@
   {
    "id": 3,
    "name": "Open (10 V while above threshold)",
-   "description": "Also 10 V while Keep open is on",
+   "description": "Also 10 V while the button is pressed",
    "x": 45.0,
    "y": 284.05511474609375,
    "w": 23.700000762939453,
