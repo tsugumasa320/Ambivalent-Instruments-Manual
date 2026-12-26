@@ -18,11 +18,14 @@
 
 - **EQ8 / Feedback EQ8**: Bands now boost and cut by the dB shown. Before, the real change was about twice as large. To get the old sound back, double the slider values (settings beyond ±6 dB can no longer be matched).
 - **Feedback EQ8**: The feedback amount now matches the displayed percentage, so self-oscillation starts at different settings.
-- **Delay**: **Reverse** follows **time**, **Ping-Pong** plays the synced note length, and **Octave** returns every note and chord exactly one octave up. The original sound is no longer dulled at any **wet** setting.
-- **Grainer**: **quant** steps are in tune, **position** no longer wraps around at its ends, and freeze holds what you just played without clicks.
+- **Delay**: **Reverse** follows **time**, **Ping-Pong** plays the synced note length, and **Octave** returns every note and chord exactly one octave up. Moving **time** no longer adds noise to the highs in Repitch and Ping-Pong. The original sound is no longer dulled at any **wet** setting.
+- **Grainer**: **quant** steps are in tune, **position** no longer wraps around at its ends, and freeze holds what you just played without clicks. With **quant** at 0, in-between pitches stay in tune at every sample rate. The random pattern of grains is different every time Rack starts.
 - **AutoPanTremolo / Seq8**: Both stay locked to the clock when it stops, restarts, or swings. A sudden tempo jump is followed one beat later.
+- **AutoPanTremolo**: No clicks when **phase** jumps or Invert is switched. The random steps are different every time Rack starts.
 - **NØ!SE//ERR**: Patches saved in 2.0.7 or earlier open with their original pitch and gain. Patches already re-saved in 2.0.8 cannot be recovered.
+- **NØ!SE//ERR**: Fast **cutoff** CV no longer breaks the filter into noise. The faster the CV and the higher **Q**, the quieter the result: up to about 3 dB at 5 Hz, and more than 20 dB at 1 kHz and above. Nothing changes while **cutoff** rests or moves very slowly.
 - **XFMN01**: Octaver **Upper** adds the octave above. Before, it was two octaves of shift.
+- **XFMN01**: **hp** and **bp** no longer let unfiltered sound through. Lows disappear, and patches using them get quieter, by up to about 9 dB with a high **cutoff** and a low note. **lp** keeps its level. Fast **cutoff** CV with high **Q** no longer cuts the sound.
 - **Crackl**: **sr** CV moves in the same direction as the knob, and the right end is now the coarsest setting.
 - **Cheby**: The output limit is ±10 V instead of ±5 V, and turning **drywet** no longer adds up to 3 dB around the middle when **H1** is up.
 - **Rain**: Fast filter CV no longer makes the sound blow up or go silent. With such CV the output is up to about 5 dB quieter.
@@ -32,7 +35,7 @@
 
 ### Improved
 
-- **Less CPU**: EQ8 and Feedback EQ8 use about a quarter of the CPU with 16 channels, Group Delay about a third with many stages and 16 channels, and Grainer about 30 % less. Delay uses about 40 % less when **tone** is off center.
+- **Less CPU**: EQ8 and Feedback EQ8 use about a quarter of the CPU with 16 channels, Group Delay about a third with many stages and 16 channels, and Grainer about 30 % less. Delay uses about 40 % less when **tone** is off center, and channels that have been silent for 11 seconds use very little.
 - **Delay**: Uses about 2 MB of memory per new module instead of 130 MB.
 - **Typing values**: Typing a value for a knob on Seq8, Cheby, Group Delay, XFMN01, NØ!SE//ERR, and Grainer sets the value shown. Most knobs also accept units (120 BPM, 1.5 kHz, -6 dB).
 - **AutoPanTremolo**: Phase defaults to 0°, so a new module pans right away. Existing patches keep their saved phase.
@@ -41,11 +44,16 @@
 
 - **Delay Expander**: Tempo stays accurate however long a patch has been open, tap works in every mode, tempo is saved with the patch, and **clock out** no longer gets stuck.
 - **Delay**: No clicks when **tone** crosses the center, and no old audio when switching modes. Initialize clears old echoes.
-- **Seq8**: 2x and 4x make exactly two and four steps per clock, and timing no longer drifts.
+- **Seq8**: 2x and 4x make exactly two and four steps per clock, and timing no longer drifts. Clock and reset also work with signals that stop just above 0 V (up to 0.1 V).
 - **EQ8 / Feedback EQ8**: No thump after un-bypassing or re-patching. Presets and Reset All can be undone.
 - **AutoPanTremolo / Cheby**: Patching only the right input now feeds both sides.
 - **Cheby / Crackl / XFMN01 / NØ!SE//ERR**: No more DC offset at the outputs.
-- **Grainer**: Freeze and Reverse mapped to a MIDI button toggle once per press.
+- **Grainer**: Freeze and Reverse mapped to a MIDI button toggle once per press. With only one side patched, bypass now feeds both outputs.
+- **Grainer / Rain**: No old reverb after Initialize, after un-bypassing Grainer, or when raising Rain's **reverb** again from 0.
+- **Cheby**: No thump when re-patching or un-bypassing with even harmonics up.
+- **EQ8 / Feedback EQ8 / Group Delay / Modulo**: Lights go out when the input is unplugged.
+- **XFMN01**: **time** reaches the full 5 seconds at 176.4 kHz and above.
+- **Module Browser**: EQ8, Feedback EQ8, Modulo, Delay, Group Delay, Cheby, and AutoPanTremolo now show up under Polyphonic.
 
 ### Documentation
 
