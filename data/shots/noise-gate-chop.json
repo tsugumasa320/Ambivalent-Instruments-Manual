@@ -101,6 +101,24 @@
    "dispMax": "2000 ms",
    "value": 4.906890869140625,
    "display": "30 ms"
+  },
+  {
+   "id": 5,
+   "name": "Keep open",
+   "description": "Holds the gate open whatever the input does. In Duck mode this holds the sound down",
+   "x": 45.0,
+   "y": 246.85038757324219,
+   "w": 17.999599456787109,
+   "h": 18.0,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "Off",
+   "dispDefault": "Off",
+   "dispMid": "On",
+   "dispMax": "On",
+   "value": 0.0,
+   "display": "Off"
   }
  ],
  "inputs": [
@@ -117,7 +135,7 @@
    "id": 2,
    "name": "Sidechain",
    "description": "Audio or gate voltage that opens the gate instead of the input. For gate voltages keep Detector low cut off",
-   "x": 45.0,
+   "x": 74.05511474609375,
    "y": 246.85038757324219,
    "w": 23.700000762939453,
    "h": 23.700000762939453
@@ -135,28 +153,28 @@
    "id": 1,
    "name": "Right",
    "description": "Normalled to Left",
-   "x": 45.0,
-   "y": 284.05511474609375,
+   "x": 15.944882392883301,
+   "y": 320.66928100585938,
    "w": 23.700000762939453,
    "h": 23.700000762939453
   }
  ],
  "outputs": [
   {
-   "id": 2,
-   "name": "Envelope (0-10 V)",
-   "description": "",
-   "x": 74.05511474609375,
-   "y": 246.85038757324219,
+   "id": 3,
+   "name": "Open (10 V while above threshold)",
+   "description": "Also 10 V while Keep open is on",
+   "x": 45.0,
+   "y": 284.05511474609375,
    "w": 23.700000762939453,
    "h": 23.700000762939453
   },
   {
-   "id": 3,
-   "name": "Open (10 V while above threshold)",
+   "id": 2,
+   "name": "Envelope (0-10 V)",
    "description": "",
-   "x": 74.05511474609375,
-   "y": 284.05511474609375,
+   "x": 45.0,
+   "y": 320.66928100585938,
    "w": 23.700000762939453,
    "h": 23.700000762939453
   },
@@ -164,8 +182,8 @@
    "id": 0,
    "name": "Left",
    "description": "",
-   "x": 45.0,
-   "y": 320.66928100585938,
+   "x": 74.05511474609375,
+   "y": 284.05511474609375,
    "w": 23.700000762939453,
    "h": 23.700000762939453
   },
@@ -185,6 +203,12 @@
    "x": 13.28740119934082,
    "y": 136.41732788085938,
    "name": "Open (above threshold)"
+  },
+  {
+   "id": 1,
+   "x": 45.0,
+   "y": 246.85038757324219,
+   "name": ""
   }
  ],
  "bypass": [

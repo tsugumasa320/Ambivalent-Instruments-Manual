@@ -12,13 +12,14 @@ controls:
   E: {params: [Attack]}
   F: {params: [Hold], side: left}
   G: {params: [Release]}
+  H: {params: [Keep open]}
 jacks:
   1: {in: [Threshold CV]}
   2: {in: [Sidechain]}
-  3: {out: [Envelope (0-10 V)]}
-  4: {in: [Left, Right]}
-  5: {out: [Open (10 V while above threshold)]}
-  6: {out: [Left, Right]}
+  3: {in: [Left, Right]}
+  4: {out: [Open (10 V while above threshold)]}
+  5: {out: [Left, Right]}
+  6: {out: [Envelope (0-10 V)]}
 patches:
   basic:
     columns:
