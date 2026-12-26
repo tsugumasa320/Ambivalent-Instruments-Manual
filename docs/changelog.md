@@ -30,6 +30,7 @@
 - **Cheby**: The output limit is ±10 V instead of ±5 V, and turning **drywet** no longer adds up to 3 dB around the middle when **H1** is up.
 - **Rain**: Fast filter CV no longer makes the sound blow up or go silent. With such CV the output is up to about 5 dB quieter.
 - **Group Delay**: Fractional amounts no longer boost some frequencies, and no old audio bursts out when raising the amount or un-bypassing.
+- **Group Delay**: The level stays close to the input while **freq** CV moves. Deep CV used to boost it, by up to about 18 dB with many stages, and could leave the output stuck at full level. Nothing changes while the frequency rests.
 - **Modulo**: Gain CV stops at the knob maximum (2).
 - **Rain / Gurgling / Crackl / XFMN01 / Grainer / Group Delay**: The sound is much closer to 48 kHz at every sample rate. Nothing changes at 48 kHz, except where noted above. At 88.2 kHz and above, Gurgling is about 9 to 12 dB louder.
 
