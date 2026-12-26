@@ -23,14 +23,14 @@
 - **AutoPanTremolo / Seq8**: Both stay locked to the clock when it stops, restarts, or swings. A sudden tempo jump is followed one beat later.
 - **AutoPanTremolo**: No clicks when **phase** jumps or Invert is switched. The random steps are different every time Rack starts.
 - **NØ!SE//ERR**: Patches saved in 2.0.7 or earlier open with their original pitch and gain. Patches already re-saved in 2.0.8 cannot be recovered.
-- **NØ!SE//ERR**: Fast **cutoff** CV no longer breaks the filter into noise. The faster the CV and the higher **Q**, the quieter the result: up to about 3 dB at 5 Hz, and more than 20 dB at 1 kHz and above. Nothing changes while **cutoff** rests or moves very slowly.
+- **NØ!SE//ERR**: Fast **cutoff** CV no longer breaks the filter into noise. The faster the CV and the higher **Q**, the quieter the result: up to about 3 dB at 5 Hz, and more than 20 dB at 1 kHz and above. Fast **Q** CV behaves the same way. Nothing changes while both rest or move very slowly.
 - **XFMN01**: Octaver **Upper** adds the octave above. Before, it was two octaves of shift.
 - **XFMN01**: **hp** and **bp** no longer let unfiltered sound through. Lows disappear, and patches using them get quieter, by up to about 9 dB with a high **cutoff** and a low note. **lp** keeps its level. Fast **cutoff** CV with high **Q** no longer cuts the sound.
 - **Crackl**: **sr** CV moves in the same direction as the knob, and the right end is now the coarsest setting.
 - **Cheby**: The output limit is ±10 V instead of ±5 V, and turning **drywet** no longer adds up to 3 dB around the middle when **H1** is up.
 - **Rain**: Fast filter CV no longer makes the sound blow up or go silent. With such CV the output is up to about 5 dB quieter.
 - **Group Delay**: Fractional amounts no longer boost some frequencies, and no old audio bursts out when raising the amount or un-bypassing.
-- **Group Delay**: The level stays close to the input while **freq** CV moves. Deep CV used to boost it, by up to about 18 dB with many stages, and could leave the output stuck at full level. Nothing changes while the frequency rests.
+- **Group Delay**: With slow **freq** CV the level stays close to the input. Deep, fast CV can still raise it, but much less than before, and no longer leaves the output stuck at full level. Fast **pinch** CV also sounds different. Nothing changes while the knobs rest.
 - **Modulo**: Gain CV stops at the knob maximum (2).
 - **Rain / Gurgling / Crackl / XFMN01 / Grainer / Group Delay**: The sound is much closer to 48 kHz at every sample rate. Nothing changes at 48 kHz, except where noted above. At 88.2 kHz and above, Gurgling is about 9 to 12 dB louder.
 
