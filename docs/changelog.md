@@ -23,7 +23,7 @@
 - **AutoPanTremolo / Seq8**: Both stay locked to the clock when it stops, restarts, or swings. A sudden tempo jump is followed one beat later.
 - **AutoPanTremolo**: No clicks when **phase** jumps or Invert is switched. The random steps are different every time Rack starts.
 - **NØ!SE//ERR**: Patches saved in 2.0.7 or earlier open with their original pitch and gain. Patches already re-saved in 2.0.8 cannot be recovered.
-- **NØ!SE//ERR**: Fast **cutoff** CV no longer breaks the filter into noise. The faster the CV and the higher **Q**, the quieter the result: up to about 3 dB at 5 Hz, and more than 20 dB at 1 kHz and above. Fast **Q** CV behaves the same way. Nothing changes while both rest or move very slowly.
+- **NØ!SE//ERR**: Fast **cutoff** CV no longer breaks the filter into noise. The faster the CV and the higher **Q**, the quieter the result: up to about 3 dB at 5 Hz, and more than 20 dB at 1 kHz and above. **Q** CV no longer makes loud pops, and gets quieter the faster it moves (up to about 7 dB). Nothing changes while both rest or move very slowly.
 - **XFMN01**: Octaver **Upper** adds the octave above. Before, it was two octaves of shift.
 - **XFMN01**: **hp** and **bp** no longer let unfiltered sound through. Lows disappear, and patches using them get quieter, by up to about 9 dB with a high **cutoff** and a low note. **lp** keeps its level. Fast **cutoff** CV with high **Q** no longer cuts the sound.
 - **Crackl**: **sr** CV moves in the same direction as the knob, and the right end is now the coarsest setting.
