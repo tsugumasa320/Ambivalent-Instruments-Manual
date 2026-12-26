@@ -1,6 +1,6 @@
-# Noise Gate
+# Shuttr
 
-Lets loud sounds through and silences quiet ones. Use it to remove hiss between notes, or to chop a sound into a rhythm.
+A noise g&#97;te: it lets loud sounds through and silences quiet ones. Use it to remove hiss between notes, or to chop a sound into a rhythm.
 { .lead }
 
 <div class="hero" markdown>

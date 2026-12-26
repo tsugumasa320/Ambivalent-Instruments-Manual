@@ -136,5 +136,5 @@ You can normally leave both on.
 ## Good to know
 
 - **Turning drive hardly changes anything.** Above 20, a normal sound is already almost fully crushed. Listen between 0 and 20.
-- **There is hiss or buzz between sounds.** Quiet noise is being lifted too. Lower **drive**, or clean the gaps with [Noise Gate](../noise-gate/index.md).
+- **There is hiss or buzz between sounds.** Quiet noise is being lifted too. Lower **drive**, or clean the gaps with [Shuttr](../shuttr/index.md).
 - **cv does nothing.** **att** has no effect in the centre, and **drive** can't go above 100. Turn **drive** down and **att** to the right.

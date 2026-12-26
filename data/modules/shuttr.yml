@@ -1,5 +1,5 @@
 model: NoiseGate
-name: Noise Gate
+name: Shuttr
 tagline:
   en: "Silences a sound while it is quiet: remove hiss, chop a pad into rhythm, make room for the kick"
   ja: "小さい音だけを消すエフェクト。雑音を消す、音をリズムに刻む、キックの間だけベースを下げる"
@@ -26,7 +26,7 @@ patches:
       - - {id: drum, label: {en: Drum, ja: ドラム}, ports: [out]}
         - {id: noise, label: {en: Quiet noise, ja: 小さなノイズ}, ports: [out]}
       - {id: mix, label: {en: Mixer, ja: ミキサー}, ports: [in 1, in 2, out]}
-      - {id: ng, slug: noise-gate}
+      - {id: ng, slug: shuttr}
       - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
     cables:
       - [drum.out, mix.in 1]
@@ -38,7 +38,7 @@ patches:
     columns:
       - - {id: kick, label: {en: Kick, ja: キック}, ports: [out]}
         - {id: bass, label: {en: Bass, ja: ベース}, ports: [out]}
-      - {id: ng, slug: noise-gate, scene: duck}
+      - {id: ng, slug: shuttr, scene: duck}
       - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
     cables:
       - [kick.out, ng.in.Sidechain]

@@ -4,7 +4,7 @@
   modules: [grainer, delay, delay-expander, group-delay, autopan-tremolo, spatial360, refractor, loop]
 - id: eq-dynamics
   title: {en: "EQ & dynamics", ja: "EQ・ダイナミクス"}
-  modules: [eq8, feedback-eq8, noise-gate]
+  modules: [eq8, feedback-eq8, shuttr]
 - id: distortion
   title: {en: "Distortion", ja: "歪み"}
   modules: [lowsn, cheby, modulo, codec-decay]

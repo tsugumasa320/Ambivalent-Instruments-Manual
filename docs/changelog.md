@@ -11,7 +11,7 @@
 - **[Refractor](refractor/index.md)**: Reverb whose sound changes each time it goes around, with six modes, freeze, and eight presets.
 - **[Codec Decay](codec-decay/index.md)**: Breaks sound the way low-bitrate audio does, with dropouts, a decaying tail, and freeze.
 - **[Spatial 360](spatial360/index.md)**: Headphone panner. Drag a sound anywhere around your head and set it spinning.
-- **[Noise Gate](noise-gate/index.md)**: Stereo noise gate and ducker with a level display, sidechain input, lookahead, and a button that opens it while pressed.
+- **[Shuttr](shuttr/index.md)**: Stereo noise gate and ducker with a level display, sidechain input, lookahead, and a button that opens it while pressed.
 - **[Lowsn](lowsn/index.md)**: Extreme stereo saturator with drive CV and level compensation.
 
 ### Existing Patches May Sound Different

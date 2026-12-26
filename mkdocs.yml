@@ -84,7 +84,7 @@ nav:
   - EQ & dynamics:
       - EQ8: eq8/index.md
       - Feedback EQ8: feedback-eq8/index.md
-      - Noise Gate: noise-gate/index.md
+      - Shuttr: shuttr/index.md
   - Distortion:
       - Lowsn: lowsn/index.md
       - Cheby: cheby/index.md

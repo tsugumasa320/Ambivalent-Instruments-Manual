@@ -285,8 +285,7 @@ def on_page_markdown(md, page, config, files, **_):
 
 
 def on_page_content(content, **_):
-    """o'clock の clock は「時計の針の位置」なので、用語集のクロックの注釈を外す。モジュール名と見出しの注釈も外す。"""
-    content = re.sub(r"Noise <abbr[^>]*>Gate</abbr>", "Noise Gate", content)
+    """o'clock の clock は「時計の針の位置」なので、用語集のクロックの注釈を外す。見出しの注釈も外す。"""
     content = re.sub(r"<h[1-3].*?</h[1-3]>", lambda m: re.sub(r"</?abbr[^>]*>", "", m[0]), content, flags=re.S)
     return re.sub(r"(o(?:'|’|&#39;|&rsquo;)|o&#x27;)<abbr[^>]*>(clock)</abbr>", r"\1\2", content)
 

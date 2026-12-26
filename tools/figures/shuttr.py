@@ -1,10 +1,10 @@
-"""Noise Gate ページの図。すべて実際のモジュールの出力から描く。"""
+"""Shuttr ページの図。すべて実際のモジュールの出力から描く。"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from figlib import ROOT, Fig, capture
 
-S, W = "noise-gate", 440
+S, W = "shuttr", 440
 OPEN = "out:Open (10 V while above threshold)"
 
 
