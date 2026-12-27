@@ -65,7 +65,7 @@ The higher the **drive**, the louder the fading tails and the noise between soun
 | ((A)) | **drive** | Amount of distortion. Even 0 rounds the sound very slightly | 0 – 100 (**100**) |
 | ((B)) | **mix** | Balance between the original and the distorted sound. Fully left is the original only | 0 – 100 % (100 %) |
 | ((C)) | **level** | Fine adjustment of the final volume. No change in the centre | −6 – +6 dB (0 dB) |
-| ((D)) | **att** | How much the signal at **cv** ((1)) moves **drive**. Right: same direction. Left: opposite. Centre: no effect. Ignore it if you don't use **cv** | −10 – +10 /V (0) |
+| ((D)) | **att** | How much the signal at the **drive** jack ((1)), just to its right, moves the **drive** knob. Right: same direction. Left: opposite. Centre: no effect. Ignore it if you don't use the jack | −10 – +10 /V (0) |
 
 The two **peak** lights show the left and right output level.
 
@@ -120,7 +120,7 @@ If the tails are too much, lower **mix** first.
 
 | | Jack | Signal |
 |---|---|---|
-| ((1)) | **cv** in | Moves **drive** for you. With an LFO, the distortion slowly swells and falls. With **att** fully right, +1 V adds 10 |
+| ((1)) | **drive** in | Moves the **drive** knob for you. With an LFO, the distortion slowly swells and falls. With **att** fully right, +1 V adds 10 |
 | ((2)) | **in L / in R** | Audio. **in L** alone feeds both sides |
 | ((3)) | **out L / out R** | Audio |
 
@@ -137,4 +137,4 @@ You can normally leave both on.
 
 - **Turning drive hardly changes anything.** Above 20, a normal sound is already almost fully crushed. Listen between 0 and 20.
 - **There is hiss or buzz between sounds.** Quiet noise is being lifted too. Lower **drive**, or clean the gaps with [Shuttr](../shuttr/index.md).
-- **cv does nothing.** **att** has no effect in the centre, and **drive** can't go above 100. Turn **drive** down and **att** to the right.
+- **The drive jack does nothing.** **att** has no effect in the centre, and the **drive** knob can't go above 100. Turn the knob down and **att** to the right.
