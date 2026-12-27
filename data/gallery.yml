@@ -3,8 +3,8 @@
   title: {en: "Delay & space", ja: "ディレイ・空間"}
   modules: [grainer, delay, delay-expander, group-delay, autopan-tremolo, spatial360, refractor, loop]
 - id: eq-dynamics
-  title: {en: "EQ & dynamics", ja: "EQ・ダイナミクス"}
-  modules: [eq8, feedback-eq8, shuttr]
+  title: {en: "EQ, filters & dynamics", ja: "EQ・フィルター・ダイナミクス"}
+  modules: [eq8, feedback-eq8, vowel-space, shuttr]
 - id: distortion
   title: {en: "Distortion", ja: "歪み"}
   modules: [lowsn, cheby, modulo, codec-decay]

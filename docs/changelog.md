@@ -10,6 +10,7 @@
 - **[Forbidden Boids](forbidden-boids/index.md)**: Noise source and spectral filter where a flock of birds decides which pitches you hear.
 - **[Refractor](refractor/index.md)**: Reverb whose sound changes each time it goes around, with six modes, freeze, and eight presets.
 - **[Codec Decay](codec-decay/index.md)**: Breaks sound the way low-bitrate audio does, with dropouts, a decaying tail, and freeze.
+- **[Vowel Space](vowel-space/index.md)**: Filter that makes any sound speak. Drag a point across a map of mouths to change the vowel, with man, woman, and child voices.
 - **[Spatial 360](spatial360/index.md)**: Headphone panner. Drag a sound anywhere around your head and set it spinning.
 - **[Shuttr](shuttr/index.md)**: Stereo noise gate and ducker with a level display, sidechain input, lookahead, and a button that opens it while pressed.
 - **[Lowsn](lowsn/index.md)**: Extreme stereo saturator with drive CV and level compensation.

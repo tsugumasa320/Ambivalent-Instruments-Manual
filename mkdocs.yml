@@ -63,7 +63,7 @@ plugins:
             Home: ホーム
             Getting started: はじめに
             Delay & space: ディレイ・空間
-            EQ & dynamics: EQ・ダイナミクス
+            EQ, filters & dynamics: EQ・フィルター・ダイナミクス
             Distortion: 歪み
             Sound sources: 音源
             Sequencer: シーケンサー
@@ -81,9 +81,10 @@ nav:
       - Spatial 360: spatial360/index.md
       - Refractor: refractor/index.md
       - Loop: loop/index.md
-  - EQ & dynamics:
+  - EQ, filters & dynamics:
       - EQ8: eq8/index.md
       - Feedback EQ8: feedback-eq8/index.md
+      - Vowel Space: vowel-space/index.md
       - Shuttr: shuttr/index.md
   - Distortion:
       - Lowsn: lowsn/index.md

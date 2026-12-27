@@ -1,0 +1,208 @@
+{
+ "model": "VowelSpace",
+ "sampleRate": 44100.0,
+ "width": 120.0,
+ "height": 380.0,
+ "columns": [
+  "in:Left / mono",
+  "out:Left / mono",
+  "out:Right"
+ ],
+ "params": [
+  {
+   "id": 2,
+   "name": "Size (mouth length: right = smaller and higher)",
+   "description": "",
+   "x": 20.078741073608398,
+   "y": 183.07086181640625,
+   "w": 28.347589492797852,
+   "h": 28.347679138183594,
+   "min": -1.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "200%",
+   "dispDefault": "100%",
+   "dispMid": "100%",
+   "dispMax": "50%",
+   "value": 0.0,
+   "display": "100%"
+  },
+  {
+   "id": 3,
+   "name": "Ring (opera-like resonance near 3 kHz)",
+   "description": "",
+   "x": 99.9212646484375,
+   "y": 183.07086181640625,
+   "w": 28.347589492797852,
+   "h": 28.347679138183594,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.34999999403953552,
+   "dispMin": "0%",
+   "dispDefault": "35%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.34999999403953552,
+   "display": "35%"
+  },
+  {
+   "id": 8,
+   "name": "Voice",
+   "description": "",
+   "x": 47.244094848632812,
+   "y": 181.29922485351562,
+   "w": 13.456999778747559,
+   "h": 28.347660064697266,
+   "min": 0.0,
+   "max": 2.0,
+   "default": 0.0,
+   "dispMin": "Man",
+   "dispDefault": "Man",
+   "dispMid": "Woman",
+   "dispMax": "Child",
+   "value": 0.0,
+   "display": "Man"
+  },
+  {
+   "id": 4,
+   "name": "Q (how sharp the vowel is)",
+   "description": "",
+   "x": 31.033466339111328,
+   "y": 233.26771545410156,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": -1.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dispMin": "0.25x",
+   "dispDefault": "1x",
+   "dispMid": "1x",
+   "dispMax": "4x",
+   "value": 0.0,
+   "display": "1x"
+  },
+  {
+   "id": 6,
+   "name": "Stereo spread (needs out R patched)",
+   "description": "",
+   "x": 60.0,
+   "y": 233.26771545410156,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.30000001192092896,
+   "dispMin": "0%",
+   "dispDefault": "30%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 0.30000001192092896,
+   "display": "30%"
+  },
+  {
+   "id": 7,
+   "name": "Dry/wet mix",
+   "description": "",
+   "x": 88.966529846191406,
+   "y": 233.26771545410156,
+   "w": 22.675779342651367,
+   "h": 22.675809860229492,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "dispMin": "0%",
+   "dispDefault": "100%",
+   "dispMid": "50%",
+   "dispMax": "100%",
+   "value": 1.0,
+   "display": "100%"
+  }
+ ],
+ "inputs": [
+  {
+   "id": 1,
+   "name": "Map front-back CV",
+   "description": "+/-5 V sweeps the whole map, + moves right (amount in the menu)",
+   "x": 16.535432815551758,
+   "y": 276.968505859375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 2,
+   "name": "Map open-close CV",
+   "description": "+/-5 V sweeps the whole map, + moves up (amount in the menu)",
+   "x": 45.511711120605469,
+   "y": 276.968505859375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 3,
+   "name": "Size CV",
+   "description": "+/-5 V = full knob range at the default 20% amount, 1 V/oct at 100% (menu)",
+   "x": 74.487991333007812,
+   "y": 276.968505859375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 4,
+   "name": "Q CV",
+   "description": "+/-5 V = full knob range (amount in the menu)",
+   "x": 103.46427154541016,
+   "y": 276.968505859375,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 0,
+   "name": "Left / mono",
+   "description": "Any sound: saw wave, noise, drums, voice",
+   "x": 16.535432815551758,
+   "y": 317.1259765625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 5,
+   "name": "Right",
+   "description": "Uses in L while unpatched",
+   "x": 45.511711120605469,
+   "y": 317.1259765625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "outputs": [
+  {
+   "id": 0,
+   "name": "Left / mono",
+   "description": "Carries the full mono sound while out R is unpatched",
+   "x": 74.487991333007812,
+   "y": 317.1259765625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  },
+  {
+   "id": 1,
+   "name": "Right",
+   "description": "Patch both outputs to hear spread",
+   "x": 103.46426391601562,
+   "y": 317.1259765625,
+   "w": 23.700000762939453,
+   "h": 23.700000762939453
+  }
+ ],
+ "lights": [],
+ "bypass": [
+  [
+   0,
+   0
+  ],
+  [
+   5,
+   1
+  ]
+ ]
+}

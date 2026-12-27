@@ -1,0 +1,78 @@
+model: VowelSpace
+name: Vowel Space
+tagline:
+  en: "Makes any sound speak: move a point on a map of mouths to change the vowel"
+  ja: "音に「アイウエオ」の響きを付けるフィルター。口の地図で母音を選ぶ"
+labels:
+  "Size (mouth length: right = smaller and higher)": size
+  Voice: voice
+  "Ring (opera-like resonance near 3 kHz)": ring
+  "Q (how sharp the vowel is)": q
+  "Stereo spread (needs out R patched)": spread
+  Dry/wet mix: mix
+controls:
+  A: {at: [[60, 96.3, 108.2, 113.4]], side: left}
+  B: {params: ["Size (mouth length: right = smaller and higher)"], side: left}
+  C: {params: [Voice]}
+  D: {params: ["Ring (opera-like resonance near 3 kHz)"], side: right}
+  E: {params: ["Q (how sharp the vowel is)"], side: left}
+  F: {params: ["Stereo spread (needs out R patched)"]}
+  G: {params: [Dry/wet mix], side: right}
+jacks:
+  1: {in: [Map front-back CV]}
+  2: {in: [Map open-close CV]}
+  3: {in: [Size CV]}
+  4: {in: [Q CV]}
+  5: {in: [Left / mono, Right]}
+  6: {out: [Left / mono, Right]}
+patches:
+  basic:
+    columns:
+      - {id: src, label: {en: "Synth", ja: "シンセ"}, ports: [SAW]}
+      - {id: v, slug: vowel-space}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.SAW, v.in.Left / mono]
+      - [v.out.Left / mono, out.L]
+      - [v.out.Right, out.R]
+  talk:
+    columns:
+      - - {id: src, label: {en: "Synth", ja: "シンセ"}, ports: [SAW]}
+        - {id: lfo1, label: {en: "LFO 1", ja: LFO 1}, ports: [SIN]}
+        - {id: lfo2, label: {en: "LFO 2", ja: LFO 2}, ports: [SIN]}
+      - {id: v, slug: vowel-space}
+      - {id: out, label: {en: Audio out, ja: 音声出力}, ports: [L, R]}
+    cables:
+      - [src.SAW, v.in.Left / mono]
+      - [lfo1.SIN, v.in.Map front-back CV, cv]
+      - [lfo2.SIN, v.in.Map open-close CV, cv]
+      - [v.out.Left / mono, out.L]
+      - [v.out.Right, out.R]
+scenes:
+  default: {run: 0.5, inputs: {Left / mono: {type: saw, freq: 110, amp: 5}}}
+  opera:
+    params: {Map front-back: 0.55, Map open-close: -0.2, "Size (mouth length: right = smaller and higher)": -0.263, "Ring (opera-like resonance near 3 kHz)": 0.85}
+    also: {point: {en: "between a and o", ja: a と o の間}}
+    inputs: &saw {Left / mono: {type: saw, freq: 110, amp: 5}}
+    run: 1
+  whisper:
+    params: {Map front-back: -1, Map open-close: 0.333, Voice: 1, "Q (how sharp the vowel is)": 0.5}
+    also: {point: {en: on e, ja: e の上}}
+    inputs: {Left / mono: {type: noise, amp: 5}}
+    run: 1
+  drums:
+    params: {Map front-back: 0.8, Map open-close: 0.6, "Stereo spread (needs out R patched)": 0.6, Dry/wet mix: 0.6}
+    also: {point: {en: between o and u, ja: o と u の間}}
+    inputs: {Left / mono: {type: noisedecay, freq: 2, len: 0.05, amp: 5}}
+    run: 1
+  # 図の測定用。levelMode 1 = 音量の自動調整なし
+  m-i: &m
+    params: {Map front-back: -1, Map open-close: 1}
+    data: {classicSound: false, levelMode: 1}
+    inputs: {Left / mono: {type: impulse, start: 0.2, amp: 1}}
+    run: 1.2
+    capture: true
+  m-a: {<<: *m, params: {Map front-back: 0, Map open-close: -1}}
+  m-u: {<<: *m, params: {Map front-back: 1, Map open-close: 1}}
+  m-r0: {<<: *m, params: {Map front-back: 0, Map open-close: -1, "Ring (opera-like resonance near 3 kHz)": 0}}
+  m-r1: {<<: *m, params: {Map front-back: 0, Map open-close: -1, "Ring (opera-like resonance near 3 kHz)": 1}}
