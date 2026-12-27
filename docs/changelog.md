@@ -40,6 +40,7 @@
 - **Less CPU**: EQ8 and Feedback EQ8 use about a quarter of the CPU with 16 channels, Group Delay about a third with many stages and 16 channels, and Grainer about 30 % less. Delay uses about 40 % less when **tone** is off center, and channels that have been silent for 11 seconds use very little.
 - **Delay**: Uses about 2 MB of memory per new module instead of 130 MB.
 - **Typing values**: Typing a value for a knob on Seq8, Cheby, Group Delay, XFMN01, NØ!SE//ERR, and Grainer sets the value shown. Most knobs also accept units (120 BPM, 1.5 kHz, -6 dB).
+- **Grainer**: **stereo** defaults to 1, so a new module spreads grains across the full width. Existing patches keep their setting.
 - **AutoPanTremolo**: Phase defaults to 0°, so a new module pans right away. Existing patches keep their saved phase.
 
 ### Fixed

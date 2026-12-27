@@ -112,7 +112,7 @@ x1, the original pitch, is always one of the choices. Off the marks, though, the
 | ((H)) | Screen | Shows the recording and the grains. Moving **window**, **pitch** or **quant** briefly shows its shape or value | |
 | ((I)) | **size** | Length of each grain. 0.05 – 1 second at x1 | 0 – 100 % (50 %) |
 | ((J)) | **dens** | How many grains play. At the bottom there are none | 0 – 100 % (50 %) |
-| ((K)) | **stereo** | How far grains spread left and right. At the bottom they stay in the centre | 0 – 1 (0.5) |
+| ((K)) | **stereo** | How far grains spread left and right. At the bottom they stay in the centre | 0 – 1 (1) |
 | ((L)) | **quant** | Spacing of the pitches that grains snap to | 0 – 1 (1) |
 | ((M)) | **in gain** | Input level, including the original sound. 1 leaves it unchanged | 0 – 2 (1) |
 | ((N)) | **wet** | Mix of original and grains. Fully left is original only, fully right is grains only | 0 – 1 (0.5) |

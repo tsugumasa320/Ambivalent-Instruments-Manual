@@ -68,14 +68,14 @@ scenes:
     capture: true
   frozen:
     <<: *sig
-    params: {Grain Length: 810, Density: 75, Stereo Spread: 0.9, Dry/Wet: 1, Reverb Amount: 0.5}
+    params: {Grain Length: 810, Density: 75, Dry/Wet: 1, Reverb Amount: 0.5}
     also: {freeze!: {en: press last, ja: 最後に押す}}
   octaves:
     <<: *sig
     params: {Pitch: 0.5, Pitch Random: 1.2, Grain Length: 430, Reverb Amount: 0.45}
   stutter:
     <<: *sig
-    params: {Grain Length: 145, Density: 12, Position Random: 0.05, Window Shape: -0.6, Dry/Wet: 0.65, Stereo Spread: 1}
+    params: {Grain Length: 145, Density: 12, Position Random: 0.05, Window Shape: -0.6, Dry/Wet: 0.65}
   # 図の測定用。sine = 一定の音を入れ、粒の長さと数だけを変える
   m-s0d0: &m
     params: &p {Grain Length: 97.5, Density: 5, Pitch Random: 0, Stereo Spread: 0, Dry/Wet: 1}
