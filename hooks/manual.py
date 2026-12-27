@@ -10,7 +10,7 @@
   ((A)) ((1))             本文中の記号。パネル図と連動して光る
 SVG 内の {{English|日本語}} はページの言語に合わせて片方だけ残す。
 """
-import html, json, logging, math, os, re
+import hashlib, html, json, logging, math, os, re
 import yaml
 from mkdocs.exceptions import PluginError
 from mkdocs.utils import get_relative_url
@@ -51,9 +51,15 @@ class Ctx:
     def url(self, p):
         return get_relative_url(p, self.page.url)
 
+    def shot_url(self, slug, scene):
+        # 画像を差し替えたら URL も変わるようにする（同じ URL だとブラウザーに古い画像が残る）
+        p = f"assets/shots/{slug}-{scene}.webp"
+        with open(os.path.join(ROOT, "docs", p), "rb") as f:
+            return self.url(p) + "?v=" + hashlib.sha1(f.read()).hexdigest()[:8]
+
     def img(self, slug, scene, x=0.0, y=0.0):
         s = shot(slug, scene)
-        return f'<image href="{self.url(f"assets/shots/{slug}-{scene}.webp")}" x="{x:.1f}" y="{y:.1f}" width="{s["width"]}" height="380"/>'
+        return f'<image href="{self.shot_url(slug, scene)}" x="{x:.1f}" y="{y:.1f}" width="{s["width"]}" height="380"/>'
 
 
 def find(items, name, what):
@@ -244,7 +250,7 @@ def gallery(c):
                 log.warning("data/modules/%s.yml がありません", slug); continue
             m, s = module(slug), shot(slug)
             href = c.url(f'{"ja/" if c.ja else ""}{slug}/')
-            o.append(f'<a class="card" href="{href}"><span class="th"><img loading="lazy" src="{c.url(f"assets/shots/{slug}-default.webp")}" alt="" width="{s["width"]:.0f}" height="380"></span><span class="tx"><b>{html.escape(m["name"])}</b><span>{html.escape(tr(m["tagline"], c.ja))}</span></span></a>')
+            o.append(f'<a class="card" href="{href}"><span class="th"><img loading="lazy" src="{c.shot_url(slug, "default")}" alt="" width="{s["width"]:.0f}" height="380"></span><span class="tx"><b>{html.escape(m["name"])}</b><span>{html.escape(tr(m["tagline"], c.ja))}</span></span></a>')
         o.append("</div>")
     return "".join(o)
 
