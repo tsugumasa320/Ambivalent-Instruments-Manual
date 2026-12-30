@@ -1,0 +1,2092 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ambivalent Instruments（VCV Rack 用モジュール）のユーザーマニュアル">
+      
+      
+      
+        <link rel="canonical" href="https://tsugumasa320.github.io/Ambivalent-Instruments-Manual/ja/forbidden-boids/">
+      
+      
+        <link rel="prev" href="../hive/">
+      
+      
+        <link rel="next" href="../seq8/">
+      
+      
+        
+          <link rel="alternate" href="../../forbidden-boids/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="ja">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Forbidden Boids - Ambivalent Instruments</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/manual.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../" title="Ambivalent Instruments" class="md-header__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ambivalent Instruments
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Forbidden Boids
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="言語切り替え">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../forbidden-boids/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Ambivalent Instruments" class="md-nav__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ambivalent Instruments
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ホーム
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめに
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ディレイ・空間
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ディレイ・空間
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grainer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grainer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay-expander/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay Expander
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group-delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GroupDelay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../autopan-tremolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoPanTremolo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial360/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../refractor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refractor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ・フィルター・ダイナミクス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EQ・フィルター・ダイナミクス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback-eq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vowel-space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vowel Space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shuttr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shuttr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    歪み
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    歪み
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lowsn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lowsn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheby/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheby
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codec-decay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codec Decay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    音源
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    音源
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xfmn01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XFMN01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noise-err/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NØ!SE//ERR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crackl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crackl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gurgling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gurgling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forbidden Boids
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forbidden Boids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        まず鳴らす
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        画面の見方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flock で、口笛から風へ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hold で、音を重ねる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        つまみ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定例
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定例">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        口笛
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        遠くの風
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        止まった和音
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        手持ちの音を削る
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        端子
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        右クリックメニュー
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        困ったとき
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    シーケンサー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    シーケンサー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seq8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    更新履歴
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        まず鳴らす
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        画面の見方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flock で、口笛から風へ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hold で、音を重ねる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        つまみ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定例
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定例">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        口笛
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        遠くの風
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        止まった和音
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        手持ちの音を削る
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        端子
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        右クリックメニュー
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        困ったとき
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="forbidden-boids">Forbidden Boids<a class="headerlink" href="#forbidden-boids" title="Permanent link">&para;</a></h1>
+<p class="lead">画面の空を鳥の群れが飛び、<strong>鳥がいる所の音だけが聞こえる</strong>音源です。群れが固まれば口笛、散れば風のような音になります。手持ちの音を入れて、鳥の形に削ることもできます。</p>
+<div class="hero">
+<div class="panelw"><svg class="panel" style="--w:457px" viewBox="-36.0 -4 282.0 388" role="img" aria-label="Forbidden Boids のパネル図"><image href="../../assets/shots/forbidden-boids-default.webp?v=2c590598" x="0.0" y="0.0" width="210.0" height="380"/><g class="mk" data-k="A"><path class="ld" d="M-16.0 93.2H-6.0L10.0 93.2"/><circle class="dt" cx="10.0" cy="93.2" r="2.1"/><rect class="hl" x="8.0" y="38.8" width="194.0" height="108.8" rx="54.4"/><circle class="bg" cx="-25.0" cy="93.2" r="9.2"/><text x="-25.0" y="97.1">A</text></g><g class="mk" data-k="B"><path class="ld" d="M-16.0 176.1H-6.0L105.6 178.3"/><circle class="dt" cx="105.6" cy="178.3" r="2.1"/><rect class="hl" x="103.6" y="165.0" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="-25.0" cy="176.1" r="9.2"/><text x="-25.0" y="180.0">B</text></g><g class="mk" data-k="E"><path class="ld" d="M-16.0 197.1H-6.0L28.9 194.9"/><circle class="dt" cx="28.9" cy="194.9" r="2.1"/><rect class="hl" x="26.9" y="170.4" width="49.0" height="49.0" rx="24.5"/><circle class="bg" cx="-25.0" cy="197.1" r="9.2"/><text x="-25.0" y="201.0">E</text></g><g class="mk" data-k="F"><path class="ld" d="M-16.0 223.2H-6.0L105.6 223.2"/><circle class="dt" cx="105.6" cy="223.2" r="2.1"/><rect class="hl" x="103.6" y="209.9" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="-25.0" cy="223.2" r="9.2"/><text x="-25.0" y="227.1">F</text></g><g class="mk" data-k="C"><path class="ld" d="M226.0 167.8H216.0L164.9 178.3"/><circle class="dt" cx="164.9" cy="178.3" r="2.1"/><rect class="hl" x="140.2" y="165.0" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="235.0" cy="167.8" r="9.2"/><text x="235.0" y="171.7">C</text></g><g class="mk" data-k="D"><path class="ld" d="M226.0 188.8H216.0L201.5 178.3"/><circle class="dt" cx="201.5" cy="178.3" r="2.1"/><rect class="hl" x="176.8" y="165.0" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="235.0" cy="188.8" r="9.2"/><text x="235.0" y="192.7">D</text></g><g class="mk" data-k="H"><path class="ld" d="M226.0 211.8H216.0L199.2 221.5"/><circle class="dt" cx="199.2" cy="221.5" r="2.1"/><rect class="hl" x="179.2" y="210.5" width="22.0" height="22.0" rx="11.0"/><circle class="bg" cx="235.0" cy="211.8" r="9.2"/><text x="235.0" y="215.7">H</text></g><g class="mk" data-k="G"><path class="ld" d="M226.0 232.8H216.0L164.9 223.2"/><circle class="dt" cx="164.9" cy="223.2" r="2.1"/><rect class="hl" x="140.2" y="209.9" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="235.0" cy="232.8" r="9.2"/><text x="235.0" y="236.7">G</text></g><g class="mk jk" data-k="1"><circle class="hl" cx="18.9" cy="266.3" r="13.5"/><circle class="bg" cx="18.9" cy="266.3" r="7.4"/><text x="18.9" y="269.7">1</text></g><g class="mk jk" data-k="2"><circle class="hl" cx="53.3" cy="266.3" r="13.5"/><circle class="bg" cx="53.3" cy="266.3" r="7.4"/><text x="53.3" y="269.7">2</text></g><g class="mk jk" data-k="3"><circle class="hl" cx="87.8" cy="266.3" r="13.5"/><circle class="bg" cx="87.8" cy="266.3" r="7.4"/><text x="87.8" y="269.7">3</text></g><g class="mk jk" data-k="4"><circle class="hl" cx="122.2" cy="266.3" r="13.5"/><circle class="bg" cx="122.2" cy="266.3" r="7.4"/><text x="122.2" y="269.7">4</text></g><g class="mk jk" data-k="5"><circle class="hl" cx="156.7" cy="266.3" r="13.5"/><circle class="bg" cx="156.7" cy="266.3" r="7.4"/><text x="156.7" y="269.7">5</text></g><g class="mk jk" data-k="6"><circle class="hl" cx="191.1" cy="266.3" r="13.5"/><circle class="bg" cx="191.1" cy="266.3" r="7.4"/><text x="191.1" y="269.7">6</text></g><g class="mk jk" data-k="7"><circle class="hl" cx="18.9" cy="307.1" r="13.5"/><circle class="bg" cx="18.9" cy="307.1" r="7.4"/><text x="18.9" y="310.5">7</text></g><g class="mk jk" data-k="7"><circle class="hl" cx="53.3" cy="307.1" r="13.5"/><circle class="bg" cx="53.3" cy="307.1" r="7.4"/><text x="53.3" y="310.5">7</text></g><g class="mk jk" data-k="8"><circle class="hl" cx="87.8" cy="307.1" r="13.5"/><circle class="bg" cx="87.8" cy="307.1" r="7.4"/><text x="87.8" y="310.5">8</text></g><g class="mk jk" data-k="9"><circle class="hl" cx="122.2" cy="307.1" r="13.5"/><circle class="bg" cx="122.2" cy="307.1" r="7.4"/><text x="122.2" y="310.5">9</text></g><g class="mk jk" data-k="10"><circle class="hl" cx="156.7" cy="307.1" r="13.5"/><circle class="bg" cx="156.7" cy="307.1" r="7.4"/><text x="156.7" y="310.5">10</text></g><g class="mk jk" data-k="10"><circle class="hl" cx="191.1" cy="307.1" r="13.5"/><circle class="bg" cx="191.1" cy="307.1" r="7.4"/><text x="191.1" y="310.5">10</text></g></svg></div>
+<div class="side">
+<div class="facts">
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>種類</td>
+<td>音源、エフェクト</td>
+</tr>
+<tr>
+<td>幅</td>
+<td>14 <abbr title="モジュールの幅の単位。1 HP = 5.08 mm">HP</abbr></td>
+</tr>
+<tr>
+<td>音の高さの範囲</td>
+<td>40 Hz〜12 kHz</td>
+</tr>
+<tr>
+<td><abbr title="和音の各音など、最大 16 個の信号を 1 本のケーブルで送ること">ポリフォニー</abbr></td>
+<td>入れた音は最大 16 チャンネル</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="_1">まず鳴らす<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>out L / out R</strong> <span class="k n" data-k="10">10</span> を音声出力へつなぎます。それだけで「サー」という、ゆらぐ音が鳴ります。</li>
+<li><strong>flock</strong> <span class="k" data-k="E">E</span> を左いっぱいまで回します。数秒で鳥が集まり、<strong>「ヒュー」という口笛のような音になれば成功です。</strong></li>
+<li>画面 <span class="k" data-k="A">A</span> の金の輪を、左右にドラッグします。<strong>左で低く、右で高くなります。</strong></li>
+<li><strong>flock</strong> を右いっぱいまで回すと、鳥が空いっぱいに散り、風のような音に変わります。</li>
+</ol>
+</div>
+</div>
+<figure class="patch"><svg style="--w:428px" viewBox="0 -4 382.0 400" role="img" aria-label="接続図"><image href="../../assets/shots/forbidden-boids-default.webp?v=2c590598" x="4.0" y="0.0" width="210.0" height="380"/><rect class="ext" x="274.0" y="153.0" width="104.0" height="74" rx="8"/><text class="extt" x="326.0" y="172.0">音声出力</text><path class="cab0" d="M160.7 307.1C198.9 352.7 249.8 236.6 288.0 191.0"/><path class="cab" stroke="#e0a34a" d="M160.7 307.1C198.9 352.7 249.8 236.6 288.0 191.0"/><path class="cab0" d="M195.1 307.1C223.0 346.2 260.1 252.2 288.0 213.0"/><path class="cab" stroke="#e0a34a" d="M195.1 307.1C223.0 346.2 260.1 252.2 288.0 213.0"/><circle cx="160.7" cy="307.1" r="6" fill="#e0a34a" class="plug"/><circle cx="288.0" cy="191.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="299.0" y="195.0" text-anchor="start">L</text><circle cx="195.1" cy="307.1" r="6" fill="#e0a34a" class="plug"/><circle cx="288.0" cy="213.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="299.0" y="217.0" text-anchor="start">R</text></svg><figcaption><span><i style="background:#e0a34a"></i>オーディオ</span></figcaption></figure>
+
+<p class="cap">入力には何もつなぎません。中に入っているノイズが鳴ります。</p>
+<h2 id="_2">画面の見方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<div class="figw" style="--w:440px"><svg class="fig" style="min-width:0;max-width:550px" viewBox="0 0 440 372" role="img" aria-label="画面の読み方" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="8" width="421.8" height="232.5" rx="8" fill="#0d0d0e"/><path fill="#d9a546" d="M9.5 222.2v-1.5h2.2V222.2ZM12.8 222.2v-1.5h2.2V222.2ZM16.1 222.2v-1.5h2.2V222.2ZM19.4 222.2v-1.5h2.2V222.2ZM22.7 222.2v-1.5h2.2V222.2ZM26.0 222.2v-1.5h2.2V222.2ZM29.3 222.2v-1.5h2.2V222.2ZM32.6 222.2v-1.5h2.2V222.2ZM35.9 222.2v-1.5h2.2V222.2ZM39.2 222.2v-1.5h2.2V222.2ZM42.5 222.2v-1.5h2.2V222.2ZM45.8 222.2v-1.5h2.2V222.2ZM49.1 222.2v-1.5h2.2V222.2ZM52.4 222.2v-9.2h2.2V222.2ZM55.7 222.2v-38.6h2.2V222.2ZM59.0 222.2v-31.1h2.2V222.2ZM62.3 222.2v-22.8h2.2V222.2ZM65.6 222.2v-38.4h2.2V222.2ZM68.9 222.2v-12.4h2.2V222.2ZM72.2 222.2v-13.2h2.2V222.2ZM75.5 222.2v-36.5h2.2V222.2ZM78.8 222.2v-38.7h2.2V222.2ZM82.0 222.2v-34.2h2.2V222.2ZM85.3 222.2v-5.8h2.2V222.2ZM88.6 222.2v-10.3h2.2V222.2ZM91.9 222.2v-37.6h2.2V222.2ZM95.2 222.2v-34.4h2.2V222.2ZM98.5 222.2v-43.1h2.2V222.2ZM101.8 222.2v-27.7h2.2V222.2ZM105.1 222.2v-41.0h2.2V222.2ZM108.4 222.2v-16.7h2.2V222.2ZM111.7 222.2v-15.5h2.2V222.2ZM115.0 222.2v-43.6h2.2V222.2ZM118.3 222.2v-43.1h2.2V222.2ZM121.6 222.2v-25.7h2.2V222.2ZM124.9 222.2v-36.0h2.2V222.2ZM128.2 222.2v-42.6h2.2V222.2ZM131.5 222.2v-36.2h2.2V222.2ZM134.8 222.2v-40.4h2.2V222.2ZM138.1 222.2v-50.0h2.2V222.2ZM141.4 222.2v-29.5h2.2V222.2ZM144.7 222.2v-32.8h2.2V222.2ZM148.0 222.2v-40.9h2.2V222.2ZM151.3 222.2v-23.2h2.2V222.2ZM154.5 222.2v-47.6h2.2V222.2ZM157.8 222.2v-46.1h2.2V222.2ZM161.1 222.2v-40.4h2.2V222.2ZM164.4 222.2v-22.3h2.2V222.2ZM167.7 222.2v-43.3h2.2V222.2ZM171.0 222.2v-53.1h2.2V222.2ZM174.3 222.2v-41.0h2.2V222.2ZM177.6 222.2v-41.1h2.2V222.2ZM180.9 222.2v-41.0h2.2V222.2ZM184.2 222.2v-48.8h2.2V222.2ZM187.5 222.2v-44.7h2.2V222.2ZM190.8 222.2v-46.2h2.2V222.2ZM194.1 222.2v-27.0h2.2V222.2ZM197.4 222.2v-39.7h2.2V222.2ZM200.7 222.2v-53.0h2.2V222.2ZM204.0 222.2v-50.1h2.2V222.2ZM207.3 222.2v-52.0h2.2V222.2ZM210.6 222.2v-52.7h2.2V222.2ZM213.9 222.2v-48.7h2.2V222.2ZM217.2 222.2v-33.3h2.2V222.2ZM220.5 222.2v-30.4h2.2V222.2ZM223.8 222.2v-48.4h2.2V222.2ZM227.0 222.2v-57.5h2.2V222.2ZM230.3 222.2v-36.6h2.2V222.2ZM233.6 222.2v-41.0h2.2V222.2ZM236.9 222.2v-38.7h2.2V222.2ZM240.2 222.2v-50.9h2.2V222.2ZM243.5 222.2v-38.1h2.2V222.2ZM246.8 222.2v-57.1h2.2V222.2ZM250.1 222.2v-44.4h2.2V222.2ZM253.4 222.2v-51.0h2.2V222.2ZM256.7 222.2v-18.9h2.2V222.2ZM260.0 222.2v-50.3h2.2V222.2ZM263.3 222.2v-54.2h2.2V222.2ZM266.6 222.2v-47.0h2.2V222.2ZM269.9 222.2v-27.3h2.2V222.2ZM273.2 222.2v-50.8h2.2V222.2ZM276.5 222.2v-42.8h2.2V222.2ZM279.8 222.2v-45.7h2.2V222.2ZM283.1 222.2v-58.1h2.2V222.2ZM286.4 222.2v-49.9h2.2V222.2ZM289.7 222.2v-17.8h2.2V222.2ZM293.0 222.2v-53.1h2.2V222.2ZM296.3 222.2v-59.7h2.2V222.2ZM299.5 222.2v-43.2h2.2V222.2ZM302.8 222.2v-41.0h2.2V222.2ZM306.1 222.2v-52.6h2.2V222.2ZM309.4 222.2v-55.1h2.2V222.2ZM312.7 222.2v-52.2h2.2V222.2ZM316.0 222.2v-45.7h2.2V222.2ZM319.3 222.2v-26.0h2.2V222.2ZM322.6 222.2v-58.5h2.2V222.2ZM325.9 222.2v-49.4h2.2V222.2ZM329.2 222.2v-50.5h2.2V222.2ZM332.5 222.2v-46.0h2.2V222.2ZM335.8 222.2v-40.6h2.2V222.2ZM339.1 222.2v-54.9h2.2V222.2ZM342.4 222.2v-34.1h2.2V222.2ZM345.7 222.2v-47.8h2.2V222.2ZM349.0 222.2v-48.5h2.2V222.2ZM352.3 222.2v-11.7h2.2V222.2ZM355.6 222.2v-16.8h2.2V222.2ZM358.9 222.2v-49.7h2.2V222.2ZM362.2 222.2v-47.0h2.2V222.2ZM365.5 222.2v-21.0h2.2V222.2ZM368.8 222.2v-29.7h2.2V222.2ZM372.0 222.2v-50.6h2.2V222.2ZM375.3 222.2v-18.6h2.2V222.2ZM378.6 222.2v-1.5h2.2V222.2ZM381.9 222.2v-1.5h2.2V222.2ZM385.2 222.2v-10.5h2.2V222.2ZM388.5 222.2v-43.5h2.2V222.2ZM391.8 222.2v-34.4h2.2V222.2ZM395.1 222.2v-5.2h2.2V222.2ZM398.4 222.2v-1.5h2.2V222.2ZM401.7 222.2v-1.5h2.2V222.2ZM405.0 222.2v-1.5h2.2V222.2ZM408.3 222.2v-1.5h2.2V222.2ZM411.6 222.2v-1.5h2.2V222.2ZM414.9 222.2v-1.5h2.2V222.2ZM418.2 222.2v-1.5h2.2V222.2ZM421.5 222.2v-1.5h2.2V222.2ZM424.8 222.2v-1.5h2.2V222.2ZM428.1 222.2v-1.5h2.2V222.2Z"/><defs><path id="fbb" d="M1.1 0Q.55-.28.25-.3Q-.1-1.3-.75-1.7Q-.45-.8-.4-.26L-1.25-.42L-1 0L-1.25.42L-.4.26Q-.45.8-.75 1.7Q-.1 1.3.25.3Q.55.28 1.1 0Z"/></defs><g fill="#ebebeb"><use href="#fbb" transform="translate(199.1 43.8)rotate(-28)scale(5.6)"/><use href="#fbb" transform="translate(207.4 55.0)rotate(-23)scale(5.6)"/><use href="#fbb" transform="translate(115.0 87.3)rotate(-9)scale(5.6)"/><use href="#fbb" transform="translate(324.6 62.0)rotate(9)scale(5.6)"/><use href="#fbb" transform="translate(93.9 116.3)rotate(-6)scale(5.6)"/><use href="#fbb" transform="translate(274.1 52.5)rotate(-13)scale(5.6)"/><use href="#fbb" transform="translate(64.4 104.4)rotate(10)scale(5.6)"/><use href="#fbb" transform="translate(123.4 107.1)rotate(-9)scale(5.6)"/><use href="#fbb" transform="translate(214.5 81.2)rotate(-32)scale(5.6)"/><use href="#fbb" transform="translate(234.8 80.8)rotate(-25)scale(5.6)"/><use href="#fbb" transform="translate(273.9 43.7)rotate(-14)scale(5.6)"/><use href="#fbb" transform="translate(389.2 73.8)rotate(32)scale(5.6)"/><use href="#fbb" transform="translate(292.9 53.5)rotate(-6)scale(5.6)"/><use href="#fbb" transform="translate(159.3 111.0)rotate(-9)scale(5.6)"/><use href="#fbb" transform="translate(196.1 98.2)rotate(-20)scale(5.6)"/><use href="#fbb" transform="translate(371.1 64.4)rotate(21)scale(5.6)"/><use href="#fbb" transform="translate(79.5 96.6)rotate(-3)scale(5.6)"/><use href="#fbb" transform="translate(312.4 60.1)rotate(5)scale(5.6)"/><use href="#fbb" transform="translate(102.7 130.0)rotate(6)scale(5.6)"/><use href="#fbb" transform="translate(200.1 86.2)rotate(-19)scale(5.6)"/><use href="#fbb" transform="translate(347.2 54.1)rotate(17)scale(5.6)"/><use href="#fbb" transform="translate(346.0 66.4)rotate(11)scale(5.6)"/><use href="#fbb" transform="translate(177.6 124.3)rotate(-21)scale(5.6)"/><use href="#fbb" transform="translate(252.5 63.3)rotate(-9)scale(5.6)"/><use href="#fbb" transform="translate(171.2 49.2)rotate(-18)scale(5.6)"/><use href="#fbb" transform="translate(211.0 45.3)rotate(-27)scale(5.6)"/><use href="#fbb" transform="translate(127.4 126.8)rotate(3)scale(5.6)"/><use href="#fbb" transform="translate(361.7 78.4)rotate(10)scale(5.6)"/><use href="#fbb" transform="translate(92.3 102.1)rotate(17)scale(5.6)"/><use href="#fbb" transform="translate(142.5 114.7)rotate(-15)scale(5.6)"/><use href="#fbb" transform="translate(327.5 48.7)rotate(5)scale(5.6)"/><use href="#fbb" transform="translate(300.5 62.0)rotate(-1)scale(5.6)"/><use href="#fbb" transform="translate(248.7 77.6)rotate(-25)scale(5.6)"/><use href="#fbb" transform="translate(147.9 96.6)rotate(-16)scale(5.6)"/><use href="#fbb" transform="translate(114.8 95.6)rotate(-1)scale(5.6)"/><use href="#fbb" transform="translate(97.8 91.6)rotate(8)scale(5.6)"/><use href="#fbb" transform="translate(246.5 43.0)rotate(-16)scale(5.6)"/><use href="#fbb" transform="translate(56.4 91.6)rotate(6)scale(5.6)"/><use href="#fbb" transform="translate(296.4 43.3)rotate(-11)scale(5.6)"/><use href="#fbb" transform="translate(239.4 63.7)rotate(-31)scale(5.6)"/><use href="#fbb" transform="translate(172.4 78.2)rotate(-32)scale(5.6)"/><use href="#fbb" transform="translate(339.1 46.5)rotate(19)scale(5.6)"/><use href="#fbb" transform="translate(183.2 69.0)rotate(-23)scale(5.6)"/><use href="#fbb" transform="translate(75.3 113.4)rotate(4)scale(5.6)"/><use href="#fbb" transform="translate(133.4 94.7)rotate(-15)scale(5.6)"/><use href="#fbb" transform="translate(160.7 101.2)rotate(-21)scale(5.6)"/><use href="#fbb" transform="translate(166.9 90.1)rotate(-23)scale(5.6)"/><use href="#fbb" transform="translate(206.3 94.4)rotate(-33)scale(5.6)"/><use href="#fbb" transform="translate(262.0 46.1)rotate(-13)scale(5.6)"/><use href="#fbb" transform="translate(245.1 53.9)rotate(-8)scale(5.6)"/><use href="#fbb" transform="translate(333.4 56.7)rotate(13)scale(5.6)"/><use href="#fbb" transform="translate(280.3 68.7)rotate(-24)scale(5.6)"/><use href="#fbb" transform="translate(146.3 87.5)rotate(-9)scale(5.6)"/><use href="#fbb" transform="translate(225.6 49.5)rotate(-27)scale(5.6)"/><use href="#fbb" transform="translate(79.6 85.7)rotate(13)scale(5.6)"/><use href="#fbb" transform="translate(211.3 70.7)rotate(-26)scale(5.6)"/><use href="#fbb" transform="translate(142.4 142.0)rotate(-21)scale(5.6)"/><use href="#fbb" transform="translate(114.8 130.5)rotate(2)scale(5.6)"/><use href="#fbb" transform="translate(211.7 37.0)rotate(-20)scale(5.6)"/><use href="#fbb" transform="translate(278.3 79.5)rotate(-23)scale(5.6)"/><use href="#fbb" transform="translate(156.5 73.8)rotate(-12)scale(5.6)"/><use href="#fbb" transform="translate(358.8 65.6)rotate(27)scale(5.6)"/><use href="#fbb" transform="translate(227.2 33.7)rotate(-13)scale(5.6)"/><use href="#fbb" transform="translate(370.8 72.6)rotate(25)scale(5.6)"/><use href="#fbb" transform="translate(261.0 30.6)rotate(-14)scale(5.6)"/><use href="#fbb" transform="translate(263.9 66.2)rotate(-18)scale(5.6)"/><use href="#fbb" transform="translate(155.0 63.5)rotate(-25)scale(5.6)"/><use href="#fbb" transform="translate(190.8 77.2)rotate(-23)scale(5.6)"/><use href="#fbb" transform="translate(295.8 84.5)rotate(-16)scale(5.6)"/><use href="#fbb" transform="translate(225.7 70.9)rotate(-23)scale(5.6)"/><use href="#fbb" transform="translate(130.7 115.1)rotate(-0)scale(5.6)"/><use href="#fbb" transform="translate(309.3 48.0)rotate(9)scale(5.6)"/><use href="#fbb" transform="translate(117.3 114.4)rotate(-7)scale(5.6)"/><use href="#fbb" transform="translate(316.0 79.7)rotate(2)scale(5.6)"/><use href="#fbb" transform="translate(185.4 55.0)rotate(-14)scale(5.6)"/><use href="#fbb" transform="translate(282.9 38.5)rotate(-5)scale(5.6)"/><use href="#fbb" transform="translate(144.3 127.4)rotate(-16)scale(5.6)"/><use href="#fbb" transform="translate(196.1 111.6)rotate(-23)scale(5.6)"/><use href="#fbb" transform="translate(224.2 59.9)rotate(-14)scale(5.6)"/><use href="#fbb" transform="translate(266.6 74.6)rotate(-1)scale(5.6)"/><use href="#fbb" transform="translate(178.1 88.1)rotate(-13)scale(5.6)"/><use href="#fbb" transform="translate(306.8 39.4)rotate(5)scale(5.6)"/><use href="#fbb" transform="translate(104.4 99.2)rotate(-10)scale(5.6)"/><use href="#fbb" transform="translate(185.8 106.7)rotate(-26)scale(5.6)"/><use href="#fbb" transform="translate(344.0 74.6)rotate(0)scale(5.6)"/><use href="#fbb" transform="translate(264.0 84.7)rotate(-15)scale(5.6)"/><use href="#fbb" transform="translate(158.5 125.5)rotate(-18)scale(5.6)"/><use href="#fbb" transform="translate(136.9 63.3)rotate(-19)scale(5.6)"/><use href="#fbb" transform="translate(322.1 38.9)rotate(13)scale(5.6)"/><use href="#fbb" transform="translate(180.8 96.9)rotate(-23)scale(5.6)"/><use href="#fbb" transform="translate(221.7 107.7)rotate(-25)scale(5.6)"/><use href="#fbb" transform="translate(285.0 59.9)rotate(-9)scale(5.6)"/><use href="#fbb" transform="translate(309.8 70.4)rotate(-7)scale(5.6)"/><use href="#fbb" transform="translate(170.9 111.4)rotate(-11)scale(5.6)"/><use href="#fbb" transform="translate(156.5 82.3)rotate(-21)scale(5.6)"/><use href="#fbb" transform="translate(202.8 62.8)rotate(-23)scale(5.6)"/><use href="#fbb" transform="translate(76.4 104.7)rotate(0)scale(5.6)"/><use href="#fbb" transform="translate(296.2 30.5)rotate(-5)scale(5.6)"/><use href="#fbb" transform="translate(167.4 130.6)rotate(-24)scale(5.6)"/><use href="#fbb" transform="translate(116.5 72.8)rotate(-13)scale(5.6)"/><use href="#fbb" transform="translate(327.5 70.2)rotate(-1)scale(5.6)"/><use href="#fbb" transform="translate(232.6 96.8)rotate(-19)scale(5.6)"/><use href="#fbb" transform="translate(239.8 89.2)rotate(-22)scale(5.6)"/><use href="#fbb" transform="translate(128.7 79.8)rotate(-13)scale(5.6)"/></g><circle cx="238.2" cy="82.3" r="14" fill="none" stroke="#ffd350" stroke-width="3.2"/><circle cx="238.2" cy="82.3" r="3.8" fill="#ffd350"/><text x="20.0" y="28.0" text-anchor="start" style="font-size:12.5px;font-weight:700;fill:#ebebeb">↑ 大きい音</text><text x="20.0" y="162.5" text-anchor="start" style="font-size:12.5px;font-weight:700;fill:#ebebeb">↓ 小さい音</text><text x="10.0" y="258.0" class="t b" text-anchor="start" >◀ 低い音</text><text x="431.0" y="258.0" class="t b" text-anchor="end" >高い音 ▶</text><circle cx="24" cy="283" r="7.5" fill="none" stroke-width="2.6" class="s1"/><text x="44.0" y="287.0" class="t" text-anchor="start" >金の輪: 群れが集まる場所。ドラッグで動く</text><use href="#fbb" class="s0 fill" transform="translate(24 313)scale(6.5)"/><text x="44.0" y="317.0" class="t" text-anchor="start" >鳥: 真下にある音だけが鳴る</text><path d="M17 352v-9h3v9ZM22.500 352v-15h3v15ZM28 352v-6h3v6Z" class="s1 fill"/><text x="44.0" y="349.0" class="t" text-anchor="start" >柱: いま聞こえている音</text></svg></div>
+
+<p class="cap">画面の拡大図。</p>
+<ul>
+<li>画面の<strong>横</strong>は、音の高低です。鳥が左にいれば低い音、右にいれば高い音が鳴ります。</li>
+<li>画面の<strong>縦</strong>は、音の大きさです。鳥が上を飛ぶほど、その音が大きくなります。</li>
+<li>鳥のいない所の音は、鳴りません。</li>
+</ul>
+<p>画面を押すと、金の輪がそこへ移り、群れが追いかけます。横の動きは <strong>where</strong> <span class="k" data-k="B">B</span>、縦の動きは <strong>height</strong> <span class="k" data-k="C">C</span> のつまみと同じです。</p>
+<h2 id="flock">flock で、口笛から風へ<a class="headerlink" href="#flock" title="Permanent link">&para;</a></h2>
+<div class="figw" style="--w:440px"><svg class="fig" style="min-width:0;max-width:550px" viewBox="0 0 440 338" role="img" aria-label="flock を回したときに聞こえる音の範囲" xmlns="http://www.w3.org/2000/svg"><text x="20.0" y="16.0" class="t b" text-anchor="start" >flock 0 %</text><text x="120.0" y="16.0" class="t sm" text-anchor="start" >群れが固まる: かすれた口笛のような音</text><rect x="20.0" y="24.0" width="400.0" height="66.0" rx="4" class="pl"/><line x1="84.3" y1="24.0" x2="84.3" y2="90.0" class="gr"/><text x="84.3" y="105.0" class="t sm" text-anchor="middle" ></text><line x1="245.7" y1="24.0" x2="245.7" y2="90.0" class="gr"/><text x="245.7" y="105.0" class="t sm" text-anchor="middle" ></text><line x1="407.2" y1="24.0" x2="407.2" y2="90.0" class="gr"/><text x="407.2" y="105.0" class="t sm" text-anchor="middle" ></text><path d="M203.9 90V61.0h4.4V90ZM209.5 90V48.3h4.4V90ZM215.0 90V34.9h4.4V90ZM220.6 90V30.3h4.4V90ZM226.2 90V29.9h4.4V90ZM231.7 90V27.5h4.4V90ZM237.3 90V28.8h4.4V90ZM242.8 90V29.9h4.4V90ZM248.4 90V31.0h4.4V90ZM253.9 90V31.2h4.4V90ZM259.5 90V35.4h4.4V90ZM265.0 90V41.3h4.4V90ZM270.6 90V63.8h4.4V90Z" class="s1 fill"/><text x="20.0" y="116.0" class="t b" text-anchor="start" >flock 40 %</text><text x="120.0" y="116.0" class="t sm" text-anchor="start" >初期値: 幅のある、動く音</text><rect x="20.0" y="124.0" width="400.0" height="66.0" rx="4" class="pl"/><line x1="84.3" y1="124.0" x2="84.3" y2="190.0" class="gr"/><text x="84.3" y="205.0" class="t sm" text-anchor="middle" ></text><line x1="245.7" y1="124.0" x2="245.7" y2="190.0" class="gr"/><text x="245.7" y="205.0" class="t sm" text-anchor="middle" ></text><line x1="407.2" y1="124.0" x2="407.2" y2="190.0" class="gr"/><text x="407.2" y="205.0" class="t sm" text-anchor="middle" ></text><path d="M26.2 190V185.9h4.4V190ZM31.7 190V188.6h4.4V190ZM48.4 190V184.8h4.4V190ZM53.9 190V164.1h4.4V190ZM59.5 190V152.9h4.4V190ZM65.0 190V140.3h4.4V190ZM70.6 190V138.8h4.4V190ZM76.2 190V132.1h4.4V190ZM81.7 190V134.8h4.4V190ZM87.3 190V133.2h4.4V190ZM92.8 190V130.9h4.4V190ZM98.4 190V128.9h4.4V190ZM103.9 190V131.4h4.4V190ZM109.5 190V132.2h4.4V190ZM115.0 190V135.2h4.4V190ZM120.6 190V137.8h4.4V190ZM126.2 190V135.5h4.4V190ZM131.7 190V132.3h4.4V190ZM137.3 190V128.4h4.4V190ZM142.8 190V133.9h4.4V190ZM148.4 190V131.7h4.4V190ZM153.9 190V131.9h4.4V190ZM159.5 190V133.7h4.4V190ZM165.0 190V133.8h4.4V190ZM170.6 190V130.6h4.4V190ZM176.2 190V131.2h4.4V190ZM181.7 190V132.6h4.4V190ZM187.3 190V130.7h4.4V190ZM192.8 190V128.4h4.4V190ZM198.4 190V128.1h4.4V190ZM203.9 190V131.0h4.4V190ZM209.5 190V133.0h4.4V190ZM215.0 190V134.2h4.4V190ZM220.6 190V135.0h4.4V190ZM226.2 190V132.8h4.4V190ZM231.7 190V131.4h4.4V190ZM237.3 190V132.9h4.4V190ZM242.8 190V130.6h4.4V190ZM248.4 190V131.5h4.4V190ZM253.9 190V128.2h4.4V190ZM259.5 190V128.3h4.4V190ZM265.0 190V127.5h4.4V190ZM270.6 190V127.6h4.4V190ZM276.2 190V130.0h4.4V190ZM281.7 190V128.8h4.4V190ZM287.3 190V128.9h4.4V190ZM292.8 190V129.8h4.4V190ZM298.4 190V129.4h4.4V190ZM303.9 190V129.5h4.4V190ZM309.5 190V131.5h4.4V190ZM315.0 190V131.6h4.4V190ZM320.6 190V136.8h4.4V190ZM326.2 190V138.6h4.4V190ZM331.7 190V136.0h4.4V190ZM337.3 190V136.7h4.4V190ZM342.8 190V137.1h4.4V190ZM348.4 190V137.5h4.4V190ZM353.9 190V144.7h4.4V190ZM359.5 190V144.7h4.4V190ZM365.0 190V141.8h4.4V190ZM370.6 190V138.8h4.4V190ZM376.2 190V138.9h4.4V190ZM381.7 190V140.3h4.4V190ZM387.3 190V149.2h4.4V190ZM392.8 190V172.3h4.4V190Z" class="s1 fill"/><text x="20.0" y="216.0" class="t b" text-anchor="start" >flock 100 %</text><text x="120.0" y="216.0" class="t sm" text-anchor="start" >空いっぱいに散る: 風のような音</text><rect x="20.0" y="224.0" width="400.0" height="66.0" rx="4" class="pl"/><line x1="84.3" y1="224.0" x2="84.3" y2="290.0" class="gr"/><text x="84.3" y="305.0" class="t sm" text-anchor="middle" >100 Hz</text><line x1="245.7" y1="224.0" x2="245.7" y2="290.0" class="gr"/><text x="245.7" y="305.0" class="t sm" text-anchor="middle" >1 kHz</text><line x1="407.2" y1="224.0" x2="407.2" y2="290.0" class="gr"/><text x="407.2" y="305.0" class="t sm" text-anchor="middle" >10 kHz</text><path d="M20.6 290V242.2h4.4V290ZM26.2 290V241.7h4.4V290ZM31.7 290V240.1h4.4V290ZM37.3 290V240.3h4.4V290ZM42.8 290V236.4h4.4V290ZM48.4 290V230.7h4.4V290ZM53.9 290V228.7h4.4V290ZM59.5 290V232.7h4.4V290ZM65.0 290V230.4h4.4V290ZM70.6 290V230.6h4.4V290ZM76.2 290V231.1h4.4V290ZM81.7 290V227.5h4.4V290ZM87.3 290V231.4h4.4V290ZM92.8 290V234.3h4.4V290ZM98.4 290V234.7h4.4V290ZM103.9 290V232.5h4.4V290ZM109.5 290V235.8h4.4V290ZM115.0 290V234.3h4.4V290ZM120.6 290V236.2h4.4V290ZM126.2 290V232.1h4.4V290ZM131.7 290V239.5h4.4V290ZM137.3 290V230.7h4.4V290ZM142.8 290V235.7h4.4V290ZM148.4 290V234.7h4.4V290ZM153.9 290V236.1h4.4V290ZM159.5 290V235.8h4.4V290ZM165.0 290V240.2h4.4V290ZM170.6 290V240.2h4.4V290ZM176.2 290V238.9h4.4V290ZM181.7 290V240.1h4.4V290ZM187.3 290V238.4h4.4V290ZM192.8 290V233.7h4.4V290ZM198.4 290V236.6h4.4V290ZM203.9 290V239.4h4.4V290ZM209.5 290V240.8h4.4V290ZM215.0 290V240.5h4.4V290ZM220.6 290V237.4h4.4V290ZM226.2 290V238.4h4.4V290ZM231.7 290V241.0h4.4V290ZM237.3 290V239.5h4.4V290ZM242.8 290V239.5h4.4V290ZM248.4 290V234.1h4.4V290ZM253.9 290V237.9h4.4V290ZM259.5 290V237.9h4.4V290ZM265.0 290V234.7h4.4V290ZM270.6 290V237.9h4.4V290ZM276.2 290V237.6h4.4V290ZM281.7 290V238.8h4.4V290ZM287.3 290V238.9h4.4V290ZM292.8 290V239.9h4.4V290ZM298.4 290V240.1h4.4V290ZM303.9 290V239.9h4.4V290ZM309.5 290V238.4h4.4V290ZM315.0 290V239.8h4.4V290ZM320.6 290V241.6h4.4V290ZM326.2 290V239.6h4.4V290ZM331.7 290V241.2h4.4V290ZM337.3 290V241.7h4.4V290ZM342.8 290V238.6h4.4V290ZM348.4 290V239.3h4.4V290ZM353.9 290V238.1h4.4V290ZM359.5 290V239.0h4.4V290ZM365.0 290V240.3h4.4V290ZM370.6 290V240.1h4.4V290ZM376.2 290V239.2h4.4V290ZM381.7 290V237.5h4.4V290ZM387.3 290V236.0h4.4V290ZM392.8 290V234.7h4.4V290ZM398.4 290V238.3h4.4V290ZM403.9 290V237.5h4.4V290ZM409.5 290V237.8h4.4V290ZM415.0 290V237.9h4.4V290Z" class="s1 fill"/><text x="20.0" y="330.0" class="t sm" text-anchor="start" >◀ 低い音</text><text x="420.0" y="330.0" class="t sm" text-anchor="end" >高い音 ▶</text></svg></div>
+
+<p class="cap"><strong>flock</strong> を変えたときに鳴る音の範囲。金色の所の音だけが聞こえます。測定。</p>
+<p>最初に触るつまみは <strong>flock</strong> <span class="k" data-k="E">E</span> です。これ 1 つで音の印象がほとんど決まります。</p>
+<h2 id="hold">hold で、音を重ねる<a class="headerlink" href="#hold" title="Permanent link">&para;</a></h2>
+<div class="figw" style="--w:440px"><svg class="fig" style="min-width:0;max-width:550px" viewBox="0 0 440 372" role="img" aria-label="where を上げていくときの hold の働き" xmlns="http://www.w3.org/2000/svg"><text x="40.0" y="16.0" class="t b" text-anchor="start" >hold 消灯</text><text x="118.0" y="16.0" class="t sm" text-anchor="start" >いま群れがいる所の音だけ</text><rect x="40.0" y="24.0" width="390.0" height="128.0" rx="4" class="pl"/><path d="M45.9 140.4h6.06v3.06h-6.06ZM51.8 114.2h6.06v3.06h-6.06ZM57.7 149.1h6.06v3.06h-6.06ZM57.7 146.2h6.06v3.06h-6.06ZM57.7 114.2h6.06v3.06h-6.06ZM63.6 146.2h6.06v3.06h-6.06ZM69.5 149.1h6.06v3.06h-6.06ZM75.5 146.2h6.06v3.06h-6.06ZM75.5 143.3h6.06v3.06h-6.06ZM75.5 134.5h6.06v3.06h-6.06ZM81.4 149.1h6.06v3.06h-6.06ZM81.4 146.2h6.06v3.06h-6.06ZM81.4 134.5h6.06v3.06h-6.06ZM87.3 149.1h6.06v3.06h-6.06ZM87.3 146.2h6.06v3.06h-6.06ZM87.3 140.4h6.06v3.06h-6.06ZM87.3 114.2h6.06v3.06h-6.06ZM93.2 143.3h6.06v3.06h-6.06ZM93.2 140.4h6.06v3.06h-6.06ZM99.1 137.5h6.06v3.06h-6.06ZM99.1 134.5h6.06v3.06h-6.06ZM116.8 111.3h6.06v3.06h-6.06ZM128.6 131.6h6.06v3.06h-6.06ZM134.5 108.4h6.06v3.06h-6.06ZM140.5 128.7h6.06v3.06h-6.06ZM158.2 122.9h6.06v3.06h-6.06ZM164.1 120.0h6.06v3.06h-6.06ZM164.1 99.6h6.06v3.06h-6.06ZM170.0 117.1h6.06v3.06h-6.06ZM181.8 93.8h6.06v3.06h-6.06ZM187.7 111.3h6.06v3.06h-6.06ZM205.5 105.5h6.06v3.06h-6.06ZM223.2 99.6h6.06v3.06h-6.06ZM235.0 96.7h6.06v3.06h-6.06ZM246.8 93.8h6.06v3.06h-6.06ZM276.4 85.1h6.06v3.06h-6.06ZM288.2 82.2h6.06v3.06h-6.06ZM288.2 64.7h6.06v3.06h-6.06ZM300.0 79.3h6.06v3.06h-6.06ZM305.9 58.9h6.06v3.06h-6.06ZM341.4 50.2h6.06v3.06h-6.06ZM353.2 47.3h6.06v3.06h-6.06ZM365.0 41.5h6.06v3.06h-6.06ZM370.9 58.9h6.06v3.06h-6.06ZM382.7 56.0h6.06v3.06h-6.06ZM394.5 35.6h6.06v3.06h-6.06ZM400.5 53.1h6.06v3.06h-6.06ZM400.5 35.6h6.06v3.06h-6.06ZM406.4 53.1h6.06v3.06h-6.06ZM412.3 35.6h6.06v3.06h-6.06ZM418.2 35.6h6.06v3.06h-6.06ZM424.1 35.6h6.06v3.06h-6.06Z" class="s1 fill" style="opacity:0.3"/><path d="M40.0 140.4h6.06v3.06h-6.06ZM40.0 137.5h6.06v3.06h-6.06ZM51.8 146.2h6.06v3.06h-6.06ZM51.8 143.3h6.06v3.06h-6.06ZM51.8 122.9h6.06v3.06h-6.06ZM57.7 143.3h6.06v3.06h-6.06ZM57.7 134.5h6.06v3.06h-6.06ZM57.7 131.6h6.06v3.06h-6.06ZM57.7 125.8h6.06v3.06h-6.06ZM63.6 143.3h6.06v3.06h-6.06ZM63.6 140.4h6.06v3.06h-6.06ZM63.6 125.8h6.06v3.06h-6.06ZM63.6 117.1h6.06v3.06h-6.06ZM69.5 146.2h6.06v3.06h-6.06ZM69.5 143.3h6.06v3.06h-6.06ZM75.5 140.4h6.06v3.06h-6.06ZM75.5 125.8h6.06v3.06h-6.06ZM75.5 117.1h6.06v3.06h-6.06ZM81.4 143.3h6.06v3.06h-6.06ZM81.4 140.4h6.06v3.06h-6.06ZM81.4 117.1h6.06v3.06h-6.06ZM87.3 143.3h6.06v3.06h-6.06ZM87.3 131.6h6.06v3.06h-6.06ZM87.3 128.7h6.06v3.06h-6.06ZM87.3 117.1h6.06v3.06h-6.06ZM93.2 114.2h6.06v3.06h-6.06ZM99.1 125.8h6.06v3.06h-6.06ZM99.1 117.1h6.06v3.06h-6.06ZM99.1 114.2h6.06v3.06h-6.06ZM105.0 137.5h6.06v3.06h-6.06ZM105.0 134.5h6.06v3.06h-6.06ZM105.0 114.2h6.06v3.06h-6.06ZM110.9 137.5h6.06v3.06h-6.06ZM110.9 134.5h6.06v3.06h-6.06ZM110.9 122.9h6.06v3.06h-6.06ZM116.8 137.5h6.06v3.06h-6.06ZM116.8 134.5h6.06v3.06h-6.06ZM116.8 114.2h6.06v3.06h-6.06ZM122.7 131.6h6.06v3.06h-6.06ZM122.7 111.3h6.06v3.06h-6.06ZM128.6 128.7h6.06v3.06h-6.06ZM128.6 125.8h6.06v3.06h-6.06ZM128.6 108.4h6.06v3.06h-6.06ZM134.5 128.7h6.06v3.06h-6.06ZM140.5 125.8h6.06v3.06h-6.06ZM140.5 114.2h6.06v3.06h-6.06ZM140.5 108.4h6.06v3.06h-6.06ZM146.4 122.9h6.06v3.06h-6.06ZM146.4 120.0h6.06v3.06h-6.06ZM146.4 105.5h6.06v3.06h-6.06ZM152.3 122.9h6.06v3.06h-6.06ZM152.3 120.0h6.06v3.06h-6.06ZM152.3 105.5h6.06v3.06h-6.06ZM158.2 120.0h6.06v3.06h-6.06ZM175.9 114.2h6.06v3.06h-6.06ZM175.9 96.7h6.06v3.06h-6.06ZM187.7 93.8h6.06v3.06h-6.06ZM193.6 108.4h6.06v3.06h-6.06ZM193.6 90.9h6.06v3.06h-6.06ZM205.5 88.0h6.06v3.06h-6.06ZM229.1 79.3h6.06v3.06h-6.06ZM246.8 76.4h6.06v3.06h-6.06ZM252.7 76.4h6.06v3.06h-6.06ZM258.6 73.5h6.06v3.06h-6.06ZM264.5 88.0h6.06v3.06h-6.06ZM264.5 70.5h6.06v3.06h-6.06ZM276.4 67.6h6.06v3.06h-6.06ZM294.1 79.3h6.06v3.06h-6.06ZM300.0 61.8h6.06v3.06h-6.06ZM305.9 76.4h6.06v3.06h-6.06ZM317.7 73.5h6.06v3.06h-6.06ZM317.7 56.0h6.06v3.06h-6.06ZM329.5 70.5h6.06v3.06h-6.06ZM329.5 53.1h6.06v3.06h-6.06ZM335.5 53.1h6.06v3.06h-6.06ZM341.4 67.6h6.06v3.06h-6.06ZM347.3 50.2h6.06v3.06h-6.06ZM359.1 61.8h6.06v3.06h-6.06ZM359.1 44.4h6.06v3.06h-6.06ZM365.0 58.9h6.06v3.06h-6.06ZM376.8 56.0h6.06v3.06h-6.06ZM376.8 38.5h6.06v3.06h-6.06ZM406.4 35.6h6.06v3.06h-6.06Z" class="s1 fill" style="opacity:0.6"/><path d="M40.0 134.5h6.06v3.06h-6.06ZM40.0 131.6h6.06v3.06h-6.06ZM40.0 128.7h6.06v3.06h-6.06ZM40.0 125.8h6.06v3.06h-6.06ZM40.0 122.9h6.06v3.06h-6.06ZM40.0 120.0h6.06v3.06h-6.06ZM40.0 117.1h6.06v3.06h-6.06ZM45.9 137.5h6.06v3.06h-6.06ZM45.9 134.5h6.06v3.06h-6.06ZM45.9 131.6h6.06v3.06h-6.06ZM45.9 128.7h6.06v3.06h-6.06ZM45.9 125.8h6.06v3.06h-6.06ZM45.9 122.9h6.06v3.06h-6.06ZM45.9 120.0h6.06v3.06h-6.06ZM45.9 117.1h6.06v3.06h-6.06ZM51.8 140.4h6.06v3.06h-6.06ZM51.8 137.5h6.06v3.06h-6.06ZM51.8 134.5h6.06v3.06h-6.06ZM51.8 131.6h6.06v3.06h-6.06ZM51.8 128.7h6.06v3.06h-6.06ZM51.8 125.8h6.06v3.06h-6.06ZM51.8 120.0h6.06v3.06h-6.06ZM51.8 117.1h6.06v3.06h-6.06ZM57.7 140.4h6.06v3.06h-6.06ZM57.7 137.5h6.06v3.06h-6.06ZM57.7 128.7h6.06v3.06h-6.06ZM57.7 122.9h6.06v3.06h-6.06ZM57.7 120.0h6.06v3.06h-6.06ZM57.7 117.1h6.06v3.06h-6.06ZM63.6 137.5h6.06v3.06h-6.06ZM63.6 134.5h6.06v3.06h-6.06ZM63.6 131.6h6.06v3.06h-6.06ZM63.6 128.7h6.06v3.06h-6.06ZM63.6 122.9h6.06v3.06h-6.06ZM63.6 120.0h6.06v3.06h-6.06ZM69.5 140.4h6.06v3.06h-6.06ZM69.5 137.5h6.06v3.06h-6.06ZM69.5 134.5h6.06v3.06h-6.06ZM69.5 131.6h6.06v3.06h-6.06ZM69.5 128.7h6.06v3.06h-6.06ZM69.5 125.8h6.06v3.06h-6.06ZM69.5 122.9h6.06v3.06h-6.06ZM69.5 120.0h6.06v3.06h-6.06ZM69.5 117.1h6.06v3.06h-6.06ZM75.5 137.5h6.06v3.06h-6.06ZM75.5 131.6h6.06v3.06h-6.06ZM75.5 128.7h6.06v3.06h-6.06ZM75.5 122.9h6.06v3.06h-6.06ZM75.5 120.0h6.06v3.06h-6.06ZM81.4 137.5h6.06v3.06h-6.06ZM81.4 131.6h6.06v3.06h-6.06ZM81.4 128.7h6.06v3.06h-6.06ZM81.4 125.8h6.06v3.06h-6.06ZM81.4 122.9h6.06v3.06h-6.06ZM81.4 120.0h6.06v3.06h-6.06ZM87.3 137.5h6.06v3.06h-6.06ZM87.3 134.5h6.06v3.06h-6.06ZM87.3 125.8h6.06v3.06h-6.06ZM87.3 122.9h6.06v3.06h-6.06ZM87.3 120.0h6.06v3.06h-6.06ZM93.2 137.5h6.06v3.06h-6.06ZM93.2 134.5h6.06v3.06h-6.06ZM93.2 131.6h6.06v3.06h-6.06ZM93.2 128.7h6.06v3.06h-6.06ZM93.2 125.8h6.06v3.06h-6.06ZM93.2 122.9h6.06v3.06h-6.06ZM93.2 120.0h6.06v3.06h-6.06ZM93.2 117.1h6.06v3.06h-6.06ZM99.1 131.6h6.06v3.06h-6.06ZM99.1 128.7h6.06v3.06h-6.06ZM99.1 122.9h6.06v3.06h-6.06ZM99.1 120.0h6.06v3.06h-6.06ZM105.0 131.6h6.06v3.06h-6.06ZM105.0 128.7h6.06v3.06h-6.06ZM105.0 125.8h6.06v3.06h-6.06ZM105.0 122.9h6.06v3.06h-6.06ZM105.0 120.0h6.06v3.06h-6.06ZM105.0 117.1h6.06v3.06h-6.06ZM110.9 131.6h6.06v3.06h-6.06ZM110.9 128.7h6.06v3.06h-6.06ZM110.9 125.8h6.06v3.06h-6.06ZM110.9 120.0h6.06v3.06h-6.06ZM110.9 117.1h6.06v3.06h-6.06ZM110.9 114.2h6.06v3.06h-6.06ZM116.8 131.6h6.06v3.06h-6.06ZM116.8 128.7h6.06v3.06h-6.06ZM116.8 125.8h6.06v3.06h-6.06ZM116.8 122.9h6.06v3.06h-6.06ZM116.8 120.0h6.06v3.06h-6.06ZM116.8 117.1h6.06v3.06h-6.06ZM122.7 128.7h6.06v3.06h-6.06ZM122.7 125.8h6.06v3.06h-6.06ZM122.7 122.9h6.06v3.06h-6.06ZM122.7 120.0h6.06v3.06h-6.06ZM122.7 117.1h6.06v3.06h-6.06ZM122.7 114.2h6.06v3.06h-6.06ZM128.6 122.9h6.06v3.06h-6.06ZM128.6 120.0h6.06v3.06h-6.06ZM128.6 117.1h6.06v3.06h-6.06ZM128.6 114.2h6.06v3.06h-6.06ZM128.6 111.3h6.06v3.06h-6.06ZM134.5 125.8h6.06v3.06h-6.06ZM134.5 122.9h6.06v3.06h-6.06ZM134.5 120.0h6.06v3.06h-6.06ZM134.5 117.1h6.06v3.06h-6.06ZM134.5 114.2h6.06v3.06h-6.06ZM134.5 111.3h6.06v3.06h-6.06ZM140.5 122.9h6.06v3.06h-6.06ZM140.5 120.0h6.06v3.06h-6.06ZM140.5 117.1h6.06v3.06h-6.06ZM140.5 111.3h6.06v3.06h-6.06ZM146.4 117.1h6.06v3.06h-6.06ZM146.4 114.2h6.06v3.06h-6.06ZM146.4 111.3h6.06v3.06h-6.06ZM146.4 108.4h6.06v3.06h-6.06ZM152.3 117.1h6.06v3.06h-6.06ZM152.3 114.2h6.06v3.06h-6.06ZM152.3 111.3h6.06v3.06h-6.06ZM152.3 108.4h6.06v3.06h-6.06ZM158.2 117.1h6.06v3.06h-6.06ZM158.2 114.2h6.06v3.06h-6.06ZM158.2 111.3h6.06v3.06h-6.06ZM158.2 108.4h6.06v3.06h-6.06ZM158.2 105.5h6.06v3.06h-6.06ZM158.2 102.5h6.06v3.06h-6.06ZM164.1 117.1h6.06v3.06h-6.06ZM164.1 114.2h6.06v3.06h-6.06ZM164.1 111.3h6.06v3.06h-6.06ZM164.1 108.4h6.06v3.06h-6.06ZM164.1 105.5h6.06v3.06h-6.06ZM164.1 102.5h6.06v3.06h-6.06ZM170.0 114.2h6.06v3.06h-6.06ZM170.0 111.3h6.06v3.06h-6.06ZM170.0 108.4h6.06v3.06h-6.06ZM170.0 105.5h6.06v3.06h-6.06ZM170.0 102.5h6.06v3.06h-6.06ZM170.0 99.6h6.06v3.06h-6.06ZM175.9 111.3h6.06v3.06h-6.06ZM175.9 108.4h6.06v3.06h-6.06ZM175.9 105.5h6.06v3.06h-6.06ZM175.9 102.5h6.06v3.06h-6.06ZM175.9 99.6h6.06v3.06h-6.06ZM181.8 111.3h6.06v3.06h-6.06ZM181.8 108.4h6.06v3.06h-6.06ZM181.8 105.5h6.06v3.06h-6.06ZM181.8 102.5h6.06v3.06h-6.06ZM181.8 99.6h6.06v3.06h-6.06ZM181.8 96.7h6.06v3.06h-6.06ZM187.7 108.4h6.06v3.06h-6.06ZM187.7 105.5h6.06v3.06h-6.06ZM187.7 102.5h6.06v3.06h-6.06ZM187.7 99.6h6.06v3.06h-6.06ZM187.7 96.7h6.06v3.06h-6.06ZM193.6 105.5h6.06v3.06h-6.06ZM193.6 102.5h6.06v3.06h-6.06ZM193.6 99.6h6.06v3.06h-6.06ZM193.6 96.7h6.06v3.06h-6.06ZM193.6 93.8h6.06v3.06h-6.06ZM199.5 105.5h6.06v3.06h-6.06ZM199.5 102.5h6.06v3.06h-6.06ZM199.5 99.6h6.06v3.06h-6.06ZM199.5 96.7h6.06v3.06h-6.06ZM199.5 93.8h6.06v3.06h-6.06ZM199.5 90.9h6.06v3.06h-6.06ZM205.5 102.5h6.06v3.06h-6.06ZM205.5 99.6h6.06v3.06h-6.06ZM205.5 96.7h6.06v3.06h-6.06ZM205.5 93.8h6.06v3.06h-6.06ZM205.5 90.9h6.06v3.06h-6.06ZM211.4 102.5h6.06v3.06h-6.06ZM211.4 99.6h6.06v3.06h-6.06ZM211.4 96.7h6.06v3.06h-6.06ZM211.4 93.8h6.06v3.06h-6.06ZM211.4 90.9h6.06v3.06h-6.06ZM211.4 88.0h6.06v3.06h-6.06ZM217.3 99.6h6.06v3.06h-6.06ZM217.3 96.7h6.06v3.06h-6.06ZM217.3 93.8h6.06v3.06h-6.06ZM217.3 90.9h6.06v3.06h-6.06ZM217.3 88.0h6.06v3.06h-6.06ZM217.3 85.1h6.06v3.06h-6.06ZM223.2 96.7h6.06v3.06h-6.06ZM223.2 93.8h6.06v3.06h-6.06ZM223.2 90.9h6.06v3.06h-6.06ZM223.2 88.0h6.06v3.06h-6.06ZM223.2 85.1h6.06v3.06h-6.06ZM223.2 82.2h6.06v3.06h-6.06ZM229.1 96.7h6.06v3.06h-6.06ZM229.1 93.8h6.06v3.06h-6.06ZM229.1 90.9h6.06v3.06h-6.06ZM229.1 88.0h6.06v3.06h-6.06ZM229.1 85.1h6.06v3.06h-6.06ZM229.1 82.2h6.06v3.06h-6.06ZM235.0 93.8h6.06v3.06h-6.06ZM235.0 90.9h6.06v3.06h-6.06ZM235.0 88.0h6.06v3.06h-6.06ZM235.0 85.1h6.06v3.06h-6.06ZM235.0 82.2h6.06v3.06h-6.06ZM235.0 79.3h6.06v3.06h-6.06ZM240.9 93.8h6.06v3.06h-6.06ZM240.9 90.9h6.06v3.06h-6.06ZM240.9 88.0h6.06v3.06h-6.06ZM240.9 85.1h6.06v3.06h-6.06ZM240.9 82.2h6.06v3.06h-6.06ZM240.9 79.3h6.06v3.06h-6.06ZM246.8 90.9h6.06v3.06h-6.06ZM246.8 88.0h6.06v3.06h-6.06ZM246.8 85.1h6.06v3.06h-6.06ZM246.8 82.2h6.06v3.06h-6.06ZM246.8 79.3h6.06v3.06h-6.06ZM252.7 90.9h6.06v3.06h-6.06ZM252.7 88.0h6.06v3.06h-6.06ZM252.7 85.1h6.06v3.06h-6.06ZM252.7 82.2h6.06v3.06h-6.06ZM252.7 79.3h6.06v3.06h-6.06ZM258.6 88.0h6.06v3.06h-6.06ZM258.6 85.1h6.06v3.06h-6.06ZM258.6 82.2h6.06v3.06h-6.06ZM258.6 79.3h6.06v3.06h-6.06ZM258.6 76.4h6.06v3.06h-6.06ZM264.5 85.1h6.06v3.06h-6.06ZM264.5 82.2h6.06v3.06h-6.06ZM264.5 79.3h6.06v3.06h-6.06ZM264.5 76.4h6.06v3.06h-6.06ZM264.5 73.5h6.06v3.06h-6.06ZM270.5 85.1h6.06v3.06h-6.06ZM270.5 82.2h6.06v3.06h-6.06ZM270.5 79.3h6.06v3.06h-6.06ZM270.5 76.4h6.06v3.06h-6.06ZM270.5 73.5h6.06v3.06h-6.06ZM270.5 70.5h6.06v3.06h-6.06ZM276.4 82.2h6.06v3.06h-6.06ZM276.4 79.3h6.06v3.06h-6.06ZM276.4 76.4h6.06v3.06h-6.06ZM276.4 73.5h6.06v3.06h-6.06ZM276.4 70.5h6.06v3.06h-6.06ZM282.3 82.2h6.06v3.06h-6.06ZM282.3 79.3h6.06v3.06h-6.06ZM282.3 76.4h6.06v3.06h-6.06ZM282.3 73.5h6.06v3.06h-6.06ZM282.3 70.5h6.06v3.06h-6.06ZM282.3 67.6h6.06v3.06h-6.06ZM288.2 79.3h6.06v3.06h-6.06ZM288.2 76.4h6.06v3.06h-6.06ZM288.2 73.5h6.06v3.06h-6.06ZM288.2 70.5h6.06v3.06h-6.06ZM288.2 67.6h6.06v3.06h-6.06ZM294.1 76.4h6.06v3.06h-6.06ZM294.1 73.5h6.06v3.06h-6.06ZM294.1 70.5h6.06v3.06h-6.06ZM294.1 67.6h6.06v3.06h-6.06ZM294.1 64.7h6.06v3.06h-6.06ZM300.0 76.4h6.06v3.06h-6.06ZM300.0 73.5h6.06v3.06h-6.06ZM300.0 70.5h6.06v3.06h-6.06ZM300.0 67.6h6.06v3.06h-6.06ZM300.0 64.7h6.06v3.06h-6.06ZM305.9 73.5h6.06v3.06h-6.06ZM305.9 70.5h6.06v3.06h-6.06ZM305.9 67.6h6.06v3.06h-6.06ZM305.9 64.7h6.06v3.06h-6.06ZM305.9 61.8h6.06v3.06h-6.06ZM311.8 73.5h6.06v3.06h-6.06ZM311.8 70.5h6.06v3.06h-6.06ZM311.8 67.6h6.06v3.06h-6.06ZM311.8 64.7h6.06v3.06h-6.06ZM311.8 61.8h6.06v3.06h-6.06ZM311.8 58.9h6.06v3.06h-6.06ZM317.7 70.5h6.06v3.06h-6.06ZM317.7 67.6h6.06v3.06h-6.06ZM317.7 64.7h6.06v3.06h-6.06ZM317.7 61.8h6.06v3.06h-6.06ZM317.7 58.9h6.06v3.06h-6.06ZM323.6 70.5h6.06v3.06h-6.06ZM323.6 67.6h6.06v3.06h-6.06ZM323.6 64.7h6.06v3.06h-6.06ZM323.6 61.8h6.06v3.06h-6.06ZM323.6 58.9h6.06v3.06h-6.06ZM323.6 56.0h6.06v3.06h-6.06ZM329.5 67.6h6.06v3.06h-6.06ZM329.5 64.7h6.06v3.06h-6.06ZM329.5 61.8h6.06v3.06h-6.06ZM329.5 58.9h6.06v3.06h-6.06ZM329.5 56.0h6.06v3.06h-6.06ZM335.5 67.6h6.06v3.06h-6.06ZM335.5 64.7h6.06v3.06h-6.06ZM335.5 61.8h6.06v3.06h-6.06ZM335.5 58.9h6.06v3.06h-6.06ZM335.5 56.0h6.06v3.06h-6.06ZM341.4 64.7h6.06v3.06h-6.06ZM341.4 61.8h6.06v3.06h-6.06ZM341.4 58.9h6.06v3.06h-6.06ZM341.4 56.0h6.06v3.06h-6.06ZM341.4 53.1h6.06v3.06h-6.06ZM347.3 64.7h6.06v3.06h-6.06ZM347.3 61.8h6.06v3.06h-6.06ZM347.3 58.9h6.06v3.06h-6.06ZM347.3 56.0h6.06v3.06h-6.06ZM347.3 53.1h6.06v3.06h-6.06ZM353.2 61.8h6.06v3.06h-6.06ZM353.2 58.9h6.06v3.06h-6.06ZM353.2 56.0h6.06v3.06h-6.06ZM353.2 53.1h6.06v3.06h-6.06ZM353.2 50.2h6.06v3.06h-6.06ZM359.1 58.9h6.06v3.06h-6.06ZM359.1 56.0h6.06v3.06h-6.06ZM359.1 53.1h6.06v3.06h-6.06ZM359.1 50.2h6.06v3.06h-6.06ZM359.1 47.3h6.06v3.06h-6.06ZM365.0 56.0h6.06v3.06h-6.06ZM365.0 53.1h6.06v3.06h-6.06ZM365.0 50.2h6.06v3.06h-6.06ZM365.0 47.3h6.06v3.06h-6.06ZM365.0 44.4h6.06v3.06h-6.06ZM370.9 56.0h6.06v3.06h-6.06ZM370.9 53.1h6.06v3.06h-6.06ZM370.9 50.2h6.06v3.06h-6.06ZM370.9 47.3h6.06v3.06h-6.06ZM370.9 44.4h6.06v3.06h-6.06ZM370.9 41.5h6.06v3.06h-6.06ZM376.8 53.1h6.06v3.06h-6.06ZM376.8 50.2h6.06v3.06h-6.06ZM376.8 47.3h6.06v3.06h-6.06ZM376.8 44.4h6.06v3.06h-6.06ZM376.8 41.5h6.06v3.06h-6.06ZM382.7 53.1h6.06v3.06h-6.06ZM382.7 50.2h6.06v3.06h-6.06ZM382.7 47.3h6.06v3.06h-6.06ZM382.7 44.4h6.06v3.06h-6.06ZM382.7 41.5h6.06v3.06h-6.06ZM382.7 38.5h6.06v3.06h-6.06ZM388.6 53.1h6.06v3.06h-6.06ZM388.6 50.2h6.06v3.06h-6.06ZM388.6 47.3h6.06v3.06h-6.06ZM388.6 44.4h6.06v3.06h-6.06ZM388.6 41.5h6.06v3.06h-6.06ZM388.6 38.5h6.06v3.06h-6.06ZM394.5 53.1h6.06v3.06h-6.06ZM394.5 50.2h6.06v3.06h-6.06ZM394.5 47.3h6.06v3.06h-6.06ZM394.5 44.4h6.06v3.06h-6.06ZM394.5 41.5h6.06v3.06h-6.06ZM394.5 38.5h6.06v3.06h-6.06ZM400.5 50.2h6.06v3.06h-6.06ZM400.5 47.3h6.06v3.06h-6.06ZM400.5 44.4h6.06v3.06h-6.06ZM400.5 41.5h6.06v3.06h-6.06ZM400.5 38.5h6.06v3.06h-6.06ZM406.4 50.2h6.06v3.06h-6.06ZM406.4 47.3h6.06v3.06h-6.06ZM406.4 44.4h6.06v3.06h-6.06ZM406.4 41.5h6.06v3.06h-6.06ZM406.4 38.5h6.06v3.06h-6.06ZM412.3 50.2h6.06v3.06h-6.06ZM412.3 47.3h6.06v3.06h-6.06ZM412.3 44.4h6.06v3.06h-6.06ZM412.3 41.5h6.06v3.06h-6.06ZM412.3 38.5h6.06v3.06h-6.06ZM418.2 50.2h6.06v3.06h-6.06ZM418.2 47.3h6.06v3.06h-6.06ZM418.2 44.4h6.06v3.06h-6.06ZM418.2 41.5h6.06v3.06h-6.06ZM418.2 38.5h6.06v3.06h-6.06ZM424.1 50.2h6.06v3.06h-6.06ZM424.1 47.3h6.06v3.06h-6.06ZM424.1 44.4h6.06v3.06h-6.06ZM424.1 41.5h6.06v3.06h-6.06ZM424.1 38.5h6.06v3.06h-6.06Z" class="s1 fill" style="opacity:1"/><text x="34.0" y="38.0" class="t sm" text-anchor="end" >高い</text><text x="34.0" y="148.0" class="t sm" text-anchor="end" >低い</text><text x="40.0" y="188.0" class="t b" text-anchor="start" >hold 点灯</text><text x="118.0" y="188.0" class="t sm" text-anchor="start" >通った所の音が残って重なる</text><rect x="40.0" y="196.0" width="390.0" height="128.0" rx="4" class="pl"/><path d="M40.0 312.4h6.06v3.06h-6.06ZM45.9 312.4h6.06v3.06h-6.06ZM45.9 309.5h6.06v3.06h-6.06ZM51.8 309.5h6.06v3.06h-6.06ZM57.7 318.2h6.06v3.06h-6.06ZM57.7 312.4h6.06v3.06h-6.06ZM63.6 315.3h6.06v3.06h-6.06ZM81.4 315.3h6.06v3.06h-6.06ZM87.3 303.6h6.06v3.06h-6.06ZM93.2 318.2h6.06v3.06h-6.06ZM93.2 315.3h6.06v3.06h-6.06ZM93.2 312.4h6.06v3.06h-6.06ZM99.1 315.3h6.06v3.06h-6.06ZM99.1 312.4h6.06v3.06h-6.06ZM105.0 318.2h6.06v3.06h-6.06ZM105.0 315.3h6.06v3.06h-6.06ZM105.0 312.4h6.06v3.06h-6.06ZM105.0 286.2h6.06v3.06h-6.06ZM110.9 315.3h6.06v3.06h-6.06ZM110.9 312.4h6.06v3.06h-6.06ZM116.8 312.4h6.06v3.06h-6.06ZM122.7 318.2h6.06v3.06h-6.06ZM122.7 315.3h6.06v3.06h-6.06ZM122.7 312.4h6.06v3.06h-6.06ZM128.6 312.4h6.06v3.06h-6.06ZM128.6 306.5h6.06v3.06h-6.06ZM134.5 312.4h6.06v3.06h-6.06ZM134.5 277.5h6.06v3.06h-6.06ZM140.5 315.3h6.06v3.06h-6.06ZM140.5 312.4h6.06v3.06h-6.06ZM140.5 277.5h6.06v3.06h-6.06ZM146.4 274.5h6.06v3.06h-6.06ZM152.3 318.2h6.06v3.06h-6.06ZM152.3 315.3h6.06v3.06h-6.06ZM158.2 315.3h6.06v3.06h-6.06ZM158.2 312.4h6.06v3.06h-6.06ZM158.2 306.5h6.06v3.06h-6.06ZM164.1 318.2h6.06v3.06h-6.06ZM164.1 315.3h6.06v3.06h-6.06ZM164.1 303.6h6.06v3.06h-6.06ZM170.0 315.3h6.06v3.06h-6.06ZM170.0 312.4h6.06v3.06h-6.06ZM170.0 268.7h6.06v3.06h-6.06ZM175.9 318.2h6.06v3.06h-6.06ZM175.9 315.3h6.06v3.06h-6.06ZM175.9 306.5h6.06v3.06h-6.06ZM181.8 315.3h6.06v3.06h-6.06ZM181.8 265.8h6.06v3.06h-6.06ZM187.7 315.3h6.06v3.06h-6.06ZM187.7 312.4h6.06v3.06h-6.06ZM193.6 262.9h6.06v3.06h-6.06ZM199.5 289.1h6.06v3.06h-6.06ZM205.5 312.4h6.06v3.06h-6.06ZM205.5 260.0h6.06v3.06h-6.06ZM211.4 312.4h6.06v3.06h-6.06ZM217.3 312.4h6.06v3.06h-6.06ZM217.3 306.5h6.06v3.06h-6.06ZM223.2 315.3h6.06v3.06h-6.06ZM223.2 312.4h6.06v3.06h-6.06ZM223.2 254.2h6.06v3.06h-6.06ZM229.1 312.4h6.06v3.06h-6.06ZM229.1 309.5h6.06v3.06h-6.06ZM235.0 312.4h6.06v3.06h-6.06ZM240.9 312.4h6.06v3.06h-6.06ZM240.9 306.5h6.06v3.06h-6.06ZM246.8 306.5h6.06v3.06h-6.06ZM246.8 248.4h6.06v3.06h-6.06ZM252.7 312.4h6.06v3.06h-6.06ZM252.7 245.5h6.06v3.06h-6.06ZM258.6 315.3h6.06v3.06h-6.06ZM258.6 312.4h6.06v3.06h-6.06ZM258.6 242.5h6.06v3.06h-6.06ZM264.5 312.4h6.06v3.06h-6.06ZM264.5 306.5h6.06v3.06h-6.06ZM270.5 312.4h6.06v3.06h-6.06ZM270.5 239.6h6.06v3.06h-6.06ZM276.4 312.4h6.06v3.06h-6.06ZM282.3 309.5h6.06v3.06h-6.06ZM282.3 306.5h6.06v3.06h-6.06ZM288.2 315.3h6.06v3.06h-6.06ZM288.2 312.4h6.06v3.06h-6.06ZM288.2 236.7h6.06v3.06h-6.06ZM294.1 312.4h6.06v3.06h-6.06ZM300.0 312.4h6.06v3.06h-6.06ZM300.0 233.8h6.06v3.06h-6.06ZM305.9 312.4h6.06v3.06h-6.06ZM305.9 303.6h6.06v3.06h-6.06ZM311.8 312.4h6.06v3.06h-6.06ZM317.7 312.4h6.06v3.06h-6.06ZM323.6 312.4h6.06v3.06h-6.06ZM323.6 306.5h6.06v3.06h-6.06ZM329.5 225.1h6.06v3.06h-6.06ZM335.5 315.3h6.06v3.06h-6.06ZM335.5 306.5h6.06v3.06h-6.06ZM347.3 312.4h6.06v3.06h-6.06ZM347.3 277.5h6.06v3.06h-6.06ZM353.2 312.4h6.06v3.06h-6.06ZM353.2 294.9h6.06v3.06h-6.06ZM353.2 219.3h6.06v3.06h-6.06ZM359.1 312.4h6.06v3.06h-6.06ZM359.1 309.5h6.06v3.06h-6.06ZM365.0 315.3h6.06v3.06h-6.06ZM365.0 309.5h6.06v3.06h-6.06ZM365.0 306.5h6.06v3.06h-6.06ZM365.0 216.4h6.06v3.06h-6.06ZM370.9 309.5h6.06v3.06h-6.06ZM376.8 315.3h6.06v3.06h-6.06ZM376.8 312.4h6.06v3.06h-6.06ZM376.8 213.5h6.06v3.06h-6.06ZM382.7 312.4h6.06v3.06h-6.06ZM382.7 306.5h6.06v3.06h-6.06ZM394.5 315.3h6.06v3.06h-6.06ZM394.5 309.5h6.06v3.06h-6.06ZM394.5 210.5h6.06v3.06h-6.06ZM400.5 315.3h6.06v3.06h-6.06ZM400.5 312.4h6.06v3.06h-6.06ZM400.5 309.5h6.06v3.06h-6.06ZM400.5 277.5h6.06v3.06h-6.06ZM406.4 312.4h6.06v3.06h-6.06ZM418.2 315.3h6.06v3.06h-6.06ZM418.2 312.4h6.06v3.06h-6.06ZM418.2 309.5h6.06v3.06h-6.06ZM418.2 207.6h6.06v3.06h-6.06ZM424.1 309.5h6.06v3.06h-6.06ZM424.1 277.5h6.06v3.06h-6.06ZM424.1 207.6h6.06v3.06h-6.06Z" class="s1 fill" style="opacity:0.3"/><path d="M40.0 309.5h6.06v3.06h-6.06ZM40.0 297.8h6.06v3.06h-6.06ZM40.0 286.2h6.06v3.06h-6.06ZM45.9 306.5h6.06v3.06h-6.06ZM45.9 286.2h6.06v3.06h-6.06ZM51.8 306.5h6.06v3.06h-6.06ZM57.7 309.5h6.06v3.06h-6.06ZM57.7 306.5h6.06v3.06h-6.06ZM57.7 303.6h6.06v3.06h-6.06ZM57.7 286.2h6.06v3.06h-6.06ZM63.6 312.4h6.06v3.06h-6.06ZM63.6 286.2h6.06v3.06h-6.06ZM69.5 315.3h6.06v3.06h-6.06ZM69.5 312.4h6.06v3.06h-6.06ZM69.5 309.5h6.06v3.06h-6.06ZM75.5 315.3h6.06v3.06h-6.06ZM75.5 312.4h6.06v3.06h-6.06ZM75.5 297.8h6.06v3.06h-6.06ZM75.5 292.0h6.06v3.06h-6.06ZM75.5 286.2h6.06v3.06h-6.06ZM81.4 312.4h6.06v3.06h-6.06ZM81.4 309.5h6.06v3.06h-6.06ZM81.4 306.5h6.06v3.06h-6.06ZM81.4 286.2h6.06v3.06h-6.06ZM87.3 312.4h6.06v3.06h-6.06ZM87.3 306.5h6.06v3.06h-6.06ZM87.3 294.9h6.06v3.06h-6.06ZM93.2 309.5h6.06v3.06h-6.06ZM93.2 292.0h6.06v3.06h-6.06ZM93.2 286.2h6.06v3.06h-6.06ZM99.1 306.5h6.06v3.06h-6.06ZM99.1 303.6h6.06v3.06h-6.06ZM99.1 286.2h6.06v3.06h-6.06ZM105.0 309.5h6.06v3.06h-6.06ZM116.8 306.5h6.06v3.06h-6.06ZM116.8 292.0h6.06v3.06h-6.06ZM116.8 286.2h6.06v3.06h-6.06ZM122.7 309.5h6.06v3.06h-6.06ZM122.7 306.5h6.06v3.06h-6.06ZM122.7 300.7h6.06v3.06h-6.06ZM122.7 283.3h6.06v3.06h-6.06ZM128.6 297.8h6.06v3.06h-6.06ZM134.5 309.5h6.06v3.06h-6.06ZM134.5 292.0h6.06v3.06h-6.06ZM134.5 283.3h6.06v3.06h-6.06ZM140.5 309.5h6.06v3.06h-6.06ZM140.5 306.5h6.06v3.06h-6.06ZM140.5 297.8h6.06v3.06h-6.06ZM140.5 289.1h6.06v3.06h-6.06ZM140.5 280.4h6.06v3.06h-6.06ZM146.4 312.4h6.06v3.06h-6.06ZM146.4 309.5h6.06v3.06h-6.06ZM146.4 300.7h6.06v3.06h-6.06ZM152.3 312.4h6.06v3.06h-6.06ZM152.3 309.5h6.06v3.06h-6.06ZM152.3 306.5h6.06v3.06h-6.06ZM152.3 289.1h6.06v3.06h-6.06ZM152.3 283.3h6.06v3.06h-6.06ZM152.3 277.5h6.06v3.06h-6.06ZM152.3 274.5h6.06v3.06h-6.06ZM158.2 309.5h6.06v3.06h-6.06ZM158.2 303.6h6.06v3.06h-6.06ZM158.2 300.7h6.06v3.06h-6.06ZM158.2 297.8h6.06v3.06h-6.06ZM158.2 283.3h6.06v3.06h-6.06ZM158.2 280.4h6.06v3.06h-6.06ZM158.2 274.5h6.06v3.06h-6.06ZM158.2 271.6h6.06v3.06h-6.06ZM164.1 312.4h6.06v3.06h-6.06ZM164.1 309.5h6.06v3.06h-6.06ZM164.1 306.5h6.06v3.06h-6.06ZM164.1 271.6h6.06v3.06h-6.06ZM170.0 309.5h6.06v3.06h-6.06ZM170.0 306.5h6.06v3.06h-6.06ZM170.0 286.2h6.06v3.06h-6.06ZM170.0 283.3h6.06v3.06h-6.06ZM170.0 280.4h6.06v3.06h-6.06ZM170.0 277.5h6.06v3.06h-6.06ZM175.9 309.5h6.06v3.06h-6.06ZM175.9 292.0h6.06v3.06h-6.06ZM175.9 268.7h6.06v3.06h-6.06ZM181.8 312.4h6.06v3.06h-6.06ZM187.7 309.5h6.06v3.06h-6.06ZM187.7 271.6h6.06v3.06h-6.06ZM187.7 268.7h6.06v3.06h-6.06ZM193.6 309.5h6.06v3.06h-6.06ZM193.6 306.5h6.06v3.06h-6.06ZM193.6 303.6h6.06v3.06h-6.06ZM193.6 292.0h6.06v3.06h-6.06ZM193.6 286.2h6.06v3.06h-6.06ZM193.6 283.3h6.06v3.06h-6.06ZM193.6 280.4h6.06v3.06h-6.06ZM193.6 274.5h6.06v3.06h-6.06ZM193.6 265.8h6.06v3.06h-6.06ZM199.5 312.4h6.06v3.06h-6.06ZM199.5 309.5h6.06v3.06h-6.06ZM199.5 306.5h6.06v3.06h-6.06ZM199.5 303.6h6.06v3.06h-6.06ZM199.5 283.3h6.06v3.06h-6.06ZM199.5 280.4h6.06v3.06h-6.06ZM199.5 265.8h6.06v3.06h-6.06ZM199.5 262.9h6.06v3.06h-6.06ZM205.5 309.5h6.06v3.06h-6.06ZM205.5 306.5h6.06v3.06h-6.06ZM205.5 294.9h6.06v3.06h-6.06ZM205.5 292.0h6.06v3.06h-6.06ZM205.5 283.3h6.06v3.06h-6.06ZM205.5 271.6h6.06v3.06h-6.06ZM205.5 268.7h6.06v3.06h-6.06ZM205.5 262.9h6.06v3.06h-6.06ZM211.4 306.5h6.06v3.06h-6.06ZM211.4 300.7h6.06v3.06h-6.06ZM211.4 297.8h6.06v3.06h-6.06ZM211.4 289.1h6.06v3.06h-6.06ZM211.4 286.2h6.06v3.06h-6.06ZM211.4 265.8h6.06v3.06h-6.06ZM211.4 260.0h6.06v3.06h-6.06ZM217.3 309.5h6.06v3.06h-6.06ZM217.3 303.6h6.06v3.06h-6.06ZM217.3 292.0h6.06v3.06h-6.06ZM217.3 286.2h6.06v3.06h-6.06ZM217.3 283.3h6.06v3.06h-6.06ZM217.3 280.4h6.06v3.06h-6.06ZM217.3 265.8h6.06v3.06h-6.06ZM217.3 260.0h6.06v3.06h-6.06ZM217.3 257.1h6.06v3.06h-6.06ZM223.2 309.5h6.06v3.06h-6.06ZM223.2 286.2h6.06v3.06h-6.06ZM223.2 283.3h6.06v3.06h-6.06ZM223.2 280.4h6.06v3.06h-6.06ZM223.2 271.6h6.06v3.06h-6.06ZM223.2 265.8h6.06v3.06h-6.06ZM223.2 257.1h6.06v3.06h-6.06ZM229.1 306.5h6.06v3.06h-6.06ZM229.1 300.7h6.06v3.06h-6.06ZM229.1 277.5h6.06v3.06h-6.06ZM229.1 271.6h6.06v3.06h-6.06ZM229.1 260.0h6.06v3.06h-6.06ZM229.1 257.1h6.06v3.06h-6.06ZM229.1 254.2h6.06v3.06h-6.06ZM235.0 306.5h6.06v3.06h-6.06ZM235.0 297.8h6.06v3.06h-6.06ZM235.0 294.9h6.06v3.06h-6.06ZM235.0 292.0h6.06v3.06h-6.06ZM235.0 289.1h6.06v3.06h-6.06ZM235.0 283.3h6.06v3.06h-6.06ZM235.0 274.5h6.06v3.06h-6.06ZM235.0 271.6h6.06v3.06h-6.06ZM235.0 268.7h6.06v3.06h-6.06ZM235.0 265.8h6.06v3.06h-6.06ZM235.0 262.9h6.06v3.06h-6.06ZM235.0 260.0h6.06v3.06h-6.06ZM235.0 257.1h6.06v3.06h-6.06ZM235.0 251.3h6.06v3.06h-6.06ZM240.9 303.6h6.06v3.06h-6.06ZM240.9 297.8h6.06v3.06h-6.06ZM240.9 294.9h6.06v3.06h-6.06ZM240.9 280.4h6.06v3.06h-6.06ZM240.9 274.5h6.06v3.06h-6.06ZM240.9 265.8h6.06v3.06h-6.06ZM240.9 262.9h6.06v3.06h-6.06ZM240.9 260.0h6.06v3.06h-6.06ZM240.9 251.3h6.06v3.06h-6.06ZM246.8 309.5h6.06v3.06h-6.06ZM246.8 303.6h6.06v3.06h-6.06ZM246.8 297.8h6.06v3.06h-6.06ZM246.8 289.1h6.06v3.06h-6.06ZM246.8 286.2h6.06v3.06h-6.06ZM246.8 277.5h6.06v3.06h-6.06ZM246.8 268.7h6.06v3.06h-6.06ZM246.8 265.8h6.06v3.06h-6.06ZM246.8 260.0h6.06v3.06h-6.06ZM246.8 254.2h6.06v3.06h-6.06ZM246.8 251.3h6.06v3.06h-6.06ZM252.7 309.5h6.06v3.06h-6.06ZM252.7 303.6h6.06v3.06h-6.06ZM252.7 297.8h6.06v3.06h-6.06ZM252.7 294.9h6.06v3.06h-6.06ZM252.7 292.0h6.06v3.06h-6.06ZM252.7 289.1h6.06v3.06h-6.06ZM252.7 283.3h6.06v3.06h-6.06ZM252.7 280.4h6.06v3.06h-6.06ZM252.7 274.5h6.06v3.06h-6.06ZM252.7 265.8h6.06v3.06h-6.06ZM252.7 262.9h6.06v3.06h-6.06ZM252.7 251.3h6.06v3.06h-6.06ZM252.7 248.4h6.06v3.06h-6.06ZM258.6 309.5h6.06v3.06h-6.06ZM258.6 297.8h6.06v3.06h-6.06ZM258.6 292.0h6.06v3.06h-6.06ZM258.6 286.2h6.06v3.06h-6.06ZM258.6 283.3h6.06v3.06h-6.06ZM258.6 280.4h6.06v3.06h-6.06ZM258.6 277.5h6.06v3.06h-6.06ZM258.6 271.6h6.06v3.06h-6.06ZM258.6 268.7h6.06v3.06h-6.06ZM258.6 265.8h6.06v3.06h-6.06ZM258.6 262.9h6.06v3.06h-6.06ZM258.6 257.1h6.06v3.06h-6.06ZM258.6 245.5h6.06v3.06h-6.06ZM264.5 309.5h6.06v3.06h-6.06ZM264.5 297.8h6.06v3.06h-6.06ZM264.5 294.9h6.06v3.06h-6.06ZM264.5 289.1h6.06v3.06h-6.06ZM264.5 283.3h6.06v3.06h-6.06ZM264.5 280.4h6.06v3.06h-6.06ZM264.5 274.5h6.06v3.06h-6.06ZM264.5 268.7h6.06v3.06h-6.06ZM264.5 265.8h6.06v3.06h-6.06ZM264.5 262.9h6.06v3.06h-6.06ZM264.5 257.1h6.06v3.06h-6.06ZM264.5 251.3h6.06v3.06h-6.06ZM264.5 248.4h6.06v3.06h-6.06ZM264.5 245.5h6.06v3.06h-6.06ZM264.5 242.5h6.06v3.06h-6.06ZM270.5 309.5h6.06v3.06h-6.06ZM270.5 306.5h6.06v3.06h-6.06ZM270.5 297.8h6.06v3.06h-6.06ZM270.5 294.9h6.06v3.06h-6.06ZM270.5 283.3h6.06v3.06h-6.06ZM270.5 280.4h6.06v3.06h-6.06ZM270.5 274.5h6.06v3.06h-6.06ZM270.5 265.8h6.06v3.06h-6.06ZM270.5 260.0h6.06v3.06h-6.06ZM270.5 257.1h6.06v3.06h-6.06ZM270.5 251.3h6.06v3.06h-6.06ZM270.5 245.5h6.06v3.06h-6.06ZM270.5 242.5h6.06v3.06h-6.06ZM276.4 306.5h6.06v3.06h-6.06ZM276.4 297.8h6.06v3.06h-6.06ZM276.4 280.4h6.06v3.06h-6.06ZM276.4 277.5h6.06v3.06h-6.06ZM276.4 274.5h6.06v3.06h-6.06ZM276.4 271.6h6.06v3.06h-6.06ZM276.4 265.8h6.06v3.06h-6.06ZM276.4 262.9h6.06v3.06h-6.06ZM276.4 260.0h6.06v3.06h-6.06ZM276.4 251.3h6.06v3.06h-6.06ZM276.4 245.5h6.06v3.06h-6.06ZM276.4 242.5h6.06v3.06h-6.06ZM276.4 239.6h6.06v3.06h-6.06ZM282.3 303.6h6.06v3.06h-6.06ZM282.3 297.8h6.06v3.06h-6.06ZM282.3 294.9h6.06v3.06h-6.06ZM282.3 292.0h6.06v3.06h-6.06ZM282.3 289.1h6.06v3.06h-6.06ZM282.3 286.2h6.06v3.06h-6.06ZM282.3 283.3h6.06v3.06h-6.06ZM282.3 280.4h6.06v3.06h-6.06ZM282.3 277.5h6.06v3.06h-6.06ZM282.3 268.7h6.06v3.06h-6.06ZM282.3 260.0h6.06v3.06h-6.06ZM282.3 254.2h6.06v3.06h-6.06ZM282.3 251.3h6.06v3.06h-6.06ZM282.3 245.5h6.06v3.06h-6.06ZM282.3 242.5h6.06v3.06h-6.06ZM282.3 239.6h6.06v3.06h-6.06ZM288.2 309.5h6.06v3.06h-6.06ZM288.2 306.5h6.06v3.06h-6.06ZM288.2 297.8h6.06v3.06h-6.06ZM288.2 280.4h6.06v3.06h-6.06ZM288.2 277.5h6.06v3.06h-6.06ZM288.2 268.7h6.06v3.06h-6.06ZM288.2 262.9h6.06v3.06h-6.06ZM288.2 260.0h6.06v3.06h-6.06ZM288.2 257.1h6.06v3.06h-6.06ZM288.2 254.2h6.06v3.06h-6.06ZM288.2 251.3h6.06v3.06h-6.06ZM288.2 248.4h6.06v3.06h-6.06ZM288.2 245.5h6.06v3.06h-6.06ZM288.2 242.5h6.06v3.06h-6.06ZM288.2 239.6h6.06v3.06h-6.06ZM294.1 309.5h6.06v3.06h-6.06ZM294.1 300.7h6.06v3.06h-6.06ZM294.1 297.8h6.06v3.06h-6.06ZM294.1 292.0h6.06v3.06h-6.06ZM294.1 280.4h6.06v3.06h-6.06ZM294.1 277.5h6.06v3.06h-6.06ZM294.1 274.5h6.06v3.06h-6.06ZM294.1 271.6h6.06v3.06h-6.06ZM294.1 268.7h6.06v3.06h-6.06ZM294.1 265.8h6.06v3.06h-6.06ZM294.1 262.9h6.06v3.06h-6.06ZM294.1 254.2h6.06v3.06h-6.06ZM294.1 248.4h6.06v3.06h-6.06ZM294.1 245.5h6.06v3.06h-6.06ZM294.1 239.6h6.06v3.06h-6.06ZM294.1 236.7h6.06v3.06h-6.06ZM300.0 309.5h6.06v3.06h-6.06ZM300.0 294.9h6.06v3.06h-6.06ZM300.0 292.0h6.06v3.06h-6.06ZM300.0 280.4h6.06v3.06h-6.06ZM300.0 277.5h6.06v3.06h-6.06ZM300.0 271.6h6.06v3.06h-6.06ZM300.0 268.7h6.06v3.06h-6.06ZM300.0 265.8h6.06v3.06h-6.06ZM300.0 262.9h6.06v3.06h-6.06ZM300.0 257.1h6.06v3.06h-6.06ZM300.0 254.2h6.06v3.06h-6.06ZM300.0 251.3h6.06v3.06h-6.06ZM300.0 245.5h6.06v3.06h-6.06ZM300.0 242.5h6.06v3.06h-6.06ZM300.0 239.6h6.06v3.06h-6.06ZM300.0 236.7h6.06v3.06h-6.06ZM305.9 306.5h6.06v3.06h-6.06ZM305.9 300.7h6.06v3.06h-6.06ZM305.9 297.8h6.06v3.06h-6.06ZM305.9 294.9h6.06v3.06h-6.06ZM305.9 292.0h6.06v3.06h-6.06ZM305.9 286.2h6.06v3.06h-6.06ZM305.9 283.3h6.06v3.06h-6.06ZM305.9 277.5h6.06v3.06h-6.06ZM305.9 274.5h6.06v3.06h-6.06ZM305.9 271.6h6.06v3.06h-6.06ZM305.9 262.9h6.06v3.06h-6.06ZM305.9 260.0h6.06v3.06h-6.06ZM305.9 257.1h6.06v3.06h-6.06ZM305.9 254.2h6.06v3.06h-6.06ZM305.9 251.3h6.06v3.06h-6.06ZM305.9 245.5h6.06v3.06h-6.06ZM305.9 236.7h6.06v3.06h-6.06ZM305.9 233.8h6.06v3.06h-6.06ZM311.8 309.5h6.06v3.06h-6.06ZM311.8 306.5h6.06v3.06h-6.06ZM311.8 303.6h6.06v3.06h-6.06ZM311.8 300.7h6.06v3.06h-6.06ZM311.8 294.9h6.06v3.06h-6.06ZM311.8 292.0h6.06v3.06h-6.06ZM311.8 286.2h6.06v3.06h-6.06ZM311.8 283.3h6.06v3.06h-6.06ZM311.8 280.4h6.06v3.06h-6.06ZM311.8 274.5h6.06v3.06h-6.06ZM311.8 271.6h6.06v3.06h-6.06ZM311.8 268.7h6.06v3.06h-6.06ZM311.8 265.8h6.06v3.06h-6.06ZM311.8 257.1h6.06v3.06h-6.06ZM311.8 251.3h6.06v3.06h-6.06ZM311.8 245.5h6.06v3.06h-6.06ZM311.8 242.5h6.06v3.06h-6.06ZM311.8 239.6h6.06v3.06h-6.06ZM311.8 236.7h6.06v3.06h-6.06ZM311.8 233.8h6.06v3.06h-6.06ZM311.8 230.9h6.06v3.06h-6.06ZM317.7 309.5h6.06v3.06h-6.06ZM317.7 303.6h6.06v3.06h-6.06ZM317.7 300.7h6.06v3.06h-6.06ZM317.7 297.8h6.06v3.06h-6.06ZM317.7 286.2h6.06v3.06h-6.06ZM317.7 283.3h6.06v3.06h-6.06ZM317.7 280.4h6.06v3.06h-6.06ZM317.7 277.5h6.06v3.06h-6.06ZM317.7 274.5h6.06v3.06h-6.06ZM317.7 271.6h6.06v3.06h-6.06ZM317.7 268.7h6.06v3.06h-6.06ZM317.7 265.8h6.06v3.06h-6.06ZM317.7 262.9h6.06v3.06h-6.06ZM317.7 257.1h6.06v3.06h-6.06ZM317.7 251.3h6.06v3.06h-6.06ZM317.7 248.4h6.06v3.06h-6.06ZM317.7 242.5h6.06v3.06h-6.06ZM317.7 239.6h6.06v3.06h-6.06ZM317.7 236.7h6.06v3.06h-6.06ZM317.7 233.8h6.06v3.06h-6.06ZM317.7 230.9h6.06v3.06h-6.06ZM323.6 309.5h6.06v3.06h-6.06ZM323.6 300.7h6.06v3.06h-6.06ZM323.6 297.8h6.06v3.06h-6.06ZM323.6 294.9h6.06v3.06h-6.06ZM323.6 292.0h6.06v3.06h-6.06ZM323.6 289.1h6.06v3.06h-6.06ZM323.6 286.2h6.06v3.06h-6.06ZM323.6 283.3h6.06v3.06h-6.06ZM323.6 280.4h6.06v3.06h-6.06ZM323.6 277.5h6.06v3.06h-6.06ZM323.6 265.8h6.06v3.06h-6.06ZM323.6 262.9h6.06v3.06h-6.06ZM323.6 260.0h6.06v3.06h-6.06ZM323.6 257.1h6.06v3.06h-6.06ZM323.6 254.2h6.06v3.06h-6.06ZM323.6 245.5h6.06v3.06h-6.06ZM323.6 242.5h6.06v3.06h-6.06ZM323.6 236.7h6.06v3.06h-6.06ZM323.6 233.8h6.06v3.06h-6.06ZM323.6 230.9h6.06v3.06h-6.06ZM323.6 228.0h6.06v3.06h-6.06ZM329.5 309.5h6.06v3.06h-6.06ZM329.5 306.5h6.06v3.06h-6.06ZM329.5 303.6h6.06v3.06h-6.06ZM329.5 300.7h6.06v3.06h-6.06ZM329.5 297.8h6.06v3.06h-6.06ZM329.5 280.4h6.06v3.06h-6.06ZM329.5 277.5h6.06v3.06h-6.06ZM329.5 271.6h6.06v3.06h-6.06ZM329.5 268.7h6.06v3.06h-6.06ZM329.5 265.8h6.06v3.06h-6.06ZM329.5 262.9h6.06v3.06h-6.06ZM329.5 257.1h6.06v3.06h-6.06ZM329.5 251.3h6.06v3.06h-6.06ZM329.5 248.4h6.06v3.06h-6.06ZM329.5 245.5h6.06v3.06h-6.06ZM329.5 242.5h6.06v3.06h-6.06ZM329.5 239.6h6.06v3.06h-6.06ZM329.5 236.7h6.06v3.06h-6.06ZM329.5 233.8h6.06v3.06h-6.06ZM329.5 230.9h6.06v3.06h-6.06ZM329.5 228.0h6.06v3.06h-6.06ZM335.5 309.5h6.06v3.06h-6.06ZM335.5 303.6h6.06v3.06h-6.06ZM335.5 297.8h6.06v3.06h-6.06ZM335.5 294.9h6.06v3.06h-6.06ZM335.5 292.0h6.06v3.06h-6.06ZM335.5 286.2h6.06v3.06h-6.06ZM335.5 283.3h6.06v3.06h-6.06ZM335.5 280.4h6.06v3.06h-6.06ZM335.5 274.5h6.06v3.06h-6.06ZM335.5 271.6h6.06v3.06h-6.06ZM335.5 268.7h6.06v3.06h-6.06ZM335.5 265.8h6.06v3.06h-6.06ZM335.5 262.9h6.06v3.06h-6.06ZM335.5 260.0h6.06v3.06h-6.06ZM335.5 257.1h6.06v3.06h-6.06ZM335.5 254.2h6.06v3.06h-6.06ZM335.5 251.3h6.06v3.06h-6.06ZM335.5 248.4h6.06v3.06h-6.06ZM335.5 242.5h6.06v3.06h-6.06ZM335.5 239.6h6.06v3.06h-6.06ZM335.5 236.7h6.06v3.06h-6.06ZM335.5 233.8h6.06v3.06h-6.06ZM335.5 230.9h6.06v3.06h-6.06ZM335.5 228.0h6.06v3.06h-6.06ZM335.5 225.1h6.06v3.06h-6.06ZM341.4 309.5h6.06v3.06h-6.06ZM341.4 306.5h6.06v3.06h-6.06ZM341.4 303.6h6.06v3.06h-6.06ZM341.4 297.8h6.06v3.06h-6.06ZM341.4 289.1h6.06v3.06h-6.06ZM341.4 286.2h6.06v3.06h-6.06ZM341.4 280.4h6.06v3.06h-6.06ZM341.4 277.5h6.06v3.06h-6.06ZM341.4 274.5h6.06v3.06h-6.06ZM341.4 271.6h6.06v3.06h-6.06ZM341.4 268.7h6.06v3.06h-6.06ZM341.4 265.8h6.06v3.06h-6.06ZM341.4 262.9h6.06v3.06h-6.06ZM341.4 260.0h6.06v3.06h-6.06ZM341.4 257.1h6.06v3.06h-6.06ZM341.4 254.2h6.06v3.06h-6.06ZM341.4 251.3h6.06v3.06h-6.06ZM341.4 245.5h6.06v3.06h-6.06ZM341.4 242.5h6.06v3.06h-6.06ZM341.4 239.6h6.06v3.06h-6.06ZM341.4 236.7h6.06v3.06h-6.06ZM341.4 233.8h6.06v3.06h-6.06ZM341.4 230.9h6.06v3.06h-6.06ZM341.4 228.0h6.06v3.06h-6.06ZM341.4 225.1h6.06v3.06h-6.06ZM347.3 309.5h6.06v3.06h-6.06ZM347.3 306.5h6.06v3.06h-6.06ZM347.3 303.6h6.06v3.06h-6.06ZM347.3 294.9h6.06v3.06h-6.06ZM347.3 292.0h6.06v3.06h-6.06ZM347.3 289.1h6.06v3.06h-6.06ZM347.3 286.2h6.06v3.06h-6.06ZM347.3 283.3h6.06v3.06h-6.06ZM347.3 274.5h6.06v3.06h-6.06ZM347.3 268.7h6.06v3.06h-6.06ZM347.3 265.8h6.06v3.06h-6.06ZM347.3 262.9h6.06v3.06h-6.06ZM347.3 260.0h6.06v3.06h-6.06ZM347.3 254.2h6.06v3.06h-6.06ZM347.3 251.3h6.06v3.06h-6.06ZM347.3 248.4h6.06v3.06h-6.06ZM347.3 245.5h6.06v3.06h-6.06ZM347.3 242.5h6.06v3.06h-6.06ZM347.3 239.6h6.06v3.06h-6.06ZM347.3 236.7h6.06v3.06h-6.06ZM347.3 233.8h6.06v3.06h-6.06ZM347.3 230.9h6.06v3.06h-6.06ZM347.3 228.0h6.06v3.06h-6.06ZM347.3 225.1h6.06v3.06h-6.06ZM347.3 222.2h6.06v3.06h-6.06ZM353.2 309.5h6.06v3.06h-6.06ZM353.2 306.5h6.06v3.06h-6.06ZM353.2 303.6h6.06v3.06h-6.06ZM353.2 292.0h6.06v3.06h-6.06ZM353.2 286.2h6.06v3.06h-6.06ZM353.2 283.3h6.06v3.06h-6.06ZM353.2 277.5h6.06v3.06h-6.06ZM353.2 274.5h6.06v3.06h-6.06ZM353.2 271.6h6.06v3.06h-6.06ZM353.2 268.7h6.06v3.06h-6.06ZM353.2 265.8h6.06v3.06h-6.06ZM353.2 262.9h6.06v3.06h-6.06ZM353.2 260.0h6.06v3.06h-6.06ZM353.2 257.1h6.06v3.06h-6.06ZM353.2 254.2h6.06v3.06h-6.06ZM353.2 251.3h6.06v3.06h-6.06ZM353.2 248.4h6.06v3.06h-6.06ZM353.2 245.5h6.06v3.06h-6.06ZM353.2 242.5h6.06v3.06h-6.06ZM353.2 239.6h6.06v3.06h-6.06ZM353.2 236.7h6.06v3.06h-6.06ZM353.2 233.8h6.06v3.06h-6.06ZM353.2 230.9h6.06v3.06h-6.06ZM353.2 228.0h6.06v3.06h-6.06ZM353.2 225.1h6.06v3.06h-6.06ZM353.2 222.2h6.06v3.06h-6.06ZM359.1 306.5h6.06v3.06h-6.06ZM359.1 303.6h6.06v3.06h-6.06ZM359.1 297.8h6.06v3.06h-6.06ZM359.1 292.0h6.06v3.06h-6.06ZM359.1 289.1h6.06v3.06h-6.06ZM359.1 286.2h6.06v3.06h-6.06ZM359.1 283.3h6.06v3.06h-6.06ZM359.1 277.5h6.06v3.06h-6.06ZM359.1 274.5h6.06v3.06h-6.06ZM359.1 271.6h6.06v3.06h-6.06ZM359.1 265.8h6.06v3.06h-6.06ZM359.1 257.1h6.06v3.06h-6.06ZM359.1 254.2h6.06v3.06h-6.06ZM359.1 251.3h6.06v3.06h-6.06ZM359.1 248.4h6.06v3.06h-6.06ZM359.1 245.5h6.06v3.06h-6.06ZM359.1 239.6h6.06v3.06h-6.06ZM359.1 236.7h6.06v3.06h-6.06ZM359.1 233.8h6.06v3.06h-6.06ZM359.1 228.0h6.06v3.06h-6.06ZM359.1 225.1h6.06v3.06h-6.06ZM359.1 222.2h6.06v3.06h-6.06ZM359.1 219.3h6.06v3.06h-6.06ZM365.0 303.6h6.06v3.06h-6.06ZM365.0 286.2h6.06v3.06h-6.06ZM365.0 283.3h6.06v3.06h-6.06ZM365.0 280.4h6.06v3.06h-6.06ZM365.0 277.5h6.06v3.06h-6.06ZM365.0 274.5h6.06v3.06h-6.06ZM365.0 271.6h6.06v3.06h-6.06ZM365.0 268.7h6.06v3.06h-6.06ZM365.0 265.8h6.06v3.06h-6.06ZM365.0 260.0h6.06v3.06h-6.06ZM365.0 251.3h6.06v3.06h-6.06ZM365.0 248.4h6.06v3.06h-6.06ZM365.0 245.5h6.06v3.06h-6.06ZM365.0 242.5h6.06v3.06h-6.06ZM365.0 239.6h6.06v3.06h-6.06ZM365.0 236.7h6.06v3.06h-6.06ZM365.0 233.8h6.06v3.06h-6.06ZM365.0 230.9h6.06v3.06h-6.06ZM365.0 228.0h6.06v3.06h-6.06ZM365.0 225.1h6.06v3.06h-6.06ZM365.0 222.2h6.06v3.06h-6.06ZM365.0 219.3h6.06v3.06h-6.06ZM370.9 306.5h6.06v3.06h-6.06ZM370.9 294.9h6.06v3.06h-6.06ZM370.9 286.2h6.06v3.06h-6.06ZM370.9 283.3h6.06v3.06h-6.06ZM370.9 280.4h6.06v3.06h-6.06ZM370.9 277.5h6.06v3.06h-6.06ZM370.9 274.5h6.06v3.06h-6.06ZM370.9 271.6h6.06v3.06h-6.06ZM370.9 268.7h6.06v3.06h-6.06ZM370.9 265.8h6.06v3.06h-6.06ZM370.9 262.9h6.06v3.06h-6.06ZM370.9 260.0h6.06v3.06h-6.06ZM370.9 254.2h6.06v3.06h-6.06ZM370.9 251.3h6.06v3.06h-6.06ZM370.9 248.4h6.06v3.06h-6.06ZM370.9 245.5h6.06v3.06h-6.06ZM370.9 242.5h6.06v3.06h-6.06ZM370.9 239.6h6.06v3.06h-6.06ZM370.9 236.7h6.06v3.06h-6.06ZM370.9 233.8h6.06v3.06h-6.06ZM370.9 230.9h6.06v3.06h-6.06ZM370.9 228.0h6.06v3.06h-6.06ZM370.9 225.1h6.06v3.06h-6.06ZM370.9 222.2h6.06v3.06h-6.06ZM370.9 219.3h6.06v3.06h-6.06ZM370.9 216.4h6.06v3.06h-6.06ZM376.8 309.5h6.06v3.06h-6.06ZM376.8 306.5h6.06v3.06h-6.06ZM376.8 297.8h6.06v3.06h-6.06ZM376.8 294.9h6.06v3.06h-6.06ZM376.8 292.0h6.06v3.06h-6.06ZM376.8 289.1h6.06v3.06h-6.06ZM376.8 283.3h6.06v3.06h-6.06ZM376.8 277.5h6.06v3.06h-6.06ZM376.8 274.5h6.06v3.06h-6.06ZM376.8 271.6h6.06v3.06h-6.06ZM376.8 268.7h6.06v3.06h-6.06ZM376.8 265.8h6.06v3.06h-6.06ZM376.8 262.9h6.06v3.06h-6.06ZM376.8 260.0h6.06v3.06h-6.06ZM376.8 257.1h6.06v3.06h-6.06ZM376.8 254.2h6.06v3.06h-6.06ZM376.8 251.3h6.06v3.06h-6.06ZM376.8 248.4h6.06v3.06h-6.06ZM376.8 245.5h6.06v3.06h-6.06ZM376.8 242.5h6.06v3.06h-6.06ZM376.8 239.6h6.06v3.06h-6.06ZM376.8 236.7h6.06v3.06h-6.06ZM376.8 233.8h6.06v3.06h-6.06ZM376.8 230.9h6.06v3.06h-6.06ZM376.8 228.0h6.06v3.06h-6.06ZM376.8 225.1h6.06v3.06h-6.06ZM376.8 222.2h6.06v3.06h-6.06ZM376.8 219.3h6.06v3.06h-6.06ZM376.8 216.4h6.06v3.06h-6.06ZM382.7 309.5h6.06v3.06h-6.06ZM382.7 303.6h6.06v3.06h-6.06ZM382.7 294.9h6.06v3.06h-6.06ZM382.7 292.0h6.06v3.06h-6.06ZM382.7 286.2h6.06v3.06h-6.06ZM382.7 283.3h6.06v3.06h-6.06ZM382.7 280.4h6.06v3.06h-6.06ZM382.7 277.5h6.06v3.06h-6.06ZM382.7 274.5h6.06v3.06h-6.06ZM382.7 268.7h6.06v3.06h-6.06ZM382.7 265.8h6.06v3.06h-6.06ZM382.7 262.9h6.06v3.06h-6.06ZM382.7 260.0h6.06v3.06h-6.06ZM382.7 257.1h6.06v3.06h-6.06ZM382.7 248.4h6.06v3.06h-6.06ZM382.7 245.5h6.06v3.06h-6.06ZM382.7 242.5h6.06v3.06h-6.06ZM382.7 239.6h6.06v3.06h-6.06ZM382.7 236.7h6.06v3.06h-6.06ZM382.7 233.8h6.06v3.06h-6.06ZM382.7 230.9h6.06v3.06h-6.06ZM382.7 228.0h6.06v3.06h-6.06ZM382.7 225.1h6.06v3.06h-6.06ZM382.7 222.2h6.06v3.06h-6.06ZM382.7 219.3h6.06v3.06h-6.06ZM382.7 216.4h6.06v3.06h-6.06ZM382.7 213.5h6.06v3.06h-6.06ZM388.6 309.5h6.06v3.06h-6.06ZM388.6 306.5h6.06v3.06h-6.06ZM388.6 300.7h6.06v3.06h-6.06ZM388.6 292.0h6.06v3.06h-6.06ZM388.6 289.1h6.06v3.06h-6.06ZM388.6 286.2h6.06v3.06h-6.06ZM388.6 283.3h6.06v3.06h-6.06ZM388.6 280.4h6.06v3.06h-6.06ZM388.6 277.5h6.06v3.06h-6.06ZM388.6 274.5h6.06v3.06h-6.06ZM388.6 265.8h6.06v3.06h-6.06ZM388.6 262.9h6.06v3.06h-6.06ZM388.6 260.0h6.06v3.06h-6.06ZM388.6 257.1h6.06v3.06h-6.06ZM388.6 254.2h6.06v3.06h-6.06ZM388.6 251.3h6.06v3.06h-6.06ZM388.6 248.4h6.06v3.06h-6.06ZM388.6 245.5h6.06v3.06h-6.06ZM388.6 239.6h6.06v3.06h-6.06ZM388.6 236.7h6.06v3.06h-6.06ZM388.6 233.8h6.06v3.06h-6.06ZM388.6 230.9h6.06v3.06h-6.06ZM388.6 228.0h6.06v3.06h-6.06ZM388.6 225.1h6.06v3.06h-6.06ZM388.6 222.2h6.06v3.06h-6.06ZM388.6 219.3h6.06v3.06h-6.06ZM388.6 216.4h6.06v3.06h-6.06ZM388.6 213.5h6.06v3.06h-6.06ZM394.5 306.5h6.06v3.06h-6.06ZM394.5 303.6h6.06v3.06h-6.06ZM394.5 283.3h6.06v3.06h-6.06ZM394.5 280.4h6.06v3.06h-6.06ZM394.5 277.5h6.06v3.06h-6.06ZM394.5 274.5h6.06v3.06h-6.06ZM394.5 271.6h6.06v3.06h-6.06ZM394.5 268.7h6.06v3.06h-6.06ZM394.5 265.8h6.06v3.06h-6.06ZM394.5 262.9h6.06v3.06h-6.06ZM394.5 260.0h6.06v3.06h-6.06ZM394.5 257.1h6.06v3.06h-6.06ZM394.5 254.2h6.06v3.06h-6.06ZM394.5 251.3h6.06v3.06h-6.06ZM394.5 248.4h6.06v3.06h-6.06ZM394.5 245.5h6.06v3.06h-6.06ZM394.5 242.5h6.06v3.06h-6.06ZM394.5 236.7h6.06v3.06h-6.06ZM394.5 233.8h6.06v3.06h-6.06ZM394.5 230.9h6.06v3.06h-6.06ZM394.5 228.0h6.06v3.06h-6.06ZM394.5 225.1h6.06v3.06h-6.06ZM394.5 222.2h6.06v3.06h-6.06ZM394.5 219.3h6.06v3.06h-6.06ZM394.5 216.4h6.06v3.06h-6.06ZM394.5 213.5h6.06v3.06h-6.06ZM400.5 303.6h6.06v3.06h-6.06ZM400.5 297.8h6.06v3.06h-6.06ZM400.5 294.9h6.06v3.06h-6.06ZM400.5 292.0h6.06v3.06h-6.06ZM400.5 289.1h6.06v3.06h-6.06ZM400.5 286.2h6.06v3.06h-6.06ZM400.5 283.3h6.06v3.06h-6.06ZM400.5 280.4h6.06v3.06h-6.06ZM400.5 274.5h6.06v3.06h-6.06ZM400.5 271.6h6.06v3.06h-6.06ZM400.5 268.7h6.06v3.06h-6.06ZM400.5 265.8h6.06v3.06h-6.06ZM400.5 262.9h6.06v3.06h-6.06ZM400.5 260.0h6.06v3.06h-6.06ZM400.5 254.2h6.06v3.06h-6.06ZM400.5 251.3h6.06v3.06h-6.06ZM400.5 248.4h6.06v3.06h-6.06ZM400.5 245.5h6.06v3.06h-6.06ZM400.5 242.5h6.06v3.06h-6.06ZM400.5 239.6h6.06v3.06h-6.06ZM400.5 236.7h6.06v3.06h-6.06ZM400.5 233.8h6.06v3.06h-6.06ZM400.5 230.9h6.06v3.06h-6.06ZM400.5 228.0h6.06v3.06h-6.06ZM400.5 225.1h6.06v3.06h-6.06ZM400.5 222.2h6.06v3.06h-6.06ZM400.5 219.3h6.06v3.06h-6.06ZM400.5 216.4h6.06v3.06h-6.06ZM400.5 213.5h6.06v3.06h-6.06ZM400.5 210.5h6.06v3.06h-6.06ZM406.4 309.5h6.06v3.06h-6.06ZM406.4 306.5h6.06v3.06h-6.06ZM406.4 303.6h6.06v3.06h-6.06ZM406.4 294.9h6.06v3.06h-6.06ZM406.4 292.0h6.06v3.06h-6.06ZM406.4 289.1h6.06v3.06h-6.06ZM406.4 286.2h6.06v3.06h-6.06ZM406.4 283.3h6.06v3.06h-6.06ZM406.4 280.4h6.06v3.06h-6.06ZM406.4 277.5h6.06v3.06h-6.06ZM406.4 274.5h6.06v3.06h-6.06ZM406.4 268.7h6.06v3.06h-6.06ZM406.4 265.8h6.06v3.06h-6.06ZM406.4 262.9h6.06v3.06h-6.06ZM406.4 260.0h6.06v3.06h-6.06ZM406.4 257.1h6.06v3.06h-6.06ZM406.4 254.2h6.06v3.06h-6.06ZM406.4 251.3h6.06v3.06h-6.06ZM406.4 248.4h6.06v3.06h-6.06ZM406.4 245.5h6.06v3.06h-6.06ZM406.4 242.5h6.06v3.06h-6.06ZM406.4 239.6h6.06v3.06h-6.06ZM406.4 236.7h6.06v3.06h-6.06ZM406.4 233.8h6.06v3.06h-6.06ZM406.4 230.9h6.06v3.06h-6.06ZM406.4 228.0h6.06v3.06h-6.06ZM406.4 225.1h6.06v3.06h-6.06ZM406.4 222.2h6.06v3.06h-6.06ZM406.4 219.3h6.06v3.06h-6.06ZM406.4 216.4h6.06v3.06h-6.06ZM406.4 213.5h6.06v3.06h-6.06ZM406.4 210.5h6.06v3.06h-6.06ZM412.3 309.5h6.06v3.06h-6.06ZM412.3 306.5h6.06v3.06h-6.06ZM412.3 297.8h6.06v3.06h-6.06ZM412.3 294.9h6.06v3.06h-6.06ZM412.3 292.0h6.06v3.06h-6.06ZM412.3 286.2h6.06v3.06h-6.06ZM412.3 283.3h6.06v3.06h-6.06ZM412.3 280.4h6.06v3.06h-6.06ZM412.3 277.5h6.06v3.06h-6.06ZM412.3 274.5h6.06v3.06h-6.06ZM412.3 271.6h6.06v3.06h-6.06ZM412.3 268.7h6.06v3.06h-6.06ZM412.3 265.8h6.06v3.06h-6.06ZM412.3 262.9h6.06v3.06h-6.06ZM412.3 260.0h6.06v3.06h-6.06ZM412.3 257.1h6.06v3.06h-6.06ZM412.3 254.2h6.06v3.06h-6.06ZM412.3 251.3h6.06v3.06h-6.06ZM412.3 248.4h6.06v3.06h-6.06ZM412.3 245.5h6.06v3.06h-6.06ZM412.3 242.5h6.06v3.06h-6.06ZM412.3 239.6h6.06v3.06h-6.06ZM412.3 236.7h6.06v3.06h-6.06ZM412.3 233.8h6.06v3.06h-6.06ZM412.3 230.9h6.06v3.06h-6.06ZM412.3 228.0h6.06v3.06h-6.06ZM412.3 222.2h6.06v3.06h-6.06ZM412.3 219.3h6.06v3.06h-6.06ZM412.3 216.4h6.06v3.06h-6.06ZM412.3 213.5h6.06v3.06h-6.06ZM412.3 210.5h6.06v3.06h-6.06ZM418.2 306.5h6.06v3.06h-6.06ZM418.2 303.6h6.06v3.06h-6.06ZM418.2 300.7h6.06v3.06h-6.06ZM418.2 294.9h6.06v3.06h-6.06ZM418.2 292.0h6.06v3.06h-6.06ZM418.2 289.1h6.06v3.06h-6.06ZM418.2 286.2h6.06v3.06h-6.06ZM418.2 283.3h6.06v3.06h-6.06ZM418.2 280.4h6.06v3.06h-6.06ZM418.2 277.5h6.06v3.06h-6.06ZM418.2 274.5h6.06v3.06h-6.06ZM418.2 268.7h6.06v3.06h-6.06ZM418.2 262.9h6.06v3.06h-6.06ZM418.2 260.0h6.06v3.06h-6.06ZM418.2 257.1h6.06v3.06h-6.06ZM418.2 251.3h6.06v3.06h-6.06ZM418.2 248.4h6.06v3.06h-6.06ZM418.2 242.5h6.06v3.06h-6.06ZM418.2 239.6h6.06v3.06h-6.06ZM418.2 236.7h6.06v3.06h-6.06ZM418.2 233.8h6.06v3.06h-6.06ZM418.2 230.9h6.06v3.06h-6.06ZM418.2 228.0h6.06v3.06h-6.06ZM418.2 225.1h6.06v3.06h-6.06ZM418.2 222.2h6.06v3.06h-6.06ZM418.2 219.3h6.06v3.06h-6.06ZM418.2 216.4h6.06v3.06h-6.06ZM418.2 213.5h6.06v3.06h-6.06ZM418.2 210.5h6.06v3.06h-6.06ZM424.1 306.5h6.06v3.06h-6.06ZM424.1 303.6h6.06v3.06h-6.06ZM424.1 300.7h6.06v3.06h-6.06ZM424.1 297.8h6.06v3.06h-6.06ZM424.1 294.9h6.06v3.06h-6.06ZM424.1 289.1h6.06v3.06h-6.06ZM424.1 286.2h6.06v3.06h-6.06ZM424.1 283.3h6.06v3.06h-6.06ZM424.1 280.4h6.06v3.06h-6.06ZM424.1 274.5h6.06v3.06h-6.06ZM424.1 271.6h6.06v3.06h-6.06ZM424.1 268.7h6.06v3.06h-6.06ZM424.1 265.8h6.06v3.06h-6.06ZM424.1 262.9h6.06v3.06h-6.06ZM424.1 260.0h6.06v3.06h-6.06ZM424.1 257.1h6.06v3.06h-6.06ZM424.1 254.2h6.06v3.06h-6.06ZM424.1 251.3h6.06v3.06h-6.06ZM424.1 248.4h6.06v3.06h-6.06ZM424.1 245.5h6.06v3.06h-6.06ZM424.1 242.5h6.06v3.06h-6.06ZM424.1 239.6h6.06v3.06h-6.06ZM424.1 236.7h6.06v3.06h-6.06ZM424.1 233.8h6.06v3.06h-6.06ZM424.1 230.9h6.06v3.06h-6.06ZM424.1 228.0h6.06v3.06h-6.06ZM424.1 225.1h6.06v3.06h-6.06ZM424.1 222.2h6.06v3.06h-6.06ZM424.1 219.3h6.06v3.06h-6.06ZM424.1 216.4h6.06v3.06h-6.06ZM424.1 213.5h6.06v3.06h-6.06ZM424.1 210.5h6.06v3.06h-6.06Z" class="s1 fill" style="opacity:0.6"/><path d="M40.0 306.5h6.06v3.06h-6.06ZM40.0 303.6h6.06v3.06h-6.06ZM40.0 300.7h6.06v3.06h-6.06ZM40.0 294.9h6.06v3.06h-6.06ZM40.0 292.0h6.06v3.06h-6.06ZM40.0 289.1h6.06v3.06h-6.06ZM45.9 303.6h6.06v3.06h-6.06ZM45.9 300.7h6.06v3.06h-6.06ZM45.9 297.8h6.06v3.06h-6.06ZM45.9 294.9h6.06v3.06h-6.06ZM45.9 292.0h6.06v3.06h-6.06ZM45.9 289.1h6.06v3.06h-6.06ZM51.8 303.6h6.06v3.06h-6.06ZM51.8 300.7h6.06v3.06h-6.06ZM51.8 297.8h6.06v3.06h-6.06ZM51.8 294.9h6.06v3.06h-6.06ZM51.8 292.0h6.06v3.06h-6.06ZM51.8 289.1h6.06v3.06h-6.06ZM51.8 286.2h6.06v3.06h-6.06ZM57.7 300.7h6.06v3.06h-6.06ZM57.7 297.8h6.06v3.06h-6.06ZM57.7 294.9h6.06v3.06h-6.06ZM57.7 292.0h6.06v3.06h-6.06ZM57.7 289.1h6.06v3.06h-6.06ZM63.6 309.5h6.06v3.06h-6.06ZM63.6 306.5h6.06v3.06h-6.06ZM63.6 303.6h6.06v3.06h-6.06ZM63.6 300.7h6.06v3.06h-6.06ZM63.6 297.8h6.06v3.06h-6.06ZM63.6 294.9h6.06v3.06h-6.06ZM63.6 292.0h6.06v3.06h-6.06ZM63.6 289.1h6.06v3.06h-6.06ZM69.5 306.5h6.06v3.06h-6.06ZM69.5 303.6h6.06v3.06h-6.06ZM69.5 300.7h6.06v3.06h-6.06ZM69.5 297.8h6.06v3.06h-6.06ZM69.5 294.9h6.06v3.06h-6.06ZM69.5 292.0h6.06v3.06h-6.06ZM69.5 289.1h6.06v3.06h-6.06ZM69.5 286.2h6.06v3.06h-6.06ZM75.5 309.5h6.06v3.06h-6.06ZM75.5 306.5h6.06v3.06h-6.06ZM75.5 303.6h6.06v3.06h-6.06ZM75.5 300.7h6.06v3.06h-6.06ZM75.5 294.9h6.06v3.06h-6.06ZM75.5 289.1h6.06v3.06h-6.06ZM81.4 303.6h6.06v3.06h-6.06ZM81.4 300.7h6.06v3.06h-6.06ZM81.4 297.8h6.06v3.06h-6.06ZM81.4 294.9h6.06v3.06h-6.06ZM81.4 292.0h6.06v3.06h-6.06ZM81.4 289.1h6.06v3.06h-6.06ZM87.3 309.5h6.06v3.06h-6.06ZM87.3 300.7h6.06v3.06h-6.06ZM87.3 297.8h6.06v3.06h-6.06ZM87.3 292.0h6.06v3.06h-6.06ZM87.3 289.1h6.06v3.06h-6.06ZM87.3 286.2h6.06v3.06h-6.06ZM93.2 306.5h6.06v3.06h-6.06ZM93.2 303.6h6.06v3.06h-6.06ZM93.2 300.7h6.06v3.06h-6.06ZM93.2 297.8h6.06v3.06h-6.06ZM93.2 294.9h6.06v3.06h-6.06ZM93.2 289.1h6.06v3.06h-6.06ZM99.1 309.5h6.06v3.06h-6.06ZM99.1 300.7h6.06v3.06h-6.06ZM99.1 297.8h6.06v3.06h-6.06ZM99.1 294.9h6.06v3.06h-6.06ZM99.1 292.0h6.06v3.06h-6.06ZM99.1 289.1h6.06v3.06h-6.06ZM105.0 306.5h6.06v3.06h-6.06ZM105.0 303.6h6.06v3.06h-6.06ZM105.0 300.7h6.06v3.06h-6.06ZM105.0 297.8h6.06v3.06h-6.06ZM105.0 294.9h6.06v3.06h-6.06ZM105.0 292.0h6.06v3.06h-6.06ZM105.0 289.1h6.06v3.06h-6.06ZM110.9 309.5h6.06v3.06h-6.06ZM110.9 306.5h6.06v3.06h-6.06ZM110.9 303.6h6.06v3.06h-6.06ZM110.9 300.7h6.06v3.06h-6.06ZM110.9 297.8h6.06v3.06h-6.06ZM110.9 294.9h6.06v3.06h-6.06ZM110.9 292.0h6.06v3.06h-6.06ZM110.9 289.1h6.06v3.06h-6.06ZM110.9 286.2h6.06v3.06h-6.06ZM116.8 309.5h6.06v3.06h-6.06ZM116.8 303.6h6.06v3.06h-6.06ZM116.8 300.7h6.06v3.06h-6.06ZM116.8 297.8h6.06v3.06h-6.06ZM116.8 294.9h6.06v3.06h-6.06ZM116.8 289.1h6.06v3.06h-6.06ZM122.7 303.6h6.06v3.06h-6.06ZM122.7 297.8h6.06v3.06h-6.06ZM122.7 294.9h6.06v3.06h-6.06ZM122.7 292.0h6.06v3.06h-6.06ZM122.7 289.1h6.06v3.06h-6.06ZM122.7 286.2h6.06v3.06h-6.06ZM128.6 309.5h6.06v3.06h-6.06ZM128.6 303.6h6.06v3.06h-6.06ZM128.6 300.7h6.06v3.06h-6.06ZM128.6 294.9h6.06v3.06h-6.06ZM128.6 292.0h6.06v3.06h-6.06ZM128.6 289.1h6.06v3.06h-6.06ZM128.6 286.2h6.06v3.06h-6.06ZM128.6 283.3h6.06v3.06h-6.06ZM134.5 306.5h6.06v3.06h-6.06ZM134.5 303.6h6.06v3.06h-6.06ZM134.5 300.7h6.06v3.06h-6.06ZM134.5 297.8h6.06v3.06h-6.06ZM134.5 294.9h6.06v3.06h-6.06ZM134.5 289.1h6.06v3.06h-6.06ZM134.5 286.2h6.06v3.06h-6.06ZM134.5 280.4h6.06v3.06h-6.06ZM140.5 303.6h6.06v3.06h-6.06ZM140.5 300.7h6.06v3.06h-6.06ZM140.5 294.9h6.06v3.06h-6.06ZM140.5 292.0h6.06v3.06h-6.06ZM140.5 286.2h6.06v3.06h-6.06ZM140.5 283.3h6.06v3.06h-6.06ZM146.4 306.5h6.06v3.06h-6.06ZM146.4 303.6h6.06v3.06h-6.06ZM146.4 297.8h6.06v3.06h-6.06ZM146.4 294.9h6.06v3.06h-6.06ZM146.4 292.0h6.06v3.06h-6.06ZM146.4 289.1h6.06v3.06h-6.06ZM146.4 286.2h6.06v3.06h-6.06ZM146.4 283.3h6.06v3.06h-6.06ZM146.4 280.4h6.06v3.06h-6.06ZM146.4 277.5h6.06v3.06h-6.06ZM152.3 303.6h6.06v3.06h-6.06ZM152.3 300.7h6.06v3.06h-6.06ZM152.3 297.8h6.06v3.06h-6.06ZM152.3 294.9h6.06v3.06h-6.06ZM152.3 292.0h6.06v3.06h-6.06ZM152.3 286.2h6.06v3.06h-6.06ZM152.3 280.4h6.06v3.06h-6.06ZM158.2 294.9h6.06v3.06h-6.06ZM158.2 292.0h6.06v3.06h-6.06ZM158.2 289.1h6.06v3.06h-6.06ZM158.2 286.2h6.06v3.06h-6.06ZM158.2 277.5h6.06v3.06h-6.06ZM164.1 300.7h6.06v3.06h-6.06ZM164.1 297.8h6.06v3.06h-6.06ZM164.1 294.9h6.06v3.06h-6.06ZM164.1 292.0h6.06v3.06h-6.06ZM164.1 289.1h6.06v3.06h-6.06ZM164.1 286.2h6.06v3.06h-6.06ZM164.1 283.3h6.06v3.06h-6.06ZM164.1 280.4h6.06v3.06h-6.06ZM164.1 277.5h6.06v3.06h-6.06ZM164.1 274.5h6.06v3.06h-6.06ZM170.0 303.6h6.06v3.06h-6.06ZM170.0 300.7h6.06v3.06h-6.06ZM170.0 297.8h6.06v3.06h-6.06ZM170.0 294.9h6.06v3.06h-6.06ZM170.0 292.0h6.06v3.06h-6.06ZM170.0 289.1h6.06v3.06h-6.06ZM170.0 274.5h6.06v3.06h-6.06ZM170.0 271.6h6.06v3.06h-6.06ZM175.9 303.6h6.06v3.06h-6.06ZM175.9 300.7h6.06v3.06h-6.06ZM175.9 297.8h6.06v3.06h-6.06ZM175.9 294.9h6.06v3.06h-6.06ZM175.9 289.1h6.06v3.06h-6.06ZM175.9 286.2h6.06v3.06h-6.06ZM175.9 283.3h6.06v3.06h-6.06ZM175.9 280.4h6.06v3.06h-6.06ZM175.9 277.5h6.06v3.06h-6.06ZM175.9 274.5h6.06v3.06h-6.06ZM175.9 271.6h6.06v3.06h-6.06ZM181.8 309.5h6.06v3.06h-6.06ZM181.8 306.5h6.06v3.06h-6.06ZM181.8 303.6h6.06v3.06h-6.06ZM181.8 300.7h6.06v3.06h-6.06ZM181.8 297.8h6.06v3.06h-6.06ZM181.8 294.9h6.06v3.06h-6.06ZM181.8 292.0h6.06v3.06h-6.06ZM181.8 289.1h6.06v3.06h-6.06ZM181.8 286.2h6.06v3.06h-6.06ZM181.8 283.3h6.06v3.06h-6.06ZM181.8 280.4h6.06v3.06h-6.06ZM181.8 277.5h6.06v3.06h-6.06ZM181.8 274.5h6.06v3.06h-6.06ZM181.8 271.6h6.06v3.06h-6.06ZM181.8 268.7h6.06v3.06h-6.06ZM187.7 306.5h6.06v3.06h-6.06ZM187.7 303.6h6.06v3.06h-6.06ZM187.7 300.7h6.06v3.06h-6.06ZM187.7 297.8h6.06v3.06h-6.06ZM187.7 294.9h6.06v3.06h-6.06ZM187.7 292.0h6.06v3.06h-6.06ZM187.7 289.1h6.06v3.06h-6.06ZM187.7 286.2h6.06v3.06h-6.06ZM187.7 283.3h6.06v3.06h-6.06ZM187.7 280.4h6.06v3.06h-6.06ZM187.7 277.5h6.06v3.06h-6.06ZM187.7 274.5h6.06v3.06h-6.06ZM187.7 265.8h6.06v3.06h-6.06ZM193.6 300.7h6.06v3.06h-6.06ZM193.6 297.8h6.06v3.06h-6.06ZM193.6 294.9h6.06v3.06h-6.06ZM193.6 289.1h6.06v3.06h-6.06ZM193.6 277.5h6.06v3.06h-6.06ZM193.6 271.6h6.06v3.06h-6.06ZM193.6 268.7h6.06v3.06h-6.06ZM199.5 300.7h6.06v3.06h-6.06ZM199.5 297.8h6.06v3.06h-6.06ZM199.5 294.9h6.06v3.06h-6.06ZM199.5 292.0h6.06v3.06h-6.06ZM199.5 286.2h6.06v3.06h-6.06ZM199.5 277.5h6.06v3.06h-6.06ZM199.5 274.5h6.06v3.06h-6.06ZM199.5 271.6h6.06v3.06h-6.06ZM199.5 268.7h6.06v3.06h-6.06ZM205.5 303.6h6.06v3.06h-6.06ZM205.5 300.7h6.06v3.06h-6.06ZM205.5 297.8h6.06v3.06h-6.06ZM205.5 289.1h6.06v3.06h-6.06ZM205.5 286.2h6.06v3.06h-6.06ZM205.5 280.4h6.06v3.06h-6.06ZM205.5 277.5h6.06v3.06h-6.06ZM205.5 274.5h6.06v3.06h-6.06ZM205.5 265.8h6.06v3.06h-6.06ZM211.4 309.5h6.06v3.06h-6.06ZM211.4 303.6h6.06v3.06h-6.06ZM211.4 294.9h6.06v3.06h-6.06ZM211.4 292.0h6.06v3.06h-6.06ZM211.4 283.3h6.06v3.06h-6.06ZM211.4 280.4h6.06v3.06h-6.06ZM211.4 277.5h6.06v3.06h-6.06ZM211.4 274.5h6.06v3.06h-6.06ZM211.4 271.6h6.06v3.06h-6.06ZM211.4 268.7h6.06v3.06h-6.06ZM211.4 262.9h6.06v3.06h-6.06ZM217.3 300.7h6.06v3.06h-6.06ZM217.3 297.8h6.06v3.06h-6.06ZM217.3 294.9h6.06v3.06h-6.06ZM217.3 289.1h6.06v3.06h-6.06ZM217.3 277.5h6.06v3.06h-6.06ZM217.3 274.5h6.06v3.06h-6.06ZM217.3 271.6h6.06v3.06h-6.06ZM217.3 268.7h6.06v3.06h-6.06ZM217.3 262.9h6.06v3.06h-6.06ZM223.2 306.5h6.06v3.06h-6.06ZM223.2 303.6h6.06v3.06h-6.06ZM223.2 300.7h6.06v3.06h-6.06ZM223.2 297.8h6.06v3.06h-6.06ZM223.2 294.9h6.06v3.06h-6.06ZM223.2 292.0h6.06v3.06h-6.06ZM223.2 289.1h6.06v3.06h-6.06ZM223.2 277.5h6.06v3.06h-6.06ZM223.2 274.5h6.06v3.06h-6.06ZM223.2 268.7h6.06v3.06h-6.06ZM223.2 262.9h6.06v3.06h-6.06ZM223.2 260.0h6.06v3.06h-6.06ZM229.1 303.6h6.06v3.06h-6.06ZM229.1 297.8h6.06v3.06h-6.06ZM229.1 294.9h6.06v3.06h-6.06ZM229.1 292.0h6.06v3.06h-6.06ZM229.1 289.1h6.06v3.06h-6.06ZM229.1 286.2h6.06v3.06h-6.06ZM229.1 283.3h6.06v3.06h-6.06ZM229.1 280.4h6.06v3.06h-6.06ZM229.1 274.5h6.06v3.06h-6.06ZM229.1 268.7h6.06v3.06h-6.06ZM229.1 265.8h6.06v3.06h-6.06ZM229.1 262.9h6.06v3.06h-6.06ZM235.0 309.5h6.06v3.06h-6.06ZM235.0 303.6h6.06v3.06h-6.06ZM235.0 300.7h6.06v3.06h-6.06ZM235.0 286.2h6.06v3.06h-6.06ZM235.0 280.4h6.06v3.06h-6.06ZM235.0 277.5h6.06v3.06h-6.06ZM235.0 254.2h6.06v3.06h-6.06ZM240.9 309.5h6.06v3.06h-6.06ZM240.9 300.7h6.06v3.06h-6.06ZM240.9 292.0h6.06v3.06h-6.06ZM240.9 289.1h6.06v3.06h-6.06ZM240.9 286.2h6.06v3.06h-6.06ZM240.9 283.3h6.06v3.06h-6.06ZM240.9 277.5h6.06v3.06h-6.06ZM240.9 271.6h6.06v3.06h-6.06ZM240.9 268.7h6.06v3.06h-6.06ZM240.9 257.1h6.06v3.06h-6.06ZM240.9 254.2h6.06v3.06h-6.06ZM246.8 300.7h6.06v3.06h-6.06ZM246.8 294.9h6.06v3.06h-6.06ZM246.8 292.0h6.06v3.06h-6.06ZM246.8 283.3h6.06v3.06h-6.06ZM246.8 280.4h6.06v3.06h-6.06ZM246.8 274.5h6.06v3.06h-6.06ZM246.8 271.6h6.06v3.06h-6.06ZM246.8 262.9h6.06v3.06h-6.06ZM246.8 257.1h6.06v3.06h-6.06ZM252.7 306.5h6.06v3.06h-6.06ZM252.7 300.7h6.06v3.06h-6.06ZM252.7 286.2h6.06v3.06h-6.06ZM252.7 277.5h6.06v3.06h-6.06ZM252.7 271.6h6.06v3.06h-6.06ZM252.7 268.7h6.06v3.06h-6.06ZM252.7 260.0h6.06v3.06h-6.06ZM252.7 257.1h6.06v3.06h-6.06ZM252.7 254.2h6.06v3.06h-6.06ZM258.6 306.5h6.06v3.06h-6.06ZM258.6 303.6h6.06v3.06h-6.06ZM258.6 300.7h6.06v3.06h-6.06ZM258.6 294.9h6.06v3.06h-6.06ZM258.6 289.1h6.06v3.06h-6.06ZM258.6 274.5h6.06v3.06h-6.06ZM258.6 260.0h6.06v3.06h-6.06ZM258.6 254.2h6.06v3.06h-6.06ZM258.6 251.3h6.06v3.06h-6.06ZM258.6 248.4h6.06v3.06h-6.06ZM264.5 303.6h6.06v3.06h-6.06ZM264.5 300.7h6.06v3.06h-6.06ZM264.5 292.0h6.06v3.06h-6.06ZM264.5 286.2h6.06v3.06h-6.06ZM264.5 277.5h6.06v3.06h-6.06ZM264.5 271.6h6.06v3.06h-6.06ZM264.5 260.0h6.06v3.06h-6.06ZM264.5 254.2h6.06v3.06h-6.06ZM270.5 303.6h6.06v3.06h-6.06ZM270.5 300.7h6.06v3.06h-6.06ZM270.5 292.0h6.06v3.06h-6.06ZM270.5 289.1h6.06v3.06h-6.06ZM270.5 286.2h6.06v3.06h-6.06ZM270.5 277.5h6.06v3.06h-6.06ZM270.5 271.6h6.06v3.06h-6.06ZM270.5 268.7h6.06v3.06h-6.06ZM270.5 262.9h6.06v3.06h-6.06ZM270.5 254.2h6.06v3.06h-6.06ZM270.5 248.4h6.06v3.06h-6.06ZM276.4 309.5h6.06v3.06h-6.06ZM276.4 303.6h6.06v3.06h-6.06ZM276.4 300.7h6.06v3.06h-6.06ZM276.4 294.9h6.06v3.06h-6.06ZM276.4 292.0h6.06v3.06h-6.06ZM276.4 289.1h6.06v3.06h-6.06ZM276.4 286.2h6.06v3.06h-6.06ZM276.4 283.3h6.06v3.06h-6.06ZM276.4 268.7h6.06v3.06h-6.06ZM276.4 257.1h6.06v3.06h-6.06ZM276.4 254.2h6.06v3.06h-6.06ZM276.4 248.4h6.06v3.06h-6.06ZM282.3 300.7h6.06v3.06h-6.06ZM282.3 274.5h6.06v3.06h-6.06ZM282.3 271.6h6.06v3.06h-6.06ZM282.3 265.8h6.06v3.06h-6.06ZM282.3 262.9h6.06v3.06h-6.06ZM282.3 257.1h6.06v3.06h-6.06ZM282.3 248.4h6.06v3.06h-6.06ZM288.2 303.6h6.06v3.06h-6.06ZM288.2 300.7h6.06v3.06h-6.06ZM288.2 294.9h6.06v3.06h-6.06ZM288.2 292.0h6.06v3.06h-6.06ZM288.2 289.1h6.06v3.06h-6.06ZM288.2 286.2h6.06v3.06h-6.06ZM288.2 283.3h6.06v3.06h-6.06ZM288.2 274.5h6.06v3.06h-6.06ZM288.2 271.6h6.06v3.06h-6.06ZM288.2 265.8h6.06v3.06h-6.06ZM294.1 306.5h6.06v3.06h-6.06ZM294.1 303.6h6.06v3.06h-6.06ZM294.1 294.9h6.06v3.06h-6.06ZM294.1 289.1h6.06v3.06h-6.06ZM294.1 286.2h6.06v3.06h-6.06ZM294.1 283.3h6.06v3.06h-6.06ZM294.1 260.0h6.06v3.06h-6.06ZM294.1 257.1h6.06v3.06h-6.06ZM294.1 251.3h6.06v3.06h-6.06ZM294.1 242.5h6.06v3.06h-6.06ZM300.0 303.6h6.06v3.06h-6.06ZM300.0 300.7h6.06v3.06h-6.06ZM300.0 297.8h6.06v3.06h-6.06ZM300.0 289.1h6.06v3.06h-6.06ZM300.0 286.2h6.06v3.06h-6.06ZM300.0 283.3h6.06v3.06h-6.06ZM300.0 274.5h6.06v3.06h-6.06ZM300.0 260.0h6.06v3.06h-6.06ZM300.0 248.4h6.06v3.06h-6.06ZM305.9 309.5h6.06v3.06h-6.06ZM305.9 289.1h6.06v3.06h-6.06ZM305.9 280.4h6.06v3.06h-6.06ZM305.9 268.7h6.06v3.06h-6.06ZM305.9 265.8h6.06v3.06h-6.06ZM305.9 248.4h6.06v3.06h-6.06ZM305.9 242.5h6.06v3.06h-6.06ZM305.9 239.6h6.06v3.06h-6.06ZM311.8 297.8h6.06v3.06h-6.06ZM311.8 289.1h6.06v3.06h-6.06ZM311.8 277.5h6.06v3.06h-6.06ZM311.8 262.9h6.06v3.06h-6.06ZM311.8 260.0h6.06v3.06h-6.06ZM311.8 254.2h6.06v3.06h-6.06ZM311.8 248.4h6.06v3.06h-6.06ZM317.7 294.9h6.06v3.06h-6.06ZM317.7 292.0h6.06v3.06h-6.06ZM317.7 289.1h6.06v3.06h-6.06ZM317.7 260.0h6.06v3.06h-6.06ZM317.7 254.2h6.06v3.06h-6.06ZM317.7 245.5h6.06v3.06h-6.06ZM323.6 303.6h6.06v3.06h-6.06ZM323.6 274.5h6.06v3.06h-6.06ZM323.6 271.6h6.06v3.06h-6.06ZM323.6 268.7h6.06v3.06h-6.06ZM323.6 251.3h6.06v3.06h-6.06ZM323.6 248.4h6.06v3.06h-6.06ZM323.6 239.6h6.06v3.06h-6.06ZM329.5 294.9h6.06v3.06h-6.06ZM329.5 292.0h6.06v3.06h-6.06ZM329.5 289.1h6.06v3.06h-6.06ZM329.5 286.2h6.06v3.06h-6.06ZM329.5 283.3h6.06v3.06h-6.06ZM329.5 274.5h6.06v3.06h-6.06ZM329.5 260.0h6.06v3.06h-6.06ZM329.5 254.2h6.06v3.06h-6.06ZM335.5 300.7h6.06v3.06h-6.06ZM335.5 289.1h6.06v3.06h-6.06ZM335.5 277.5h6.06v3.06h-6.06ZM335.5 245.5h6.06v3.06h-6.06ZM341.4 300.7h6.06v3.06h-6.06ZM341.4 294.9h6.06v3.06h-6.06ZM341.4 292.0h6.06v3.06h-6.06ZM341.4 283.3h6.06v3.06h-6.06ZM341.4 248.4h6.06v3.06h-6.06ZM347.3 300.7h6.06v3.06h-6.06ZM347.3 297.8h6.06v3.06h-6.06ZM347.3 280.4h6.06v3.06h-6.06ZM347.3 271.6h6.06v3.06h-6.06ZM347.3 257.1h6.06v3.06h-6.06ZM353.2 300.7h6.06v3.06h-6.06ZM353.2 297.8h6.06v3.06h-6.06ZM353.2 289.1h6.06v3.06h-6.06ZM353.2 280.4h6.06v3.06h-6.06ZM359.1 300.7h6.06v3.06h-6.06ZM359.1 294.9h6.06v3.06h-6.06ZM359.1 280.4h6.06v3.06h-6.06ZM359.1 268.7h6.06v3.06h-6.06ZM359.1 262.9h6.06v3.06h-6.06ZM359.1 260.0h6.06v3.06h-6.06ZM359.1 242.5h6.06v3.06h-6.06ZM359.1 230.9h6.06v3.06h-6.06ZM365.0 300.7h6.06v3.06h-6.06ZM365.0 297.8h6.06v3.06h-6.06ZM365.0 294.9h6.06v3.06h-6.06ZM365.0 292.0h6.06v3.06h-6.06ZM365.0 289.1h6.06v3.06h-6.06ZM365.0 262.9h6.06v3.06h-6.06ZM365.0 257.1h6.06v3.06h-6.06ZM365.0 254.2h6.06v3.06h-6.06ZM370.9 303.6h6.06v3.06h-6.06ZM370.9 300.7h6.06v3.06h-6.06ZM370.9 297.8h6.06v3.06h-6.06ZM370.9 292.0h6.06v3.06h-6.06ZM370.9 289.1h6.06v3.06h-6.06ZM370.9 257.1h6.06v3.06h-6.06ZM376.8 303.6h6.06v3.06h-6.06ZM376.8 300.7h6.06v3.06h-6.06ZM376.8 286.2h6.06v3.06h-6.06ZM376.8 280.4h6.06v3.06h-6.06ZM382.7 300.7h6.06v3.06h-6.06ZM382.7 297.8h6.06v3.06h-6.06ZM382.7 289.1h6.06v3.06h-6.06ZM382.7 271.6h6.06v3.06h-6.06ZM382.7 254.2h6.06v3.06h-6.06ZM382.7 251.3h6.06v3.06h-6.06ZM388.6 303.6h6.06v3.06h-6.06ZM388.6 297.8h6.06v3.06h-6.06ZM388.6 294.9h6.06v3.06h-6.06ZM388.6 271.6h6.06v3.06h-6.06ZM388.6 268.7h6.06v3.06h-6.06ZM388.6 242.5h6.06v3.06h-6.06ZM394.5 300.7h6.06v3.06h-6.06ZM394.5 297.8h6.06v3.06h-6.06ZM394.5 294.9h6.06v3.06h-6.06ZM394.5 292.0h6.06v3.06h-6.06ZM394.5 289.1h6.06v3.06h-6.06ZM394.5 286.2h6.06v3.06h-6.06ZM394.5 239.6h6.06v3.06h-6.06ZM400.5 300.7h6.06v3.06h-6.06ZM400.5 257.1h6.06v3.06h-6.06ZM406.4 300.7h6.06v3.06h-6.06ZM406.4 297.8h6.06v3.06h-6.06ZM406.4 271.6h6.06v3.06h-6.06ZM412.3 303.6h6.06v3.06h-6.06ZM412.3 300.7h6.06v3.06h-6.06ZM412.3 289.1h6.06v3.06h-6.06ZM412.3 225.1h6.06v3.06h-6.06ZM418.2 297.8h6.06v3.06h-6.06ZM418.2 271.6h6.06v3.06h-6.06ZM418.2 265.8h6.06v3.06h-6.06ZM418.2 254.2h6.06v3.06h-6.06ZM418.2 245.5h6.06v3.06h-6.06ZM424.1 292.0h6.06v3.06h-6.06Z" class="s1 fill" style="opacity:1"/><text x="34.0" y="210.0" class="t sm" text-anchor="end" >高い</text><text x="34.0" y="320.0" class="t sm" text-anchor="end" >低い</text><text x="235.0" y="342.0" class="t sm" text-anchor="middle" >時間 →</text><text x="235.0" y="364.0" class="t" text-anchor="middle" >where をゆっくり右へ。はっきりした金色ほど大きい音</text></svg></div>
+
+<p class="cap"><strong>where</strong> を上げていったときの音。横は時間、縦は音の高さ。測定。</p>
+<p><strong>hold</strong> <span class="k" data-k="H">H</span> を点けると、鳥が通った所の音が残り、だんだん厚くなります。もう一度押して消すと、残した音も消えます。<strong>flock</strong> を左いっぱいにして、輪を大きく動かすと分かりやすいです。</p>
+<h2 id="_3">つまみ<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>名前</th>
+<th>働き</th>
+<th>範囲（初期値）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k" data-k="A">A</span></td>
+<td>画面</td>
+<td>鳥の群れと、いま鳴っている音。ドラッグで群れを呼ぶ</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="k" data-k="B">B</span></td>
+<td><strong>where</strong></td>
+<td>群れが集まる場所の、音の高さ。右へ回すほど高い</td>
+<td>40 Hz〜12 kHz（約 920 Hz）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="C">C</span></td>
+<td><strong>height</strong></td>
+<td>群れが飛ぶ高さ。右へ回すほど上を飛び、音が大きくなる</td>
+<td>0〜100 %（60 %）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="D">D</span></td>
+<td><strong>level</strong></td>
+<td>出力の音量。上げすぎると音が歪む</td>
+<td>無音〜+13 dB（0 dB）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="E">E</span></td>
+<td><strong>flock</strong></td>
+<td>左で固まり、右で散る</td>
+<td>0〜100 %（40 %）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="F">F</span></td>
+<td><strong>birds</strong></td>
+<td>鳥の数。減らすとすき間のある音、増やすと詰まった音になる。音量はあまり変わらない</td>
+<td>1〜250（100）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="G">G</span></td>
+<td><strong>speed</strong></td>
+<td>飛ぶ速さ。左いっぱいで、鳥がその場に止まる。<strong>reset</strong> の直後だけは、約 8 秒かけて集まってから止まる</td>
+<td>0〜約 8 倍（1 倍）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="H">H</span></td>
+<td><strong>hold</strong> ボタン</td>
+<td>点灯中、鳥が通った所の音を残す</td>
+<td>消灯</td>
+</tr>
+</tbody>
+</table>
+<p>音量は <strong>level</strong> で合わせます。<strong>height</strong> は、音を動かして遊ぶためのつまみです。</p>
+<p>鳥の場所と、<strong>hold</strong> で残した音は、パッチと一緒に保存されます。開き直しても、同じ響きで鳴ります。</p>
+<h2 id="_4">設定例<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>金の丸が、初期値から動かすつまみです。書いていないつまみは初期値のままにします。</p>
+<div class="recipes">
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:220px" viewBox="0 0 210.0 380" role="img" aria-label="Forbidden Boids: whistle"><image href="../../assets/shots/forbidden-boids-whistle.webp?v=853ba631" x="0.0" y="0.0" width="210.0" height="380"/><circle class="ring" cx="51.4" cy="194.9" r="24.5"/><circle class="ring" cx="116.9" cy="178.3" r="13.3"/><circle class="ring" cx="116.9" cy="223.2" r="13.3"/></svg></div>
+<div>
+<h3 id="_5">口笛<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>小さく固まった群れが、かすれた口笛のように鳴ります。</p>
+<p class="set"><span class="chip"><b>flock</b> 0%</span><span class="chip"><b>where</b> 1200 Hz</span><span class="chip"><b>birds</b> 40</span></p>
+<p>次は <strong>where</strong> <span class="k n" data-k="2">2</span> に、ゆっくりした <abbr title="つまみをゆっくり繰り返し動かすための信号源">LFO</abbr> を。音が上下に泳ぎます。</p>
+</div>
+</div>
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:220px" viewBox="0 0 210.0 380" role="img" aria-label="Forbidden Boids: wind"><image href="../../assets/shots/forbidden-boids-wind.webp?v=9efc0c81" x="0.0" y="0.0" width="210.0" height="380"/><circle class="ring" cx="51.4" cy="194.9" r="24.5"/><circle class="ring" cx="116.9" cy="178.3" r="13.3"/><circle class="ring" cx="190.2" cy="178.3" r="13.3"/><circle class="ring" cx="116.9" cy="223.2" r="13.3"/><circle class="ring" cx="153.5" cy="223.2" r="13.3"/></svg></div>
+<div>
+<h3 id="_6">遠くの風<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>広く散った群れが、ゆっくり動きます。<strong>level</strong> を下げて、曲の背景に薄く敷きます。</p>
+<p class="set"><span class="chip"><b>flock</b> 85%</span><span class="chip"><b>where</b> 400 Hz</span><span class="chip"><b>level</b> -6 dB</span><span class="chip"><b>birds</b> 180</span><span class="chip"><b>speed</b> 0.5x</span></p>
+<p>風を強くするなら、<strong>speed</strong>、<strong>where</strong>、<strong>level</strong> を右へ。</p>
+</div>
+</div>
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:220px" viewBox="0 0 210.0 380" role="img" aria-label="Forbidden Boids: chord"><image href="../../assets/shots/forbidden-boids-chord.webp?v=3b76b5d2" x="0.0" y="0.0" width="210.0" height="380"/><circle class="ring" cx="116.9" cy="223.2" r="13.3"/><circle class="ring" cx="153.5" cy="223.2" r="13.3"/></svg></div>
+<div>
+<h3 id="_7">止まった和音<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>8 羽だけを空中で止めます。高さの違う音が、和音のように重なります。</p>
+<p class="set"><span class="chip"><b>birds</b> 8</span><span class="chip"><b>speed</b> 0x</span></p>
+<p>別の響きにするには、<strong>speed</strong> をダブルクリックして初期値に戻し、数秒飛ばしてから、また左いっぱいで止めます。止まっている間は、<strong>where</strong> や <strong>flock</strong> を回しても変わりません。<strong>reset</strong> <span class="k n" data-k="8">8</span> に <abbr title="テンポを決める、等間隔の合図">クロック</abbr> を入れると、拍ごとに変わります。</p>
+</div>
+</div>
+</div>
+<h2 id="_8">手持ちの音を削る<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<figure class="patch"><svg style="--w:612px" viewBox="0 -4 546.0 400" role="img" aria-label="接続図"><rect class="ext" x="4.0" y="125.0" width="104.0" height="52" rx="8"/><text class="extt" x="56.0" y="144.0">パッド、ドラム</text><rect class="ext" x="4.0" y="203.0" width="104.0" height="52" rx="8"/><text class="extt" x="56.0" y="222.0">遅い LFO</text><image href="../../assets/shots/forbidden-boids-default.webp?v=2c590598" x="168.0" y="0.0" width="210.0" height="380"/><rect class="ext" x="438.0" y="153.0" width="104.0" height="74" rx="8"/><text class="extt" x="490.0" y="172.0">音声出力</text><path class="cab0" d="M94.0 163.0C121.9 208.4 159.0 352.5 186.9 307.1"/><path class="cab" stroke="#e0a34a" d="M94.0 163.0C121.9 208.4 159.0 352.5 186.9 307.1"/><path class="cab0" d="M94.0 241.0C132.2 279.8 183.1 305.1 221.3 266.3"/><path class="cab" stroke="#5b9bd5" d="M94.0 241.0C132.2 279.8 183.1 305.1 221.3 266.3"/><path class="cab0" d="M324.7 307.1C362.9 352.7 413.8 236.6 452.0 191.0"/><path class="cab" stroke="#e0a34a" d="M324.7 307.1C362.9 352.7 413.8 236.6 452.0 191.0"/><path class="cab0" d="M359.1 307.1C387.0 346.2 424.1 252.2 452.0 213.0"/><path class="cab" stroke="#e0a34a" d="M359.1 307.1C387.0 346.2 424.1 252.2 452.0 213.0"/><circle cx="94.0" cy="163.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="83.0" y="167.0" text-anchor="end">out</text><circle cx="186.9" cy="307.1" r="6" fill="#e0a34a" class="plug"/><circle cx="94.0" cy="241.0" r="6" fill="#5b9bd5" class="plug"/><text class="extp" x="83.0" y="245.0" text-anchor="end">SIN</text><circle cx="221.3" cy="266.3" r="6" fill="#5b9bd5" class="plug"/><circle cx="324.7" cy="307.1" r="6" fill="#e0a34a" class="plug"/><circle cx="452.0" cy="191.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="463.0" y="195.0" text-anchor="start">L</text><circle cx="359.1" cy="307.1" r="6" fill="#e0a34a" class="plug"/><circle cx="452.0" cy="213.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="463.0" y="217.0" text-anchor="start">R</text></svg><figcaption><span><i style="background:#e0a34a"></i>オーディオ</span><span><i style="background:#5b9bd5"></i>CV</span></figcaption></figure>
+
+<p class="cap"><strong>in L</strong> <span class="k n" data-k="7">7</span> に音を入れると、中のノイズの代わりに、その音が鳴ります。聞こえるのは、鳥がいる所の音だけです。</p>
+<ol>
+<li>ドラムやパッド（長く伸びる柔らかい和音）など、低い音から高い音まで含む音を <strong>in L</strong> に入れます。</li>
+<li><strong>flock</strong> <span class="k" data-k="E">E</span> を 9 時くらいまで左へ回します。音の一部だけが残ります。</li>
+<li>ゆっくりした <abbr title="つまみをゆっくり繰り返し動かすための信号源">LFO</abbr> を <strong>where</strong> <span class="k n" data-k="2">2</span> に入れます。<strong>聞こえる部分が、低い所と高い所の間を行き来すれば成功です。</strong></li>
+</ol>
+<p>出てくる音は、元の音より約 0.04 秒遅れます。元の音と一緒に鳴らすと、ずれて聞こえることがあります。</p>
+<h2 id="_9">端子<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>名前</th>
+<th>信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k n" data-k="1">1</span></td>
+<td><strong>flock</strong> 入力</td>
+<td>+1 V で 10 %</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="2">2</span></td>
+<td><strong>where</strong> 入力</td>
+<td>+1 V で 10 %（約 0.8 オクターブ上がる）。<abbr title="音の高さを伝える標準の信号。+1 V で 1 オクターブ上がる">V/Oct</abbr> ではないので、鍵盤どおりの音程にはならない</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="3">3</span></td>
+<td><strong>height</strong> 入力</td>
+<td>+1 V で 10 %</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="4">4</span></td>
+<td><strong>level</strong> 入力</td>
+<td>+1 V で 10 %</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="5">5</span></td>
+<td><strong>birds</strong> 入力</td>
+<td>+1 V で 25 羽</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="6">6</span></td>
+<td><strong>speed</strong> 入力</td>
+<td>+1 V でつまみの 10 %</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="7">7</span></td>
+<td><strong>in L / in R</strong></td>
+<td>オーディオ入力。片方だけでも、左右両方に入る</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="8">8</span></td>
+<td><strong>reset</strong> 入力</td>
+<td><abbr title="何かを始める合図になる、ごく短いオン信号">トリガー</abbr> で群れを空いっぱいに散らし、<strong>hold</strong> で残した音を消す</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="9">9</span></td>
+<td><strong>hold</strong> 入力</td>
+<td><abbr title="鍵盤を押している間だけオンになる信号">ゲート</abbr> 信号が来ている間、<strong>hold</strong> ボタンを点けたのと同じになる</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="10">10</span></td>
+<td><strong>out L / out R</strong></td>
+<td>オーディオ出力</td>
+</tr>
+</tbody>
+</table>
+<p><span class="k n" data-k="1">1</span>〜<span class="k n" data-k="6">6</span> の <abbr title="つまみを自動で動かすための信号（コントロール電圧）">CV</abbr> は、つまみの値に足されます。マイナスの電圧では下がります。</p>
+<h2 id="_10">右クリックメニュー<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>働き</th>
+<th>初期値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Built-in sound</strong></td>
+<td>中に入っている音。<strong>White noise</strong> は明るい「シャー」、<strong>Pink noise</strong> は落ち着いた「サー」、<strong>None</strong> は無音</td>
+<td>Pink noise</td>
+</tr>
+<tr>
+<td><strong>Stereo</strong></td>
+<td>左右の広がり。<strong>Flight</strong> は鳥が飛ぶ向きへ音が寄る。<strong>Echo</strong> は右が少し遅れて追いかける。<strong>Mono</strong> は左右同じ音</td>
+<td>Flight</td>
+</tr>
+<tr>
+<td><strong>Scatter the flock now</strong></td>
+<td>群れを空いっぱいに散らす。<strong>reset</strong> 端子と同じ</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Fine tuning</strong></td>
+<td>鳥 1 羽ずつのふるまいを決める 12 本のスライダー。触らなくてよい。<strong>Reset fine tuning</strong> で元に戻る</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Engine</strong></td>
+<td>音の作り方。<strong>Classic</strong> は音が小さく、このページの説明と違う動きをする。<strong>Flock</strong> のままで使う</td>
+<td>Flock</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_11">困ったとき<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>where や金の輪を動かしても、音が変わらない</strong> — <strong>speed</strong> <span class="k" data-k="G">G</span> が左いっぱいだと、鳥は動きません。少し右へ回してください。</li>
+<li><strong>in L に入れた音が聞こえない</strong> — その音の高さに鳥がいません。<strong>flock</strong> を右へ回すか、輪を左右に動かして探します。</li>
+<li><strong>hold を点けたら、鳥の動きに関係なく、同じ雑音が鳴り続ける</strong> — 通った所の音が全部残っています。<strong>hold</strong> を消すか、<strong>reset</strong> <span class="k n" data-k="8">8</span> を使うと、やり直せます。<strong>reset</strong> のあとは、鳥が集まってから残り始めます。約 2 秒後、<strong>speed</strong> を下げていると最長で約 8 秒後です。</li>
+<li><strong>片側だけつなぐと、音が大きくなったり小さくなったりする</strong> — 初期値の <strong>Flight</strong> は、鳥の向きで左右の音量が変わります。右クリックの <strong>Stereo</strong> で <strong>Mono</strong> を選んでください。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../hive/" class="md-footer__link md-footer__link--prev" aria-label="前: Hive">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                Hive
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../seq8/" class="md-footer__link md-footer__link--next" aria-label="次: Seq8">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                Seq8
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "navigation.footer", "search.highlight", "toc.follow", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/manual.js"></script>
+      
+    
+  </body>
+</html>

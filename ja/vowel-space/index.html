@@ -1,0 +1,2076 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ambivalent Instruments（VCV Rack 用モジュール）のユーザーマニュアル">
+      
+      
+      
+        <link rel="canonical" href="https://tsugumasa320.github.io/Ambivalent-Instruments-Manual/ja/vowel-space/">
+      
+      
+        <link rel="prev" href="../feedback-eq8/">
+      
+      
+        <link rel="next" href="../shuttr/">
+      
+      
+        
+          <link rel="alternate" href="../../vowel-space/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="ja">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Vowel Space - Ambivalent Instruments</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/manual.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../" title="Ambivalent Instruments" class="md-header__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ambivalent Instruments
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Vowel Space
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="言語切り替え">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../vowel-space/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Ambivalent Instruments" class="md-nav__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ambivalent Instruments
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ホーム
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめに
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ディレイ・空間
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ディレイ・空間
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grainer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grainer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay-expander/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay Expander
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group-delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GroupDelay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../autopan-tremolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoPanTremolo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial360/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../refractor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refractor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ・フィルター・ダイナミクス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EQ・フィルター・ダイナミクス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback-eq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vowel Space
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vowel Space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        まず鳴らす
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        地図の読み方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        なぜ母音に聞こえるか
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ring: オペラ歌手の響き
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        つまみ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定例
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定例">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        オペラ歌手
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ささやき声
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        しゃべるドラム
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自動でしゃべらせる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        端子
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        右クリックメニュー
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        困ったとき
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shuttr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shuttr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    歪み
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    歪み
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lowsn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lowsn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheby/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheby
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codec-decay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codec Decay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    音源
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    音源
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xfmn01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XFMN01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noise-err/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NØ!SE//ERR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crackl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crackl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gurgling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gurgling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forbidden-boids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forbidden Boids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    シーケンサー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    シーケンサー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seq8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    更新履歴
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        まず鳴らす
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        地図の読み方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        なぜ母音に聞こえるか
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ring: オペラ歌手の響き
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        つまみ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定例
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定例">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        オペラ歌手
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ささやき声
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        しゃべるドラム
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自動でしゃべらせる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        端子
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        右クリックメニュー
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        困ったとき
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="vowel-space">Vowel Space<a class="headerlink" href="#vowel-space" title="Permanent link">&para;</a></h1>
+<p class="lead">シンセやドラムの音が、人が「アー」「イー」と言っているように聞こえるエフェクトです。画面の金の玉を動かすと、口の形が変わるように母音が移っていきます。</p>
+<div class="hero">
+<div class="panelw"><svg class="panel" style="--w:311px" viewBox="-36.0 -4 192.0 388" role="img" aria-label="Vowel Space のパネル図"><image href="../../assets/shots/vowel-space-default.webp?v=60d368af" x="0.0" y="0.0" width="120.0" height="380"/><g class="mk" data-k="A"><path class="ld" d="M-16.0 96.3H-6.0L5.9 96.3"/><circle class="dt" cx="5.9" cy="96.3" r="2.1"/><rect class="hl" x="3.9" y="37.6" width="112.2" height="117.4" rx="56.1"/><circle class="bg" cx="-25.0" cy="96.3" r="9.2"/><text x="-25.0" y="100.2">A</text></g><g class="mk" data-k="C"><path class="ld" d="M-16.0 171.7H-6.0L40.5 181.3"/><circle class="dt" cx="40.5" cy="181.3" r="2.1"/><rect class="hl" x="38.5" y="165.1" width="17.5" height="32.3" rx="8.7"/><circle class="bg" cx="-25.0" cy="171.7" r="9.2"/><text x="-25.0" y="175.6">C</text></g><g class="mk" data-k="B"><path class="ld" d="M-16.0 192.7H-6.0L5.9 183.1"/><circle class="dt" cx="5.9" cy="183.1" r="2.1"/><rect class="hl" x="3.9" y="166.9" width="32.3" height="32.3" rx="16.2"/><circle class="bg" cx="-25.0" cy="192.7" r="9.2"/><text x="-25.0" y="196.6">B</text></g><g class="mk" data-k="E"><path class="ld" d="M-16.0 233.3H-6.0L19.7 233.3"/><circle class="dt" cx="19.7" cy="233.3" r="2.1"/><rect class="hl" x="17.7" y="219.9" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="-25.0" cy="233.3" r="9.2"/><text x="-25.0" y="237.2">E</text></g><g class="mk" data-k="D"><path class="ld" d="M136.0 183.1H126.0L114.1 183.1"/><circle class="dt" cx="114.1" cy="183.1" r="2.1"/><rect class="hl" x="83.7" y="166.9" width="32.3" height="32.3" rx="16.2"/><circle class="bg" cx="145.0" cy="183.1" r="9.2"/><text x="145.0" y="187.0">D</text></g><g class="mk" data-k="F"><path class="ld" d="M136.0 222.8H126.0L71.3 233.3"/><circle class="dt" cx="71.3" cy="233.3" r="2.1"/><rect class="hl" x="46.7" y="219.9" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="145.0" cy="222.8" r="9.2"/><text x="145.0" y="226.7">F</text></g><g class="mk" data-k="G"><path class="ld" d="M136.0 243.8H126.0L100.3 233.3"/><circle class="dt" cx="100.3" cy="233.3" r="2.1"/><rect class="hl" x="75.6" y="219.9" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="145.0" cy="243.8" r="9.2"/><text x="145.0" y="247.7">G</text></g><g class="mk jk" data-k="1"><circle class="hl" cx="16.5" cy="277.0" r="13.5"/><circle class="bg" cx="16.5" cy="277.0" r="7.4"/><text x="16.5" y="280.4">1</text></g><g class="mk jk" data-k="2"><circle class="hl" cx="45.5" cy="277.0" r="13.5"/><circle class="bg" cx="45.5" cy="277.0" r="7.4"/><text x="45.5" y="280.4">2</text></g><g class="mk jk" data-k="3"><circle class="hl" cx="74.5" cy="277.0" r="13.5"/><circle class="bg" cx="74.5" cy="277.0" r="7.4"/><text x="74.5" y="280.4">3</text></g><g class="mk jk" data-k="4"><circle class="hl" cx="103.5" cy="277.0" r="13.5"/><circle class="bg" cx="103.5" cy="277.0" r="7.4"/><text x="103.5" y="280.4">4</text></g><g class="mk jk" data-k="5"><circle class="hl" cx="16.5" cy="317.1" r="13.5"/><circle class="bg" cx="16.5" cy="317.1" r="7.4"/><text x="16.5" y="320.5">5</text></g><g class="mk jk" data-k="5"><circle class="hl" cx="45.5" cy="317.1" r="13.5"/><circle class="bg" cx="45.5" cy="317.1" r="7.4"/><text x="45.5" y="320.5">5</text></g><g class="mk jk" data-k="6"><circle class="hl" cx="74.5" cy="317.1" r="13.5"/><circle class="bg" cx="74.5" cy="317.1" r="7.4"/><text x="74.5" y="320.5">6</text></g><g class="mk jk" data-k="6"><circle class="hl" cx="103.5" cy="317.1" r="13.5"/><circle class="bg" cx="103.5" cy="317.1" r="7.4"/><text x="103.5" y="320.5">6</text></g></svg></div>
+<div class="side">
+<div class="facts">
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>種類</td>
+<td>ステレオエフェクト（フィルター）</td>
+</tr>
+<tr>
+<td>幅</td>
+<td>8 <abbr title="モジュールの幅の単位。1 HP = 5.08 mm">HP</abbr></td>
+</tr>
+<tr>
+<td>声の種類</td>
+<td>man（男性）／ woman（女性）／ child（子供）</td>
+</tr>
+<tr>
+<td>向いている音</td>
+<td>ノコギリ波、ドラム、ノイズなど、明るい音</td>
+</tr>
+<tr>
+<td><abbr title="和音の各音など、最大 16 個の信号を 1 本のケーブルで送ること">ポリフォニー</abbr></td>
+<td>最大 16 チャンネル。声ごとに別の母音にできる</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="_1">まず鳴らす<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li>シンセの <strong>ノコギリ波</strong>（SAW）を <strong>in L</strong> <span class="k n" data-k="5">5</span> に入れ、<strong>out L / out R</strong> <span class="k n" data-k="6">6</span> を音声出力へつなぎます。低めの音程がよく分かります。音源がまだなければ、<a href="../guide/">はじめに</a> で使った <strong>Gurgling</strong> でも、母音による音色の違いは聞けます。</li>
+<li>初期値のままで、「アー」という声のように聞こえます。</li>
+<li>画面 <span class="k" data-k="A">A</span> の金の玉を、左上の <strong>i</strong> までドラッグします。<strong>「アー」が「イー」に変われば成功です。</strong></li>
+<li>そのまま <strong>i → e → a → o → u</strong> となぞると、口を動かしてしゃべっているように聞こえます。</li>
+<li><strong>voice</strong> <span class="k" data-k="C">C</span> を切り替えると、声の持ち主が男性、女性、子供に変わります。</li>
+</ol>
+</div>
+</div>
+<figure class="patch"><svg style="--w:511px" viewBox="0 -4 456.0 400" role="img" aria-label="接続図"><rect class="ext" x="4.0" y="164.0" width="104.0" height="52" rx="8"/><text class="extt" x="56.0" y="183.0">シンセ</text><image href="../../assets/shots/vowel-space-default.webp?v=60d368af" x="168.0" y="0.0" width="120.0" height="380"/><rect class="ext" x="348.0" y="153.0" width="104.0" height="74" rx="8"/><text class="extt" x="400.0" y="172.0">音声出力</text><path class="cab0" d="M94.0 202.0C121.2 243.4 157.4 358.6 184.5 317.1"/><path class="cab" stroke="#e0a34a" d="M94.0 202.0C121.2 243.4 157.4 358.6 184.5 317.1"/><path class="cab0" d="M242.5 317.1C278.3 362.9 326.1 236.8 362.0 191.0"/><path class="cab" stroke="#e0a34a" d="M242.5 317.1C278.3 362.9 326.1 236.8 362.0 191.0"/><path class="cab0" d="M271.5 317.1C298.6 357.2 334.8 253.1 362.0 213.0"/><path class="cab" stroke="#e0a34a" d="M271.5 317.1C298.6 357.2 334.8 253.1 362.0 213.0"/><circle cx="94.0" cy="202.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="83.0" y="206.0" text-anchor="end">SAW</text><circle cx="184.5" cy="317.1" r="6" fill="#e0a34a" class="plug"/><circle cx="242.5" cy="317.1" r="6" fill="#e0a34a" class="plug"/><circle cx="362.0" cy="191.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="195.0" text-anchor="start">L</text><circle cx="271.5" cy="317.1" r="6" fill="#e0a34a" class="plug"/><circle cx="362.0" cy="213.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="217.0" text-anchor="start">R</text></svg><figcaption><span><i style="background:#e0a34a"></i>オーディオ</span></figcaption></figure>
+
+<p class="cap">ステレオの音は、<strong>in L</strong> と <strong>in R</strong> の両方につなぎます。</p>
+<h2 id="_2">地図の読み方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<div class="figw" style="--w:440px"><svg class="fig" style="min-width:0;max-width:550px" viewBox="0 0 440 334" role="img" aria-label="地図の読み方" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="424" height="296" rx="8" fill="#0d0d0e"/><path d="M110.0 62.0L216.2 72.3L322.3 82.1L312.4 178.6L330.0 204.7L272.8 252.0L222.9 242.6L172.8 232.7L158.0 190.8L130.2 170.3Z" fill="#1b1b1d" stroke="#ebebeb" stroke-width="2.5"/><circle cx="110.0" cy="62.0" r="4.5" fill="#ebebeb"/><text x="100.0" y="67.0" text-anchor="end" style="font-size:15px;font-weight:700;fill:#ebebeb">i（イ）</text><circle cx="130.2" cy="170.3" r="4.5" fill="#ebebeb"/><text x="120.2" y="175.3" text-anchor="end" style="font-size:15px;font-weight:700;fill:#ebebeb">e（エ）</text><circle cx="222.9" cy="242.6" r="4.5" fill="#ebebeb"/><text x="222.9" y="268.6" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#ebebeb">a（ア）</text><circle cx="312.4" cy="178.6" r="4.5" fill="#ebebeb"/><text x="324.4" y="183.6" text-anchor="start" style="font-size:15px;font-weight:700;fill:#ebebeb">o（オ）</text><circle cx="322.3" cy="82.1" r="4.5" fill="#ebebeb"/><text x="334.3" y="87.1" text-anchor="start" style="font-size:15px;font-weight:700;fill:#ebebeb">u（ウ）</text><circle cx="202.8" cy="179.7" r="16" fill="#ffc54a" opacity=".22"/><circle cx="202.8" cy="179.7" r="9" fill="#ffc54a"/><text x="202.8" y="215.7" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#ffc54a">ドラッグ</text><text x="220.0" y="34.0" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#a0a0a4">口を閉じ気味</text><text x="220.0" y="294.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#a0a0a4">口を大きく開く</text><text x="220.0" y="322.0" class="t" text-anchor="middle" >左: 舌が前　右: 舌が後ろで、唇を丸める</text></svg></div>
+
+<p class="cap">男性の声の地図。<strong>voice</strong> を切り替えると、形が少し変わります。</p>
+<p>上へ行くほど口を閉じ、下へ行くほど大きく開きます。左は舌が前、右は舌が後ろです。母音と母音の間に置くと、その中間の声になります。</p>
+<ul>
+<li>地図の外まで引くと、玉は縁に沿って動きます。</li>
+<li><strong>Cmd</strong>（Windows と Linux では <strong>Ctrl</strong>）を押しながらドラッグすると、ゆっくり動かせます。</li>
+<li>ダブルクリックで <strong>a</strong> に戻ります。</li>
+<li>通った跡は、数秒のあいだ残ります。</li>
+</ul>
+<h2 id="_3">なぜ母音に聞こえるか<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<div class="figw" style="--w:440px"><svg class="fig" style="min-width:0;max-width:550px" viewBox="0 0 440 372" role="img" aria-label="母音ごとに強まる高さ" xmlns="http://www.w3.org/2000/svg"><text x="6.0" y="19.0" class="t b" text-anchor="start" >i（イ）</text><rect x="6.0" y="26.0" width="428.0" height="74.0" rx="4" class="pl"/><path d="M6.1 50.6L7.8 50.4L9.4 50.2L11.1 50.0L12.8 49.7L14.5 49.5L16.2 49.3L17.9 49.0L19.6 48.8L21.3 48.6L23.0 48.3L24.7 48.1L26.4 47.8L28.0 47.6L29.7 47.3L31.4 47.1L33.1 46.8L34.8 46.5L36.5 46.3L38.2 46.0L39.9 45.7L41.6 45.4L43.3 45.1L45.0 44.8L46.6 44.5L48.3 44.2L50.0 43.9L51.7 43.6L53.4 43.3L55.1 42.9L56.8 42.6L58.5 42.2L60.2 41.9L61.9 41.5L63.6 41.1L65.2 40.7L66.9 40.3L68.6 39.9L70.3 39.4L72.0 39.0L73.7 38.5L75.4 38.1L77.1 37.6L78.8 37.1L80.5 36.5L82.2 36.0L83.8 35.5L85.5 34.9L87.2 34.3L88.9 33.7L90.6 33.2L92.3 32.6L94.0 32.1L95.7 31.6L97.4 31.2L99.1 30.8L100.8 30.6L102.4 30.5L104.1 30.5L105.8 30.7L107.5 30.9L109.2 31.3L110.9 31.7L112.6 32.3L114.3 32.8L116.0 33.4L117.7 33.9L119.4 34.5L121.0 35.1L122.7 35.6L124.4 36.2L126.1 36.7L127.8 37.2L129.5 37.7L131.2 38.2L132.9 38.7L134.6 39.1L136.3 39.6L138.0 40.0L139.6 40.4L141.3 40.8L143.0 41.2L144.7 41.6L146.4 42.0L148.1 42.3L149.8 42.7L151.5 43.0L153.2 43.4L154.9 43.7L156.6 44.0L158.2 44.3L159.9 44.6L161.6 44.9L163.3 45.2L165.0 45.5L166.7 45.8L168.4 46.1L170.1 46.4L171.8 46.6L173.5 46.9L175.2 47.2L176.8 47.4L178.5 47.7L180.2 47.9L181.9 48.2L183.6 48.4L185.3 48.7L187.0 48.9L188.7 49.1L190.4 49.4L192.1 49.6L193.8 49.8L195.4 50.1L197.1 50.3L198.8 50.5L200.5 50.7L202.2 50.9L203.9 51.2L205.6 51.4L207.3 51.6L209.0 51.8L210.7 52.0L212.4 52.2L214.1 52.4L215.7 52.6L217.4 52.8L219.1 53.0L220.8 53.2L222.5 53.4L224.2 53.6L225.9 53.8L227.6 54.0L229.3 54.2L231.0 54.4L232.7 54.6L234.3 54.8L236.0 55.0L237.7 55.2L239.4 55.4L241.1 55.6L242.8 55.8L244.5 56.0L246.2 56.2L247.9 56.3L249.6 56.5L251.3 56.7L252.9 56.9L254.6 57.1L256.3 57.3L258.0 57.4L259.7 57.6L261.4 57.8L263.1 58.0L264.8 58.2L266.5 58.3L268.2 58.5L269.9 58.7L271.5 58.9L273.2 59.0L274.9 59.2L276.6 59.4L278.3 59.5L280.0 59.7L281.7 59.8L283.4 60.0L285.1 60.1L286.8 60.3L288.5 60.4L290.1 60.5L291.8 60.6L293.5 60.7L295.2 60.7L296.9 60.7L298.6 60.7L300.3 60.6L302.0 60.4L303.7 60.1L305.4 59.5L307.1 58.6L308.7 57.1L310.4 55.1L312.1 55.8L313.8 62.4L315.5 70.3L317.2 78.6L318.9 88.3L320.6 100.0L322.3 97.1L324.0 90.1L325.7 83.4L327.3 77.6L329.0 72.4L330.7 67.5L332.4 62.6L334.1 57.3L335.8 51.4L337.5 47.1L339.2 48.6L340.9 51.0L342.6 52.4L344.3 52.8L345.9 52.6L347.6 54.1L349.3 60.8L351.0 69.3L352.7 75.7L354.4 77.0L356.1 76.6L357.8 76.5L359.5 75.3L361.2 70.7L362.9 67.2L364.5 67.3L366.2 68.4L367.9 69.4L369.6 70.3L371.3 71.2L373.0 72.1L374.7 73.0L376.4 73.9L378.1 74.7L379.8 75.3L381.5 75.8L383.1 76.0L384.8 75.9L386.5 75.7L388.2 75.4L389.9 75.0L391.6 74.7L393.3 74.4L395.0 74.1L396.7 73.9L398.4 73.8L400.1 73.7L401.7 73.6L403.4 73.6L405.1 73.6L406.8 73.6L408.5 73.7L410.2 73.7L411.9 73.7L413.6 73.8L415.3 74.2L417.0 74.6L418.7 74.7L420.3 74.8L422.0 74.9L423.7 75.0L425.4 75.2L427.1 75.3L428.8 75.5L430.5 75.7L432.2 75.9L433.9 76.1" class="s1"/><text x="6.0" y="129.0" class="t b" text-anchor="start" >a（ア）</text><rect x="6.0" y="136.0" width="428.0" height="74.0" rx="4" class="pl"/><path d="M6.1 181.0L7.8 180.8L9.4 180.7L11.1 180.5L12.8 180.3L14.5 180.1L16.2 179.9L17.9 179.8L19.6 179.6L21.3 179.4L23.0 179.2L24.7 179.1L26.4 178.9L28.0 178.7L29.7 178.5L31.4 178.3L33.1 178.1L34.8 178.0L36.5 177.8L38.2 177.6L39.9 177.4L41.6 177.2L43.3 177.0L45.0 176.9L46.6 176.7L48.3 176.5L50.0 176.3L51.7 176.1L53.4 175.9L55.1 175.7L56.8 175.5L58.5 175.4L60.2 175.2L61.9 175.0L63.6 174.8L65.2 174.6L66.9 174.4L68.6 174.2L70.3 174.0L72.0 173.8L73.7 173.6L75.4 173.4L77.1 173.2L78.8 173.0L80.5 172.8L82.2 172.6L83.8 172.4L85.5 172.2L87.2 171.9L88.9 171.7L90.6 171.5L92.3 171.3L94.0 171.1L95.7 170.9L97.4 170.6L99.1 170.4L100.8 170.2L102.4 170.0L104.1 169.7L105.8 169.5L107.5 169.3L109.2 169.0L110.9 168.8L112.6 168.5L114.3 168.3L116.0 168.0L117.7 167.8L119.4 167.5L121.0 167.2L122.7 167.0L124.4 166.7L126.1 166.4L127.8 166.1L129.5 165.9L131.2 165.6L132.9 165.3L134.6 165.0L136.3 164.6L138.0 164.3L139.6 164.0L141.3 163.7L143.0 163.3L144.7 163.0L146.4 162.6L148.1 162.2L149.8 161.8L151.5 161.4L153.2 161.0L154.9 160.6L156.6 160.2L158.2 159.7L159.9 159.2L161.6 158.7L163.3 158.2L165.0 157.7L166.7 157.1L168.4 156.5L170.1 155.9L171.8 155.2L173.5 154.5L175.2 153.7L176.8 152.9L178.5 152.0L180.2 151.1L181.9 150.0L183.6 148.9L185.3 147.7L187.0 146.4L188.7 144.9L190.4 143.4L192.1 142.0L193.8 140.9L195.4 140.5L197.1 140.9L198.8 142.0L200.5 143.4L202.2 144.8L203.9 146.1L205.6 147.4L207.3 148.5L209.0 149.5L210.7 150.5L212.4 151.3L214.1 152.1L215.7 152.8L217.4 153.5L219.1 154.1L220.8 154.6L222.5 155.2L224.2 155.6L225.9 156.1L227.6 156.4L229.3 156.8L231.0 157.1L232.7 157.4L234.3 157.7L236.0 157.9L237.7 158.0L239.4 158.2L241.1 158.3L242.8 158.3L244.5 158.2L246.2 158.1L247.9 157.9L249.6 157.6L251.3 157.2L252.9 156.6L254.6 155.7L256.3 154.6L258.0 153.3L259.7 151.9L261.4 151.6L263.1 153.8L264.8 157.6L266.5 161.5L268.2 165.3L269.9 168.9L271.5 172.4L273.2 176.0L274.9 179.8L276.6 183.9L278.3 188.2L280.0 191.5L281.7 191.9L283.4 190.4L285.1 188.8L286.8 187.5L288.5 186.7L290.1 186.1L291.8 185.8L293.5 185.7L295.2 185.7L296.9 186.0L298.6 186.4L300.3 187.0L302.0 188.0L303.7 189.2L305.4 191.0L307.1 193.2L308.7 194.9L310.4 192.8L312.1 188.0L313.8 183.1L315.5 178.4L317.2 173.8L318.9 168.8L320.6 163.8L322.3 161.5L324.0 163.3L325.7 165.7L327.3 167.7L329.0 169.1L330.7 170.2L332.4 171.0L334.1 171.6L335.8 172.0L337.5 172.3L339.2 172.3L340.9 172.0L342.6 171.4L344.3 170.7L345.9 172.9L347.6 180.1L349.3 186.9L351.0 188.5L352.7 188.0L354.4 187.9L356.1 188.0L357.8 187.0L359.5 182.8L361.2 180.0L362.9 180.2L364.5 181.2L366.2 182.1L367.9 183.0L369.6 183.8L371.3 184.6L373.0 185.4L374.7 186.3L376.4 187.1L378.1 187.9L379.8 188.5L381.5 189.0L383.1 189.1L384.8 189.1L386.5 188.9L388.2 188.5L389.9 188.1L391.6 187.8L393.3 187.5L395.0 187.2L396.7 187.0L398.4 186.9L400.1 186.8L401.7 186.7L403.4 186.7L405.1 186.7L406.8 186.7L408.5 186.7L410.2 186.8L411.9 186.8L413.6 186.9L415.3 187.2L417.0 187.6L418.7 187.7L420.3 187.8L422.0 187.9L423.7 188.1L425.4 188.2L427.1 188.4L428.8 188.6L430.5 188.7L432.2 188.9L433.9 189.1" class="s1"/><text x="6.0" y="239.0" class="t b" text-anchor="start" >u（ウ）</text><rect x="6.0" y="246.0" width="428.0" height="74.0" rx="4" class="pl"/><line x1="73.7" y1="246.0" x2="73.7" y2="320.0" class="gr"/><text x="73.7" y="335.0" class="t sm" text-anchor="middle" >200</text><line x1="163.2" y1="246.0" x2="163.2" y2="320.0" class="gr"/><text x="163.2" y="335.0" class="t sm" text-anchor="middle" >500</text><line x1="230.9" y1="246.0" x2="230.9" y2="320.0" class="gr"/><text x="230.9" y="335.0" class="t sm" text-anchor="middle" >1k</text><line x1="298.6" y1="246.0" x2="298.6" y2="320.0" class="gr"/><text x="298.6" y="335.0" class="t sm" text-anchor="middle" >2k</text><line x1="388.1" y1="246.0" x2="388.1" y2="320.0" class="gr"/><text x="388.1" y="335.0" class="t sm" text-anchor="middle" >5k</text><path d="M6.1 273.1L7.8 272.8L9.4 272.6L11.1 272.4L12.8 272.2L14.5 272.0L16.2 271.8L17.9 271.5L19.6 271.3L21.3 271.1L23.0 270.9L24.7 270.6L26.4 270.4L28.0 270.2L29.7 269.9L31.4 269.7L33.1 269.5L34.8 269.2L36.5 269.0L38.2 268.7L39.9 268.4L41.6 268.2L43.3 267.9L45.0 267.7L46.6 267.4L48.3 267.1L50.0 266.8L51.7 266.5L53.4 266.2L55.1 265.9L56.8 265.6L58.5 265.3L60.2 265.0L61.9 264.7L63.6 264.3L65.2 264.0L66.9 263.6L68.6 263.3L70.3 262.9L72.0 262.5L73.7 262.1L75.4 261.7L77.1 261.3L78.8 260.9L80.5 260.4L82.2 260.0L83.8 259.5L85.5 259.0L87.2 258.5L88.9 257.9L90.6 257.4L92.3 256.8L94.0 256.2L95.7 255.6L97.4 255.0L99.1 254.4L100.8 253.7L102.4 253.1L104.1 252.5L105.8 251.9L107.5 251.4L109.2 250.9L110.9 250.6L112.6 250.5L114.3 250.5L116.0 250.7L117.7 251.0L119.4 251.4L121.0 251.9L122.7 252.5L124.4 253.1L126.1 253.7L127.8 254.4L129.5 255.0L131.2 255.6L132.9 256.2L134.6 256.8L136.3 257.3L138.0 257.9L139.6 258.4L141.3 258.9L143.0 259.3L144.7 259.8L146.4 260.3L148.1 260.7L149.8 261.1L151.5 261.5L153.2 261.9L154.9 262.3L156.6 262.6L158.2 263.0L159.9 263.3L161.6 263.6L163.3 263.9L165.0 264.3L166.7 264.6L168.4 264.8L170.1 265.1L171.8 265.4L173.5 265.7L175.2 265.9L176.8 266.2L178.5 266.4L180.2 266.6L181.9 266.8L183.6 267.0L185.3 267.2L187.0 267.4L188.7 267.6L190.4 267.8L192.1 267.9L193.8 268.1L195.4 268.2L197.1 268.3L198.8 268.4L200.5 268.4L202.2 268.5L203.9 268.4L205.6 268.4L207.3 268.3L209.0 268.2L210.7 268.0L212.4 267.8L214.1 267.8L215.7 268.3L217.4 269.7L219.1 272.2L220.8 275.3L222.5 277.8L224.2 279.3L225.9 279.8L227.6 279.7L229.3 279.5L231.0 279.2L232.7 279.0L234.3 278.9L236.0 278.7L237.7 278.7L239.4 278.7L241.1 278.7L242.8 278.7L244.5 278.8L246.2 278.8L247.9 278.9L249.6 279.0L251.3 279.1L252.9 279.2L254.6 279.3L256.3 279.5L258.0 279.6L259.7 279.7L261.4 279.9L263.1 280.0L264.8 280.2L266.5 280.3L268.2 280.5L269.9 280.6L271.5 280.8L273.2 280.9L274.9 281.1L276.6 281.3L278.3 281.4L280.0 281.6L281.7 281.8L283.4 281.9L285.1 282.1L286.8 282.3L288.5 282.5L290.1 282.7L291.8 282.9L293.5 283.0L295.2 283.2L296.9 283.4L298.6 283.6L300.3 283.9L302.0 284.1L303.7 284.3L305.4 284.6L307.1 284.9L308.7 285.2L310.4 285.5L312.1 286.0L313.8 286.3L315.5 285.5L317.2 283.9L318.9 283.9L320.6 284.3L322.3 284.7L324.0 285.1L325.7 285.4L327.3 285.7L329.0 285.9L330.7 286.1L332.4 286.4L334.1 286.6L335.8 286.8L337.5 287.0L339.2 287.2L340.9 287.3L342.6 287.5L344.3 287.9L345.9 288.9L347.6 289.4L349.3 289.6L351.0 289.8L352.7 290.0L354.4 290.3L356.1 290.6L357.8 290.9L359.5 291.0L361.2 291.1L362.9 291.5L364.5 292.0L366.2 292.5L367.9 293.1L369.6 293.7L371.3 294.4L373.0 295.1L374.7 295.8L376.4 296.6L378.1 297.3L379.8 297.9L381.5 298.2L383.1 298.4L384.8 298.3L386.5 298.0L388.2 297.7L389.9 297.3L391.6 296.9L393.3 296.6L395.0 296.3L396.7 296.1L398.4 295.9L400.1 295.8L401.7 295.7L403.4 295.6L405.1 295.6L406.8 295.6L408.5 295.7L410.2 295.7L411.9 295.7L413.6 295.8L415.3 296.2L417.0 296.6L418.7 296.6L420.3 296.7L422.0 296.8L423.7 297.0L425.4 297.1L427.1 297.3L428.8 297.4L430.5 297.6L432.2 297.8L433.9 297.9" class="s1"/><text x="220.0" y="354.0" class="t" text-anchor="middle" >音の高さ（Hz）</text></svg></div>
+
+<p class="cap">同じ音を、玉を i、a、u に置いて通したときの、音の強まり方。測定。</p>
+<p>人の声は、のどの音が口の中で響いて母音になります。口の形が変わると、強く響く高さも変わります。Vowel Space は、その山を人の声の実測値に合わせて作ります。</p>
+<p>もとの音に含まれない高さは、強められません。丸い音（サイン波など）では母音に聞こえないので、明るい音を入れてください。</p>
+<h2 id="ring">ring: オペラ歌手の響き<a class="headerlink" href="#ring" title="Permanent link">&para;</a></h2>
+<div class="figw" style="--w:440px"><svg class="fig" style="min-width:0;max-width:550px" viewBox="0 0 440 250" role="img" aria-label="母音 a での ring 0 % と 100 % の違い" xmlns="http://www.w3.org/2000/svg"><rect x="48.0" y="34.0" width="380.0" height="160.0" rx="4" class="pl"/><line x1="108.1" y1="34.0" x2="108.1" y2="194.0" class="gr"/><text x="108.1" y="209.0" class="t sm" text-anchor="middle" >200</text><line x1="187.6" y1="34.0" x2="187.6" y2="194.0" class="gr"/><text x="187.6" y="209.0" class="t sm" text-anchor="middle" >500</text><line x1="247.7" y1="34.0" x2="247.7" y2="194.0" class="gr"/><text x="247.7" y="209.0" class="t sm" text-anchor="middle" >1k</text><line x1="307.8" y1="34.0" x2="307.8" y2="194.0" class="gr"/><text x="307.8" y="209.0" class="t sm" text-anchor="middle" >2k</text><line x1="387.2" y1="34.0" x2="387.2" y2="194.0" class="gr"/><text x="387.2" y="209.0" class="t sm" text-anchor="middle" >5k</text><text x="42.0" y="48.0" class="t sm" text-anchor="end" >大</text><text x="42.0" y="190.0" class="t sm" text-anchor="end" >小</text><path d="M48.1 131.3L49.6 131.0L51.1 130.6L52.6 130.2L54.1 129.8L55.6 129.4L57.1 129.0L58.6 128.7L60.1 128.3L61.6 127.9L63.1 127.5L64.6 127.1L66.1 126.7L67.6 126.3L69.1 125.9L70.6 125.5L72.1 125.1L73.6 124.8L75.1 124.4L76.6 124.0L78.1 123.6L79.6 123.2L81.1 122.8L82.6 122.4L84.1 122.0L85.6 121.6L87.1 121.2L88.6 120.8L90.1 120.3L91.6 119.9L93.1 119.5L94.6 119.1L96.1 118.7L97.6 118.3L99.1 117.9L100.6 117.4L102.1 117.0L103.6 116.6L105.1 116.2L106.6 115.7L108.1 115.3L109.6 114.9L111.1 114.4L112.6 114.0L114.1 113.5L115.6 113.1L117.1 112.6L118.6 112.2L120.1 111.7L121.6 111.3L123.1 110.8L124.6 110.3L126.1 109.9L127.6 109.4L129.1 108.9L130.6 108.4L132.1 107.9L133.6 107.4L135.1 106.9L136.6 106.4L138.1 105.9L139.6 105.4L141.1 104.9L142.6 104.3L144.1 103.8L145.6 103.3L147.1 102.7L148.6 102.1L150.1 101.6L151.6 101.0L153.1 100.4L154.6 99.8L156.2 99.2L157.7 98.6L159.2 97.9L160.7 97.3L162.2 96.6L163.7 95.9L165.2 95.2L166.7 94.5L168.2 93.8L169.7 93.1L171.2 92.3L172.7 91.5L174.2 90.7L175.7 89.9L177.2 89.0L178.7 88.1L180.2 87.2L181.7 86.2L183.2 85.3L184.7 84.2L186.2 83.1L187.7 82.0L189.2 80.8L190.7 79.6L192.2 78.3L193.7 76.9L195.2 75.5L196.7 73.9L198.2 72.3L199.7 70.5L201.2 68.6L202.7 66.6L204.2 64.4L205.7 61.9L207.2 59.3L208.7 56.4L210.2 53.3L211.7 50.0L213.2 47.0L214.7 44.6L216.2 43.7L217.7 44.6L219.2 46.9L220.7 49.9L222.2 53.0L223.7 55.9L225.2 58.6L226.7 61.0L228.2 63.3L229.7 65.3L231.2 67.1L232.7 68.8L234.2 70.4L235.7 71.8L237.2 73.1L238.7 74.3L240.2 75.4L241.7 76.4L243.2 77.3L244.7 78.2L246.2 78.9L247.7 79.6L249.2 80.3L250.7 80.8L252.2 81.2L253.7 81.6L255.2 81.9L256.7 82.0L258.2 82.1L259.7 82.0L261.2 81.8L262.7 81.3L264.2 80.6L265.7 79.7L267.2 78.3L268.7 76.5L270.3 74.1L271.8 71.1L273.3 68.0L274.8 67.4L276.3 72.2L277.8 80.2L279.3 88.6L280.8 96.6L282.3 104.2L283.8 111.7L285.3 119.2L286.8 127.0L288.3 135.4L289.8 144.5L291.3 153.6L292.8 158.7L294.3 157.2L295.8 153.6L297.3 150.6L298.8 148.5L300.3 147.3L301.8 146.7L303.3 146.8L304.8 147.4L306.3 148.7L307.8 150.8L309.3 153.9L310.8 158.0L312.3 162.0L313.8 160.0L315.3 150.8L316.8 140.3L318.3 130.2L319.8 120.4L321.3 110.2L322.8 99.5L324.3 91.4L325.8 92.3L327.3 97.4L328.8 102.0L330.3 105.5L331.8 108.2L333.3 110.4L334.8 112.2L336.3 113.6L337.8 114.8L339.3 115.8L340.8 116.6L342.3 117.1L343.8 117.5L345.3 117.5L346.8 117.2L348.3 116.2L349.8 115.3L351.3 119.5L352.8 133.4L354.3 140.4L355.8 140.0L357.3 139.2L358.8 139.1L360.3 139.6L361.8 140.5L363.3 141.3L364.8 138.6L366.3 133.7L367.8 133.8L369.3 135.6L370.8 137.5L372.3 139.4L373.8 141.2L375.3 143.1L376.8 144.9L378.3 146.5L379.8 147.9L381.3 148.9L382.8 149.3L384.4 149.1L385.9 148.6L387.4 147.9L388.9 147.1L390.4 146.3L391.9 145.6L393.4 145.0L394.9 144.6L396.4 144.3L397.9 144.0L399.4 143.9L400.9 143.8L402.4 143.8L403.9 143.9L405.4 144.0L406.9 144.1L408.4 144.2L409.9 144.3L411.4 145.1L412.9 145.8L414.4 146.0L415.9 146.2L417.4 146.5L418.9 146.8L420.4 147.1L421.9 147.5L423.4 147.9L424.9 148.2L426.4 148.6L427.9 149.0" class="s0"/><path d="M48.1 131.3L49.6 130.9L51.1 130.5L52.6 130.2L54.1 129.8L55.6 129.4L57.1 129.0L58.6 128.6L60.1 128.2L61.6 127.8L63.1 127.5L64.6 127.1L66.1 126.7L67.6 126.3L69.1 125.9L70.6 125.5L72.1 125.1L73.6 124.7L75.1 124.3L76.6 123.9L78.1 123.5L79.6 123.1L81.1 122.7L82.6 122.3L84.1 121.9L85.6 121.5L87.1 121.1L88.6 120.7L90.1 120.3L91.6 119.9L93.1 119.5L94.6 119.1L96.1 118.7L97.6 118.2L99.1 117.8L100.6 117.4L102.1 117.0L103.6 116.6L105.1 116.1L106.6 115.7L108.1 115.3L109.6 114.8L111.1 114.4L112.6 114.0L114.1 113.5L115.6 113.1L117.1 112.6L118.6 112.2L120.1 111.7L121.6 111.2L123.1 110.8L124.6 110.3L126.1 109.8L127.6 109.4L129.1 108.9L130.6 108.4L132.1 107.9L133.6 107.4L135.1 106.9L136.6 106.4L138.1 105.9L139.6 105.4L141.1 104.9L142.6 104.3L144.1 103.8L145.6 103.2L147.1 102.7L148.6 102.1L150.1 101.5L151.6 101.0L153.1 100.4L154.6 99.8L156.2 99.2L157.7 98.5L159.2 97.9L160.7 97.3L162.2 96.6L163.7 95.9L165.2 95.2L166.7 94.5L168.2 93.8L169.7 93.0L171.2 92.3L172.7 91.5L174.2 90.7L175.7 89.9L177.2 89.0L178.7 88.1L180.2 87.2L181.7 86.2L183.2 85.2L184.7 84.2L186.2 83.1L187.7 82.0L189.2 80.8L190.7 79.6L192.2 78.3L193.7 76.9L195.2 75.5L196.7 73.9L198.2 72.3L199.7 70.5L201.2 68.6L202.7 66.6L204.2 64.3L205.7 61.9L207.2 59.3L208.7 56.4L210.2 53.3L211.7 50.0L213.2 47.0L214.7 44.6L216.2 43.7L217.7 44.6L219.2 46.9L220.7 49.9L222.2 53.0L223.7 55.9L225.2 58.6L226.7 61.0L228.2 63.3L229.7 65.3L231.2 67.1L232.7 68.8L234.2 70.4L235.7 71.8L237.2 73.1L238.7 74.3L240.2 75.4L241.7 76.4L243.2 77.3L244.7 78.2L246.2 78.9L247.7 79.6L249.2 80.2L250.7 80.7L252.2 81.2L253.7 81.5L255.2 81.8L256.7 81.9L258.2 82.0L259.7 81.9L261.2 81.6L262.7 81.1L264.2 80.4L265.7 79.4L267.2 78.0L268.7 76.1L270.3 73.6L271.8 70.5L273.3 67.4L274.8 66.7L276.3 71.3L277.8 79.1L279.3 87.3L280.8 95.0L282.3 102.3L283.8 109.2L285.3 116.1L286.8 123.0L288.3 130.3L289.8 138.0L291.3 146.4L292.8 155.7L294.3 164.6L295.8 168.7L297.3 166.8L298.8 163.6L300.3 161.4L301.8 160.3L303.3 160.3L304.8 161.3L306.3 163.5L307.8 167.1L309.3 171.9L310.8 175.5L312.3 171.0L313.8 161.3L315.3 152.1L316.8 144.0L318.3 136.7L319.8 129.9L321.3 123.2L322.8 116.5L324.3 109.4L325.8 101.6L327.3 92.6L328.8 82.4L330.3 74.5L331.8 76.1L333.3 81.5L334.8 85.4L336.3 87.4L337.8 87.7L339.3 86.4L340.8 85.3L342.3 90.7L343.8 102.5L345.3 114.0L346.8 121.9L348.3 122.7L349.8 116.7L351.3 110.8L352.8 110.9L354.3 114.1L355.8 117.4L357.3 120.1L358.8 122.3L360.3 124.1L361.8 125.8L363.3 127.3L364.8 128.8L366.3 130.2L367.8 131.7L369.3 133.2L370.8 134.8L372.3 136.4L373.8 138.1L375.3 139.9L376.8 141.7L378.3 143.4L379.8 144.8L381.3 145.8L382.8 146.2L384.4 146.2L385.9 145.7L387.4 145.0L388.9 144.2L390.4 143.5L391.9 142.8L393.4 142.3L394.9 141.9L396.4 141.6L397.9 141.4L399.4 141.3L400.9 141.3L402.4 141.3L403.9 141.4L405.4 141.5L406.9 141.6L408.4 141.7L409.9 141.9L411.4 142.6L412.9 143.4L414.4 143.6L415.9 143.8L417.4 144.1L418.9 144.4L420.4 144.8L421.9 145.2L423.4 145.5L424.9 145.9L426.4 146.3L427.9 146.7" class="s1"/><line x1="110.0" y1="16.0" x2="132.0" y2="16.0" class="s0"/><text x="138.0" y="20.0" class="t b" text-anchor="start" >ring 0 %</text><line x1="248.0" y1="16.0" x2="270.0" y2="16.0" class="s1"/><text x="276.0" y="20.0" class="t b" text-anchor="start" >ring 100 %</text><text x="238.0" y="236.0" class="t" text-anchor="middle" >音の高さ（Hz）</text></svg></div>
+
+<p class="cap">母音 a に置き、<strong>ring</strong> を左いっぱいと右いっぱいにしたとき。測定。</p>
+<p><strong>ring</strong> <span class="k" data-k="D">D</span> を右へ回すと、3000 Hz のあたりが強まります。オペラ歌手の声がオーケストラに埋もれないのと同じ響きで、声に張りが出ます。</p>
+<h2 id="_4">つまみ<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>名前</th>
+<th>働き</th>
+<th>範囲（初期値）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k" data-k="A">A</span></td>
+<td>画面</td>
+<td>金の玉をドラッグして、母音を選ぶ。玉は、いまの母音を示す</td>
+<td>地図の中（a）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="B">B</span></td>
+<td><strong>size</strong></td>
+<td>口の大きさ。左へ回すと大きな体の太い声、右へ回すと小さな体の細い声。音程は変わらない</td>
+<td>口の長さ 200〜50 %（100 %）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="C">C</span></td>
+<td><strong>voice</strong></td>
+<td>声の種類</td>
+<td>man／woman／child（man）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="D">D</span></td>
+<td><strong>ring</strong></td>
+<td>オペラ歌手のような張りのある響き。右へ回すほど強い</td>
+<td>0〜100 %（35 %）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="E">E</span></td>
+<td><strong>q</strong></td>
+<td>母音のはっきりさ。右へ回すほど鋭く、笛のように鳴る。左へ回すと、うっすら色が付く程度</td>
+<td>×0.25〜×4（×1）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="F">F</span></td>
+<td><strong>spread</strong></td>
+<td>左右の広がり。<strong>out R</strong> をつないだときだけ効く</td>
+<td>0〜100 %（30 %）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="G">G</span></td>
+<td><strong>mix</strong></td>
+<td>もとの音との混ぜ具合。左いっぱいで、もとの音だけになる</td>
+<td>0〜100 %（100 %）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">設定例<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>金の丸が、初期値から動かすつまみです。書いていないつまみは初期値のままにします。札に <strong>point</strong> とあるときは、画面の金の玉も、その場所へドラッグします。</p>
+<div class="recipes">
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Vowel Space: opera"><image href="../../assets/shots/vowel-space-opera.webp?v=58cf5bac" x="0.0" y="0.0" width="120.0" height="380"/><circle class="ring" cx="20.1" cy="183.1" r="16.2"/><circle class="ring" cx="99.9" cy="183.1" r="16.2"/></svg></div>
+<div>
+<h3 id="_6">オペラ歌手<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>ノコギリ波を低めの音程で入れます。朗々とした、よく通る声になります。</p>
+<p class="set"><span class="chip"><b>size</b> 120%</span><span class="chip"><b>ring</b> 85%</span><span class="chip"><b>point</b> a と o の間</span></p>
+<p>音程を細かく揺らす（ビブラート）と、さらに歌声らしくなります。</p>
+</div>
+</div>
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Vowel Space: whisper"><image href="../../assets/shots/vowel-space-whisper.webp?v=66c751bf" x="0.0" y="0.0" width="120.0" height="380"/><rect class="ring" x="38.5" y="165.1" width="17.5" height="32.3" rx="5"/><circle class="ring" cx="31.0" cy="233.3" r="13.3"/></svg></div>
+<div>
+<h3 id="_7">ささやき声<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>ノイズを入れます。息だけで「エー」と言っているような音です。玉を動かすと、ひそひそ話のようになります。</p>
+<p class="set"><span class="chip"><b>voice</b> Woman</span><span class="chip"><b>q</b> 2x</span><span class="chip"><b>point</b> e の上</span></p>
+<p>母音が分かりにくいときは、<strong>q</strong> をさらに右へ。</p>
+</div>
+</div>
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Vowel Space: drums"><image href="../../assets/shots/vowel-space-drums.webp?v=d64238b6" x="0.0" y="0.0" width="120.0" height="380"/><circle class="ring" cx="60.0" cy="233.3" r="13.3"/><circle class="ring" cx="89.0" cy="233.3" r="13.3"/></svg></div>
+<div>
+<h3 id="_8">しゃべるドラム<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>ドラムのループを入れます。もとの音を残しているので、リズムの勢いはそのままです。</p>
+<p class="set"><span class="chip"><b>spread</b> 60%</span><span class="chip"><b>mix</b> 60%</span><span class="chip"><b>point</b> o と u の間</span></p>
+<p>声の色を濃くするなら <strong>mix</strong> を右へ。</p>
+</div>
+</div>
+</div>
+<h2 id="_9">自動でしゃべらせる<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<figure class="patch"><svg style="--w:511px" viewBox="0 -4 456.0 400" role="img" aria-label="接続図"><rect class="ext" x="4.0" y="86.0" width="104.0" height="52" rx="8"/><text class="extt" x="56.0" y="105.0">シンセ</text><rect class="ext" x="4.0" y="164.0" width="104.0" height="52" rx="8"/><text class="extt" x="56.0" y="183.0">LFO 1</text><rect class="ext" x="4.0" y="242.0" width="104.0" height="52" rx="8"/><text class="extt" x="56.0" y="261.0">LFO 2</text><image href="../../assets/shots/vowel-space-default.webp?v=60d368af" x="168.0" y="0.0" width="120.0" height="380"/><rect class="ext" x="348.0" y="153.0" width="104.0" height="74" rx="8"/><text class="extt" x="400.0" y="172.0">音声出力</text><path class="cab0" d="M94.0 124.0C121.2 176.1 157.4 369.3 184.5 317.1"/><path class="cab" stroke="#e0a34a" d="M94.0 124.0C121.2 176.1 157.4 369.3 184.5 317.1"/><path class="cab0" d="M94.0 202.0C121.2 238.8 157.4 313.8 184.5 277.0"/><path class="cab" stroke="#5b9bd5" d="M94.0 202.0C121.2 238.8 157.4 313.8 184.5 277.0"/><path class="cab0" d="M94.0 280.0C129.9 317.1 177.7 314.1 213.5 277.0"/><path class="cab" stroke="#5b9bd5" d="M94.0 280.0C129.9 317.1 177.7 314.1 213.5 277.0"/><path class="cab0" d="M242.5 317.1C278.3 362.9 326.1 236.8 362.0 191.0"/><path class="cab" stroke="#e0a34a" d="M242.5 317.1C278.3 362.9 326.1 236.8 362.0 191.0"/><path class="cab0" d="M271.5 317.1C298.6 357.2 334.8 253.1 362.0 213.0"/><path class="cab" stroke="#e0a34a" d="M271.5 317.1C298.6 357.2 334.8 253.1 362.0 213.0"/><circle cx="94.0" cy="124.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="83.0" y="128.0" text-anchor="end">SAW</text><circle cx="184.5" cy="317.1" r="6" fill="#e0a34a" class="plug"/><circle cx="94.0" cy="202.0" r="6" fill="#5b9bd5" class="plug"/><text class="extp" x="83.0" y="206.0" text-anchor="end">SIN</text><circle cx="184.5" cy="277.0" r="6" fill="#5b9bd5" class="plug"/><circle cx="94.0" cy="280.0" r="6" fill="#5b9bd5" class="plug"/><text class="extp" x="83.0" y="284.0" text-anchor="end">SIN</text><circle cx="213.5" cy="277.0" r="6" fill="#5b9bd5" class="plug"/><circle cx="242.5" cy="317.1" r="6" fill="#e0a34a" class="plug"/><circle cx="362.0" cy="191.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="195.0" text-anchor="start">L</text><circle cx="271.5" cy="317.1" r="6" fill="#e0a34a" class="plug"/><circle cx="362.0" cy="213.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="217.0" text-anchor="start">R</text></svg><figcaption><span><i style="background:#e0a34a"></i>オーディオ</span><span><i style="background:#5b9bd5"></i>CV</span></figcaption></figure>
+
+<p class="cap">速さの違う <abbr title="つまみをゆっくり繰り返し動かすための信号源">LFO</abbr> を 2 つ、<strong>map ↔</strong> <span class="k n" data-k="1">1</span> と <strong>map ↕</strong> <span class="k n" data-k="2">2</span> に入れます。玉が地図の上を動き回り、母音が変わり続けます。<strong>先に、玉を地図の真ん中へ置いてください。</strong> 初期値の a は地図のいちばん下なので、そのままだと上下の動きの半分が止まります。</p>
+<h2 id="_10">端子<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>名前</th>
+<th>信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k n" data-k="1">1</span></td>
+<td><strong>map ↔</strong> 入力</td>
+<td>玉を左右に動かす。プラスで右。真ん中から ±5 V で端から端まで</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="2">2</span></td>
+<td><strong>map ↕</strong> 入力</td>
+<td>玉を上下に動かす。プラスで上。真ん中から ±5 V で端から端まで</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="3">3</span></td>
+<td><strong>size</strong> 入力</td>
+<td>プラスで細い声、マイナスで太い声。±5 V で <strong>size</strong> のつまみの全域</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="4">4</span></td>
+<td><strong>q</strong> 入力</td>
+<td>プラスで鋭くなる。±5 V で <strong>q</strong> のつまみの全域</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="5">5</span></td>
+<td><strong>in L / in R</strong></td>
+<td>オーディオ入力。モノラルの音は <strong>in L</strong> だけにつなぐ</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="6">6</span></td>
+<td><strong>out L / out R</strong></td>
+<td>オーディオ出力。<strong>out L</strong> だけならモノラルになる</td>
+</tr>
+</tbody>
+</table>
+<p>どの <abbr title="つまみを自動で動かすための信号（コントロール電圧）">CV</abbr> 入力も、つまみや玉の位置に足されます。<abbr title="和音の各音など、最大 16 個の信号を 1 本のケーブルで送ること">ポリフォニック</abbr> の信号は 1 声ずつ別に処理します。音がモノラルでも、<strong>map ↔</strong> に <abbr title="和音の各音など、最大 16 個の信号を 1 本のケーブルで送ること">ポリフォニック</abbr> の <abbr title="つまみを自動で動かすための信号（コントロール電圧）">CV</abbr> を入れれば、声ごとに違う母音の合唱になります。画面の玉は 1 声目、小さい白い点はほかの声です。</p>
+<h2 id="_11">右クリックメニュー<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p>普段は触らなくて構いません。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>働き</th>
+<th>初期値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Map moves</strong></td>
+<td><strong>Along the path i-e-a-o-u (1D)</strong> にすると、玉が i → e → a → o → u の道の上だけを動く。<strong>map ↔</strong> の <abbr title="つまみを自動で動かすための信号（コントロール電圧）">CV</abbr> 1 本で母音を順に変えたいときに</td>
+<td>Freely (2D)</td>
+</tr>
+<tr>
+<td><strong>Map position</strong></td>
+<td>玉の場所を、2 本のスライダーで細かく決める</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong><abbr title="つまみを自動で動かすための信号（コントロール電圧）">CV</abbr> amounts</strong></td>
+<td>各 <abbr title="つまみを自動で動かすための信号（コントロール電圧）">CV</abbr> 入力の効きの強さと向き。<strong>size</strong> を 100 % にすると 1 V/oct になる</td>
+<td>size 20 %、ほかは 100 %</td>
+</tr>
+<tr>
+<td><strong>Glide between vowels</strong></td>
+<td>母音が移るときのなめらかさ。<strong>Slow</strong> でゆっくり移る</td>
+<td>Normal (5 ms)</td>
+</tr>
+<tr>
+<td><strong>Output level</strong></td>
+<td><strong>Auto</strong> は、もとの音と同じくらいの音量に自動でそろえる。<strong>Fixed</strong> はそろえないので、大きくなりやすい</td>
+<td>Auto</td>
+</tr>
+<tr>
+<td><strong>Spread and limiter</strong></td>
+<td><strong>Classic (v2.0)</strong> は、以前の試作版と同じ音にする。普段は <strong>Balanced</strong> のまま</td>
+<td>Balanced</td>
+</tr>
+<tr>
+<td><strong>Throat notch depth</strong></td>
+<td>のどの奥で生まれる、高い音のくぼみの深さ。変化はわずか</td>
+<td>50 %</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_12">困ったとき<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>母音に聞こえない</strong> — もとの音が丸すぎるか、音程が高すぎます。ノコギリ波を低めの音程で入れてください。玉を動かし続けると、さらに分かりやすくなります。</li>
+<li><strong>spread を回しても変わらない</strong> — <strong>out R</strong> をつないでください。つながっていないと効きません。</li>
+<li><strong><abbr title="つまみをゆっくり繰り返し動かすための信号源">LFO</abbr> を入れても、玉が下に張り付く</strong> — 玉を地図の真ん中へドラッグしてから、<abbr title="つまみをゆっくり繰り返し動かすための信号源">LFO</abbr> を入れます。</li>
+<li><strong>叩いたあとの弱い音が、しばらく小さい</strong> — 音量を自動でそろえているためです。右クリックの <strong>Output level</strong> を <strong>Fixed</strong> にすると止まります。大きくなりやすいので、先に入力の音量を下げてください。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../feedback-eq8/" class="md-footer__link md-footer__link--prev" aria-label="前: Feedback EQ8">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                Feedback EQ8
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../shuttr/" class="md-footer__link md-footer__link--next" aria-label="次: Shuttr">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                Shuttr
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "navigation.footer", "search.highlight", "toc.follow", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/manual.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2206 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User manual for the Ambivalent Instruments modules for VCV Rack">
+      
+      
+      
+        <link rel="canonical" href="https://tsugumasa320.github.io/Ambivalent-Instruments-Manual/refractor/">
+      
+      
+        <link rel="prev" href="../spatial360/">
+      
+      
+        <link rel="next" href="../loop/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../ja/refractor/" hreflang="ja">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Refractor - Ambivalent Instruments</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/manual.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#quick-start" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Ambivalent Instruments" class="md-header__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ambivalent Instruments
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Refractor
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ja/refractor/" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Ambivalent Instruments" class="md-nav__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ambivalent Instruments
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay & space
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Delay & space
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grainer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grainer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay-expander/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay Expander
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group-delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GroupDelay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../autopan-tremolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoPanTremolo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial360/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refractor
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refractor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shimmer-or-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shimmer or space?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-six-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The six modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hold-a-chord-and-play-over-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hold a chord and play over it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#factory-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factory presets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-to-try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings to try
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Settings to try">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sinking-choir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sinking choir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grain-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grain cloud
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tremolo-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tremolo room
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#right-click-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Right-click menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ, filters & dynamics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EQ, filters & dynamics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback-eq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vowel-space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vowel Space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shuttr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shuttr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distortion
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distortion
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lowsn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lowsn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheby/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheby
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codec-decay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codec Decay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound sources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sound sources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xfmn01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XFMN01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noise-err/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NØ!SE//ERR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crackl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crackl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gurgling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gurgling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forbidden-boids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forbidden Boids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequencer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sequencer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seq8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shimmer-or-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shimmer or space?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-six-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The six modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hold-a-chord-and-play-over-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hold a chord and play over it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#factory-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factory presets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-to-try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings to try
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Settings to try">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sinking-choir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sinking choir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grain-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grain cloud
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tremolo-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tremolo room
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#right-click-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Right-click menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="refractor">Refractor<a class="headerlink" href="#refractor" title="Permanent link">&para;</a></h1>
+<p class="lead">A reverb adds the lingering sound of a room. This one changes as it fades: it can climb in octaves, ring like a bell, turn rusty and more. Choose from six modes.</p>
+<div class="hero">
+<div class="panelw"><svg class="panel" style="--w:311px" viewBox="-36.0 -4 192.0 388" role="img" aria-label="Refractor panel"><image href="../assets/shots/refractor-default.webp?v=e638d74b" x="0.0" y="0.0" width="120.0" height="380"/><g class="mk" data-k="A"><path class="ld" d="M-16.0 89.8H-6.0L13.5 89.8"/><circle class="dt" cx="13.5" cy="89.8" r="2.1"/><rect class="hl" x="11.5" y="65.3" width="49.0" height="49.0" rx="24.5"/><circle class="bg" cx="-25.0" cy="89.8" r="9.2"/><text x="-25.0" y="93.7">A</text></g><g class="mk" data-k="C"><path class="ld" d="M-16.0 164.2H-6.0L10.3 164.2"/><circle class="dt" cx="10.3" cy="164.2" r="2.1"/><rect class="hl" x="8.3" y="144.2" width="40.0" height="40.0" rx="20.0"/><circle class="bg" cx="-25.0" cy="164.2" r="9.2"/><text x="-25.0" y="168.1">C</text></g><g class="mk" data-k="E"><path class="ld" d="M-16.0 224.4H-6.0L8.7 224.4"/><circle class="dt" cx="8.7" cy="224.4" r="2.1"/><rect class="hl" x="6.7" y="211.1" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="-25.0" cy="224.4" r="9.2"/><text x="-25.0" y="228.3">E</text></g><g class="mk" data-k="B"><path class="ld" d="M136.0 137.0H126.0L108.9 137.0"/><circle class="dt" cx="108.9" cy="137.0" r="2.1"/><rect class="hl" x="88.9" y="126.0" width="22.0" height="22.0" rx="11.0"/><circle class="bg" cx="145.0" cy="137.0" r="9.2"/><text x="145.0" y="140.9">B</text></g><g class="mk" data-k="D"><path class="ld" d="M136.0 178.3H126.0L108.9 178.3"/><circle class="dt" cx="108.9" cy="178.3" r="2.1"/><rect class="hl" x="88.9" y="167.3" width="22.0" height="22.0" rx="11.0"/><circle class="bg" cx="145.0" cy="178.3" r="9.2"/><text x="145.0" y="182.2">D</text></g><g class="mk" data-k="F"><path class="ld" d="M136.0 213.9H126.0L71.3 224.4"/><circle class="dt" cx="71.3" cy="224.4" r="2.1"/><rect class="hl" x="46.7" y="211.1" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="145.0" cy="213.9" r="9.2"/><text x="145.0" y="217.8">F</text></g><g class="mk" data-k="G"><path class="ld" d="M136.0 234.9H126.0L111.3 224.4"/><circle class="dt" cx="111.3" cy="224.4" r="2.1"/><rect class="hl" x="86.6" y="211.1" width="26.7" height="26.7" rx="13.3"/><circle class="bg" cx="145.0" cy="234.9" r="9.2"/><text x="145.0" y="238.8">G</text></g><g class="mk jk" data-k="1"><circle class="hl" cx="16.5" cy="273.4" r="13.5"/><circle class="bg" cx="16.5" cy="273.4" r="7.4"/><text x="16.5" y="276.8">1</text></g><g class="mk jk" data-k="2"><circle class="hl" cx="45.5" cy="273.4" r="13.5"/><circle class="bg" cx="45.5" cy="273.4" r="7.4"/><text x="45.5" y="276.8">2</text></g><g class="mk jk" data-k="3"><circle class="hl" cx="74.5" cy="273.4" r="13.5"/><circle class="bg" cx="74.5" cy="273.4" r="7.4"/><text x="74.5" y="276.8">3</text></g><g class="mk jk" data-k="4"><circle class="hl" cx="103.5" cy="273.4" r="13.5"/><circle class="bg" cx="103.5" cy="273.4" r="7.4"/><text x="103.5" y="276.8">4</text></g><g class="mk jk" data-k="5"><circle class="hl" cx="16.5" cy="314.2" r="13.5"/><circle class="bg" cx="16.5" cy="314.2" r="7.4"/><text x="16.5" y="317.6">5</text></g><g class="mk jk" data-k="5"><circle class="hl" cx="45.5" cy="314.2" r="13.5"/><circle class="bg" cx="45.5" cy="314.2" r="7.4"/><text x="45.5" y="317.6">5</text></g><g class="mk jk" data-k="6"><circle class="hl" cx="74.5" cy="314.2" r="13.5"/><circle class="bg" cx="74.5" cy="314.2" r="7.4"/><text x="74.5" y="317.6">6</text></g><g class="mk jk" data-k="6"><circle class="hl" cx="103.5" cy="314.2" r="13.5"/><circle class="bg" cx="103.5" cy="314.2" r="7.4"/><text x="103.5" y="317.6">6</text></g></svg></div>
+<div class="side">
+<div class="facts">
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Stereo effect</td>
+</tr>
+<tr>
+<td>Width</td>
+<td>8 <abbr title="Unit of module width. 1 HP is 5.08 mm">HP</abbr></td>
+</tr>
+<tr>
+<td>Modes</td>
+<td>clean / rectify / warp / ring / pitch / grain</td>
+</tr>
+<tr>
+<td>Reverb length</td>
+<td>0.2 – 30 s</td>
+</tr>
+<tr>
+<td>Factory presets</td>
+<td>8</td>
+</tr>
+<tr>
+<td><abbr title="One cable carrying up to 16 separate signals, such as the notes of a chord">Polyphony</abbr></td>
+<td>Up to 16 voices, each with its own reverb</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Patch a synth or other sound into <strong>in L / in R</strong> <span class="k n" data-k="5">5</span>, and <strong>out L / out R</strong> <span class="k n" data-k="6">6</span> to your audio output. For a mono sound, <strong>in L</strong> alone is enough. No source yet? Use <strong>Gurgling</strong> with the drip settings from <a href="../guide/">Getting started</a>.</li>
+<li>Play one short note and stop. With Gurgling, wait for a drip. <strong>You should hear brighter copies climb an octave at a time as the sound fades away.</strong></li>
+<li>Turn <strong>shimmer</strong> <span class="k" data-k="A">A</span> fully left and listen again. The climbing stops and you hear a normal reverb.</li>
+<li>Put <strong>shimmer</strong> back to 12 o'clock and turn <strong>space</strong> <span class="k" data-k="C">C</span> right to 3 o'clock. The reverb gets bigger and longer.</li>
+</ol>
+</div>
+</div>
+<figure class="patch"><svg style="--w:511px" viewBox="0 -4 456.0 400" role="img" aria-label="Patch diagram"><rect class="ext" x="4.0" y="153.0" width="104.0" height="74" rx="8"/><text class="extt" x="56.0" y="172.0">Synth, etc.</text><image href="../assets/shots/refractor-default.webp?v=e638d74b" x="168.0" y="0.0" width="120.0" height="380"/><rect class="ext" x="348.0" y="153.0" width="104.0" height="74" rx="8"/><text class="extt" x="400.0" y="172.0">Audio out</text><path class="cab0" d="M94.0 191.0C121.2 233.5 157.4 356.6 184.5 314.2"/><path class="cab" stroke="#e0a34a" d="M94.0 191.0C121.2 233.5 157.4 356.6 184.5 314.2"/><path class="cab0" d="M94.0 213.0C129.9 256.1 177.7 357.2 213.5 314.2"/><path class="cab" stroke="#e0a34a" d="M94.0 213.0C129.9 256.1 177.7 357.2 213.5 314.2"/><path class="cab0" d="M242.5 314.2C278.3 359.6 326.1 236.5 362.0 191.0"/><path class="cab" stroke="#e0a34a" d="M242.5 314.2C278.3 359.6 326.1 236.5 362.0 191.0"/><path class="cab0" d="M271.5 314.2C298.6 353.9 334.8 252.7 362.0 213.0"/><path class="cab" stroke="#e0a34a" d="M271.5 314.2C298.6 353.9 334.8 252.7 362.0 213.0"/><circle cx="94.0" cy="191.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="83.0" y="195.0" text-anchor="end">L</text><circle cx="184.5" cy="314.2" r="6" fill="#e0a34a" class="plug"/><circle cx="94.0" cy="213.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="83.0" y="217.0" text-anchor="end">R</text><circle cx="213.5" cy="314.2" r="6" fill="#e0a34a" class="plug"/><circle cx="242.5" cy="314.2" r="6" fill="#e0a34a" class="plug"/><circle cx="362.0" cy="191.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="195.0" text-anchor="start">L</text><circle cx="271.5" cy="314.2" r="6" fill="#e0a34a" class="plug"/><circle cx="362.0" cy="213.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="217.0" text-anchor="start">R</text></svg><figcaption><span><i style="background:#e0a34a"></i>Audio</span></figcaption></figure>
+
+<p class="cap">All knobs at their defaults. If the effect is hard to hear, turn <strong>mix</strong> <span class="k" data-k="G">G</span> right for more reverb and less of the original.</p>
+<h2 id="shimmer-or-space">shimmer or space?<a class="headerlink" href="#shimmer-or-space" title="Permanent link">&para;</a></h2>
+<p>Inside a reverb, sound goes around many times and gets quieter. <strong>shimmer sets how much the sound changes on each trip. space sets how big and how long the reverb is.</strong></p>
+<div class="figw" style="--w:440px"><svg class="fig" style="min-width:0;max-width:550px" viewBox="0 0 440 330" role="img" aria-label="shimmer sets how much climbs, space sets how long it lasts" xmlns="http://www.w3.org/2000/svg"><rect x="74.0" y="34.0" width="177.0" height="111.0" rx="4" class="pl"/><path d="M83 142h3v3h-3zM77 139h3v3h-3zM83 139h3v3h-3zM74 136h3v3h-3zM80 136h6v3h-6zM74 133h3v3h-3zM89 133h3v3h-3zM86 130h9v3h-9zM74 124h3v3h-3zM83 121h6v3h-6zM86 118h3v3h-3zM92 115h3v3h-3zM95 112h3v3h-3zM77 109h3v3h-3zM101 109h3v3h-3zM77 106h3v3h-3zM92 106h3v3h-3zM77 103h3v3h-3zM86 103h9v3h-9zM89 100h9v3h-9zM80 97h3v3h-3zM95 97h3v3h-3zM101 94h6v3h-6zM80 91h6v3h-6zM95 91h3v3h-3zM80 88h6v3h-6zM92 88h3v3h-3zM83 85h12v3h-12zM95 82h3v3h-3zM104 79h3v3h-3zM86 73h9v3h-9zM89 67h12v3h-12zM89 64h6v3h-6zM98 64h3v3h-3zM89 61h3v3h-3zM104 61h9v3h-9zM95 58h6v3h-6zM95 49h9v3h-9zM95 46h3v3h-3zM104 46h3v3h-3z" class="s1 fill" style="opacity:0.18"/><path d="M77 142h6v3h-6zM80 139h3v3h-3zM77 136h3v3h-3zM74 130h3v3h-3zM83 130h3v3h-3zM74 127h3v3h-3zM89 127h6v3h-6zM89 124h6v3h-6zM77 121h6v3h-6zM77 118h9v3h-9zM77 115h3v3h-3zM86 115h6v3h-6zM77 112h3v3h-3zM86 112h9v3h-9zM95 109h6v3h-6zM80 106h6v3h-6zM80 103h6v3h-6zM80 100h3v3h-3zM95 94h6v3h-6zM86 91h9v3h-9zM86 88h6v3h-6zM86 82h9v3h-9zM101 79h3v3h-3zM86 76h3v3h-3zM95 76h9v3h-9zM95 64h3v3h-3zM95 61h9v3h-9zM98 46h6v3h-6z" class="s1 fill" style="opacity:0.42"/><path d="M77 133h6v3h-6zM80 130h3v3h-3zM86 127h3v3h-3zM86 124h3v3h-3zM80 115h6v3h-6zM80 112h3v3h-3zM86 109h9v3h-9zM86 106h6v3h-6zM83 100h6v3h-6zM83 97h12v3h-12zM83 94h3v3h-3zM86 79h3v3h-3zM92 79h9v3h-9zM89 76h6v3h-6zM92 61h3v3h-3z" class="s1 fill" style="opacity:0.7"/><path d="M77 130h3v3h-3zM77 127h9v3h-9zM77 124h9v3h-9zM83 112h3v3h-3zM80 109h6v3h-6zM86 94h9v3h-9zM89 79h3v3h-3z" class="s1 fill" style="opacity:1"/><rect x="260.0" y="34.0" width="177.0" height="111.0" rx="4" class="pl"/><path d="M272 142h3v3h-3zM272 139h9v3h-9zM278 136h9v3h-9zM287 133h6v3h-6zM299 130h12v3h-12zM299 127h9v3h-9zM284 124h9v3h-9zM278 121h3v3h-3zM284 121h6v3h-6zM296 121h3v3h-3zM287 118h3v3h-3zM293 118h3v3h-3zM302 118h3v3h-3zM263 115h3v3h-3zM314 115h3v3h-3zM263 112h3v3h-3zM293 112h9v3h-9zM290 109h3v3h-3zM263 106h3v3h-3zM278 106h3v3h-3zM284 106h6v3h-6zM299 106h12v3h-12zM266 103h3v3h-3zM284 103h6v3h-6zM293 103h9v3h-9zM266 100h3v3h-3zM311 100h6v3h-6zM320 100h3v3h-3zM269 97h3v3h-3zM305 97h18v3h-18zM269 94h3v3h-3zM299 94h9v3h-9zM266 91h6v3h-6zM299 91h3v3h-3zM305 91h3v3h-3zM311 91h9v3h-9zM275 88h24v3h-24zM323 82h9v3h-9zM275 79h3v3h-3zM308 79h3v3h-3zM314 79h12v3h-12zM278 76h9v3h-9zM290 76h9v3h-9zM305 76h3v3h-3zM275 73h9v3h-9zM293 73h3v3h-3zM299 73h12v3h-12zM317 73h3v3h-3zM278 70h6v3h-6zM287 70h3v3h-3zM311 70h6v3h-6zM335 67h6v3h-6zM281 64h3v3h-3zM314 64h3v3h-3zM332 64h3v3h-3zM284 61h9v3h-9zM305 61h3v3h-3zM311 61h9v3h-9zM284 58h21v3h-21zM308 58h6v3h-6zM299 55h3v3h-3zM311 55h6v3h-6zM323 55h3v3h-3zM287 52h3v3h-3zM335 52h3v3h-3zM341 52h3v3h-3zM347 52h3v3h-3zM287 49h3v3h-3zM323 49h12v3h-12zM287 46h3v3h-3zM299 46h12v3h-12zM314 46h3v3h-3zM293 43h6v3h-6zM302 43h24v3h-24zM308 40h18v3h-18zM329 40h3v3h-3zM296 37h3v3h-3zM326 37h3v3h-3zM332 37h3v3h-3zM338 37h12v3h-12zM356 37h9v3h-9zM299 34h6v3h-6zM323 34h3v3h-3zM329 34h15v3h-15zM350 34h3v3h-3z" class="s1 fill" style="opacity:0.18"/><path d="M263 142h9v3h-9zM275 142h3v3h-3zM266 139h6v3h-6zM269 136h9v3h-9zM278 133h9v3h-9zM293 130h6v3h-6zM293 127h6v3h-6zM272 124h12v3h-12zM263 121h3v3h-3zM272 121h6v3h-6zM281 121h3v3h-3zM263 118h9v3h-9zM290 118h3v3h-3zM290 115h24v3h-24zM290 112h3v3h-3zM266 109h3v3h-3zM284 109h6v3h-6zM266 106h6v3h-6zM275 106h3v3h-3zM281 106h3v3h-3zM290 106h9v3h-9zM269 103h9v3h-9zM281 103h3v3h-3zM290 103h3v3h-3zM269 100h3v3h-3zM296 100h3v3h-3zM305 100h6v3h-6zM317 100h3v3h-3zM293 97h12v3h-12zM290 94h9v3h-9zM272 91h3v3h-3zM278 91h3v3h-3zM290 91h9v3h-9zM299 88h3v3h-3zM275 85h3v3h-3zM281 85h3v3h-3zM311 85h6v3h-6zM275 82h3v3h-3zM311 82h12v3h-12zM293 79h3v3h-3zM302 79h3v3h-3zM311 79h3v3h-3zM287 76h3v3h-3zM287 73h6v3h-6zM296 73h3v3h-3zM290 70h21v3h-21zM281 67h6v3h-6zM320 67h15v3h-15zM284 64h3v3h-3zM305 64h9v3h-9zM317 64h9v3h-9zM293 61h12v3h-12zM308 61h3v3h-3zM305 58h3v3h-3zM314 58h3v3h-3zM302 55h9v3h-9zM317 55h6v3h-6zM290 52h9v3h-9zM314 52h3v3h-3zM323 52h12v3h-12zM338 52h3v3h-3zM290 49h6v3h-6zM302 49h6v3h-6zM311 49h3v3h-3zM317 49h6v3h-6zM290 46h9v3h-9zM299 37h21v3h-21zM323 37h3v3h-3zM329 37h3v3h-3zM335 37h3v3h-3zM350 37h3v3h-3zM305 34h18v3h-18zM326 34h3v3h-3z" class="s1 fill" style="opacity:0.42"/><path d="M263 139h3v3h-3zM263 136h6v3h-6zM263 133h3v3h-3zM269 133h9v3h-9zM281 130h12v3h-12zM281 127h12v3h-12zM263 124h9v3h-9zM266 121h6v3h-6zM272 118h15v3h-15zM266 115h3v3h-3zM281 115h9v3h-9zM266 112h3v3h-3zM275 112h3v3h-3zM281 112h9v3h-9zM269 109h3v3h-3zM275 109h9v3h-9zM272 106h3v3h-3zM278 103h3v3h-3zM287 100h3v3h-3zM293 100h3v3h-3zM299 100h6v3h-6zM272 97h3v3h-3zM284 97h9v3h-9zM272 94h3v3h-3zM281 94h9v3h-9zM275 91h3v3h-3zM281 91h9v3h-9zM278 85h3v3h-3zM290 85h21v3h-21zM278 82h3v3h-3zM290 82h3v3h-3zM302 82h3v3h-3zM308 82h3v3h-3zM278 79h6v3h-6zM287 79h6v3h-6zM296 79h6v3h-6zM305 79h3v3h-3zM287 67h9v3h-9zM302 67h3v3h-3zM311 67h9v3h-9zM287 64h3v3h-3zM296 64h9v3h-9zM299 52h15v3h-15zM317 52h6v3h-6zM296 49h6v3h-6zM308 49h3v3h-3zM314 49h3v3h-3zM320 37h3v3h-3z" class="s1 fill" style="opacity:0.7"/><path d="M266 133h3v3h-3zM263 130h18v3h-18zM263 127h18v3h-18zM269 115h12v3h-12zM269 112h6v3h-6zM278 112h3v3h-3zM272 109h3v3h-3zM272 100h15v3h-15zM290 100h3v3h-3zM275 97h9v3h-9zM275 94h6v3h-6zM284 85h6v3h-6zM281 82h9v3h-9zM293 82h9v3h-9zM305 82h3v3h-3zM284 79h3v3h-3zM296 67h6v3h-6zM305 67h6v3h-6zM290 64h6v3h-6z" class="s1 fill" style="opacity:1"/><text x="66.0" y="86.0" class="t b" text-anchor="end" >shimmer</text><text x="66.0" y="103.0" class="t sm" text-anchor="end" >80 %</text><rect x="74.0" y="168.0" width="177.0" height="111.0" rx="4" class="pl"/><path d="M83 276h3v3h-3zM95 276h3v3h-3zM89 273h9v3h-9zM74 270h3v3h-3zM89 270h9v3h-9zM74 267h3v3h-3zM89 267h9v3h-9zM92 264h6v3h-6zM101 261h3v3h-3zM107 261h3v3h-3zM74 258h3v3h-3zM116 258h6v3h-6zM116 255h6v3h-6zM92 252h15v3h-15zM95 249h3v3h-3zM101 249h3v3h-3zM77 246h3v3h-3zM101 246h3v3h-3zM77 243h3v3h-3zM110 243h9v3h-9zM122 243h3v3h-3zM77 240h6v3h-6zM110 240h3v3h-3zM116 240h6v3h-6zM80 237h3v3h-3zM89 237h6v3h-6zM80 234h18v3h-18zM83 231h6v3h-6zM95 231h12v3h-12zM83 228h3v3h-3zM104 228h6v3h-6zM89 225h3v3h-3zM104 225h21v3h-21zM110 222h6v3h-6zM89 213h3v3h-3zM95 213h9v3h-9zM95 210h15v3h-15zM110 207h6v3h-6z" class="s1 fill" style="opacity:0.18"/><path d="M77 276h3v3h-3zM86 276h9v3h-9zM77 273h3v3h-3zM83 273h6v3h-6zM77 270h3v3h-3zM83 270h6v3h-6zM86 267h3v3h-3zM74 264h3v3h-3zM89 264h3v3h-3zM74 261h3v3h-3zM98 261h3v3h-3zM104 261h3v3h-3zM107 258h3v3h-3zM113 258h3v3h-3zM77 255h3v3h-3zM83 255h3v3h-3zM89 255h3v3h-3zM107 255h3v3h-3zM113 255h3v3h-3zM77 252h15v3h-15zM77 249h6v3h-6zM86 249h9v3h-9zM80 246h3v3h-3zM86 246h15v3h-15zM86 243h3v3h-3zM98 243h12v3h-12zM83 240h6v3h-6zM95 240h15v3h-15zM86 237h3v3h-3zM89 231h6v3h-6zM86 228h6v3h-6zM98 228h6v3h-6zM92 225h12v3h-12z" class="s1 fill" style="opacity:0.42"/><path d="M80 276h3v3h-3zM80 273h3v3h-3zM80 270h3v3h-3zM77 267h9v3h-9zM80 264h9v3h-9zM92 261h6v3h-6zM98 258h9v3h-9zM110 258h3v3h-3zM80 255h3v3h-3zM86 255h3v3h-3zM92 255h3v3h-3zM98 255h9v3h-9zM110 255h3v3h-3zM83 249h3v3h-3zM83 246h3v3h-3zM80 243h3v3h-3zM95 243h3v3h-3zM89 240h6v3h-6zM92 228h6v3h-6z" class="s1 fill" style="opacity:0.7"/><path d="M77 264h3v3h-3zM77 261h15v3h-15zM77 258h21v3h-21zM95 255h3v3h-3zM83 243h3v3h-3zM89 243h6v3h-6z" class="s1 fill" style="opacity:1"/><rect x="260.0" y="168.0" width="177.0" height="111.0" rx="4" class="pl"/><path d="M296 276h3v3h-3zM305 276h6v3h-6zM314 276h6v3h-6zM326 276h3v3h-3zM332 276h15v3h-15zM350 276h3v3h-3zM296 273h3v3h-3zM305 273h3v3h-3zM320 273h9v3h-9zM335 273h3v3h-3zM341 273h3v3h-3zM350 273h9v3h-9zM365 273h3v3h-3zM305 270h3v3h-3zM317 270h3v3h-3zM323 270h3v3h-3zM329 270h3v3h-3zM335 270h3v3h-3zM344 270h3v3h-3zM353 270h3v3h-3zM359 270h6v3h-6zM377 270h3v3h-3zM317 267h3v3h-3zM362 267h3v3h-3zM371 267h3v3h-3zM377 267h27v3h-27zM407 267h6v3h-6zM425 267h3v3h-3zM404 264h3v3h-3zM419 264h6v3h-6zM431 264h6v3h-6zM335 261h3v3h-3zM374 261h3v3h-3zM404 261h3v3h-3zM419 261h6v3h-6zM431 261h3v3h-3zM302 258h3v3h-3zM323 258h3v3h-3zM332 258h36v3h-36zM296 255h3v3h-3zM314 255h3v3h-3zM320 255h18v3h-18zM341 255h3v3h-3zM347 255h18v3h-18zM368 255h6v3h-6zM377 255h3v3h-3zM392 255h3v3h-3zM326 252h6v3h-6zM335 252h3v3h-3zM350 252h6v3h-6zM359 252h15v3h-15zM380 252h3v3h-3zM386 252h9v3h-9zM263 249h3v3h-3zM392 249h3v3h-3zM425 249h3v3h-3zM263 246h3v3h-3zM350 246h12v3h-12zM368 246h9v3h-9zM380 246h12v3h-12zM395 246h6v3h-6zM416 246h3v3h-3zM266 243h3v3h-3zM284 243h6v3h-6zM293 243h6v3h-6zM302 243h30v3h-30zM335 243h15v3h-15zM356 243h3v3h-3zM368 243h6v3h-6zM266 240h9v3h-9zM278 240h3v3h-3zM284 240h6v3h-6zM296 240h27v3h-27zM326 240h18v3h-18zM347 240h12v3h-12zM374 240h6v3h-6zM383 240h3v3h-3zM266 237h6v3h-6zM278 237h69v3h-69zM353 237h6v3h-6zM362 237h3v3h-3zM368 237h3v3h-3zM377 237h3v3h-3zM272 234h3v3h-3zM374 234h6v3h-6zM386 234h3v3h-3zM398 234h9v3h-9zM410 234h6v3h-6zM419 234h3v3h-3zM425 234h3v3h-3zM434 234h3v3h-3zM272 231h3v3h-3zM341 231h3v3h-3zM350 231h6v3h-6zM365 231h24v3h-24zM392 231h15v3h-15zM410 231h27v3h-27zM272 228h3v3h-3zM284 228h24v3h-24zM311 228h21v3h-21zM335 228h6v3h-6zM344 228h3v3h-3zM359 228h3v3h-3zM392 228h3v3h-3zM275 225h3v3h-3zM305 225h15v3h-15zM338 225h6v3h-6zM347 225h18v3h-18zM380 225h3v3h-3zM398 225h3v3h-3zM284 219h6v3h-6zM293 219h9v3h-9zM305 219h3v3h-3zM314 219h3v3h-3zM323 219h6v3h-6zM338 219h27v3h-27zM380 219h3v3h-3zM392 219h3v3h-3zM434 219h3v3h-3zM281 216h12v3h-12zM395 216h3v3h-3zM410 216h3v3h-3zM422 216h3v3h-3zM428 216h3v3h-3zM434 216h3v3h-3zM284 213h21v3h-21zM308 213h3v3h-3zM314 213h3v3h-3zM320 213h24v3h-24zM347 213h15v3h-15zM368 213h3v3h-3zM380 213h9v3h-9zM398 213h3v3h-3zM407 213h3v3h-3zM368 204h3v3h-3zM305 201h6v3h-6zM317 201h3v3h-3zM326 201h6v3h-6zM335 201h6v3h-6zM344 201h3v3h-3zM353 201h6v3h-6zM365 201h3v3h-3zM374 201h3v3h-3zM380 201h12v3h-12zM401 201h3v3h-3zM407 201h6v3h-6zM416 201h9v3h-9zM428 201h6v3h-6zM311 198h3v3h-3zM317 198h6v3h-6zM326 198h6v3h-6zM335 198h3v3h-3zM341 198h3v3h-3zM347 198h3v3h-3zM356 198h6v3h-6zM371 198h9v3h-9zM383 198h6v3h-6zM353 186h3v3h-3zM362 186h12v3h-12zM377 186h36v3h-36z" class="s1 fill" style="opacity:0.18"/><path d="M263 276h15v3h-15zM281 276h15v3h-15zM299 276h6v3h-6zM311 276h3v3h-3zM320 276h6v3h-6zM272 273h3v3h-3zM284 273h12v3h-12zM299 273h6v3h-6zM308 273h12v3h-12zM275 270h6v3h-6zM290 270h6v3h-6zM299 270h6v3h-6zM308 270h9v3h-9zM320 270h3v3h-3zM326 270h3v3h-3zM341 270h3v3h-3zM335 267h6v3h-6zM344 267h3v3h-3zM350 267h12v3h-12zM365 267h6v3h-6zM374 267h3v3h-3zM335 264h3v3h-3zM353 264h3v3h-3zM362 264h6v3h-6zM371 264h33v3h-33zM407 264h6v3h-6zM416 264h3v3h-3zM425 264h3v3h-3zM332 261h3v3h-3zM353 261h6v3h-6zM362 261h6v3h-6zM371 261h3v3h-3zM377 261h27v3h-27zM407 261h6v3h-6zM416 261h3v3h-3zM425 261h3v3h-3zM272 258h3v3h-3zM290 258h12v3h-12zM305 258h18v3h-18zM326 258h6v3h-6zM263 255h3v3h-3zM269 255h12v3h-12zM287 255h9v3h-9zM299 255h15v3h-15zM317 255h3v3h-3zM338 255h3v3h-3zM344 255h3v3h-3zM263 252h12v3h-12zM278 252h6v3h-6zM287 252h3v3h-3zM296 252h6v3h-6zM305 252h12v3h-12zM320 252h6v3h-6zM332 252h3v3h-3zM338 252h12v3h-12zM356 252h3v3h-3zM266 249h3v3h-3zM350 249h3v3h-3zM371 249h9v3h-9zM386 249h6v3h-6zM395 249h30v3h-30zM428 249h9v3h-9zM266 246h3v3h-3zM314 246h36v3h-36zM362 246h6v3h-6zM269 243h3v3h-3zM278 243h6v3h-6zM290 243h3v3h-3zM299 243h3v3h-3zM275 240h3v3h-3zM281 240h3v3h-3zM290 240h6v3h-6zM275 237h3v3h-3zM275 234h6v3h-6zM287 234h3v3h-3zM293 234h6v3h-6zM329 234h3v3h-3zM335 234h3v3h-3zM353 234h3v3h-3zM359 234h6v3h-6zM368 234h6v3h-6zM380 234h6v3h-6zM389 234h9v3h-9zM416 234h3v3h-3zM422 234h3v3h-3zM428 234h6v3h-6zM275 231h12v3h-12zM290 231h12v3h-12zM305 231h36v3h-36zM344 231h6v3h-6zM356 231h9v3h-9zM389 231h3v3h-3zM275 228h9v3h-9zM302 219h3v3h-3zM308 219h6v3h-6zM317 219h6v3h-6zM329 219h6v3h-6zM293 216h30v3h-30zM332 216h63v3h-63zM398 216h12v3h-12zM413 216h9v3h-9zM425 216h3v3h-3zM431 216h3v3h-3zM305 213h3v3h-3zM311 213h3v3h-3zM317 213h3v3h-3zM344 213h3v3h-3zM332 201h3v3h-3zM341 201h3v3h-3zM347 201h6v3h-6zM359 201h6v3h-6zM368 201h6v3h-6zM377 201h3v3h-3zM392 201h9v3h-9zM404 201h3v3h-3zM413 201h3v3h-3z" class="s1 fill" style="opacity:0.42"/><path d="M278 276h3v3h-3zM263 273h9v3h-9zM275 273h9v3h-9zM263 270h12v3h-12zM281 270h9v3h-9zM296 270h3v3h-3zM263 267h3v3h-3zM269 267h3v3h-3zM275 267h3v3h-3zM293 267h12v3h-12zM308 267h9v3h-9zM320 267h15v3h-15zM341 267h3v3h-3zM347 267h3v3h-3zM308 264h3v3h-3zM332 264h3v3h-3zM338 264h9v3h-9zM350 264h3v3h-3zM356 264h6v3h-6zM368 264h3v3h-3zM308 261h3v3h-3zM338 261h9v3h-9zM350 261h3v3h-3zM359 261h3v3h-3zM368 261h3v3h-3zM263 258h3v3h-3zM275 258h15v3h-15zM266 255h3v3h-3zM281 255h6v3h-6zM275 252h3v3h-3zM290 252h6v3h-6zM302 252h3v3h-3zM317 252h3v3h-3zM269 249h9v3h-9zM281 249h3v3h-3zM290 249h3v3h-3zM308 249h6v3h-6zM323 249h3v3h-3zM335 249h3v3h-3zM347 249h3v3h-3zM353 249h18v3h-18zM380 249h6v3h-6zM269 246h18v3h-18zM290 246h24v3h-24zM272 243h6v3h-6zM281 234h6v3h-6zM290 234h3v3h-3zM299 234h9v3h-9zM311 234h18v3h-18zM332 234h3v3h-3zM338 234h15v3h-15zM356 234h3v3h-3zM365 234h3v3h-3zM287 231h3v3h-3zM302 231h3v3h-3zM323 216h9v3h-9z" class="s1 fill" style="opacity:0.7"/><path d="M266 267h3v3h-3zM272 267h3v3h-3zM278 267h15v3h-15zM305 267h3v3h-3zM263 264h45v3h-45zM311 264h21v3h-21zM347 264h3v3h-3zM263 261h45v3h-45zM311 261h21v3h-21zM347 261h3v3h-3zM266 258h6v3h-6zM284 252h3v3h-3zM278 249h3v3h-3zM284 249h6v3h-6zM293 249h15v3h-15zM314 249h9v3h-9zM326 249h9v3h-9zM338 249h9v3h-9zM287 246h3v3h-3zM308 234h3v3h-3z" class="s1 fill" style="opacity:1"/><text x="66.0" y="220.0" class="t b" text-anchor="end" >shimmer</text><text x="66.0" y="237.0" class="t sm" text-anchor="end" >20 %</text><text x="162" y="22" class="t b" text-anchor="middle">space <tspan class="sm" style="font-weight:400">35 %</tspan></text><text x="74.0" y="294.0" class="t sm" text-anchor="start" >0 s</text><text x="251.0" y="294.0" class="t sm" text-anchor="end" >3 s</text><text x="348" y="22" class="t b" text-anchor="middle">space <tspan class="sm" style="font-weight:400">70 %</tspan></text><text x="260.0" y="294.0" class="t sm" text-anchor="start" >0 s</text><text x="437.0" y="294.0" class="t sm" text-anchor="end" >3 s</text><text x="255.0" y="318.0" class="t sm" text-anchor="middle" >Up = higher notes. Stronger colour = louder</text></svg></div>
+
+<p class="cap">The reverb of one short note in <strong>pitch</strong> mode, measured. The upper row climbs to higher notes; the right column lasts longer.</p>
+<ul>
+<li>The higher <strong>shimmer</strong> is, the sooner the original note is replaced by the changed sound. The reverb also seems shorter.</li>
+<li><strong>space</strong> moves room size and reverb length together. Hover over the knob to see the actual size and time in seconds.</li>
+<li>For a long tail with just a little sparkle, raise <strong>space</strong> and lower <strong>shimmer</strong>.</li>
+</ul>
+<h2 id="the-six-modes">The six modes<a class="headerlink" href="#the-six-modes" title="Permanent link">&para;</a></h2>
+<p>Press the <strong>mode</strong> button <span class="k" data-k="B">B</span> to step to the next mode, or click a mode name directly. The same short note turns into six different reverbs:</p>
+<div class="figw" style="--w:440px"><svg class="fig" style="min-width:0;max-width:550px" viewBox="0 0 440 470" role="img" aria-label="How the reverb of one short note changes in each mode" xmlns="http://www.w3.org/2000/svg"><text x="26.0" y="17.0" class="t b" text-anchor="start" >clean</text><text x="78.0" y="17.0" class="t sm" text-anchor="start" >one note, fading</text><rect x="26.0" y="24.0" width="198.0" height="111.0" rx="4" class="pl"/><path d="M53 132h3v3h-3zM59 132h3v3h-3zM65 132h9v3h-9zM77 132h12v3h-12zM92 132h6v3h-6zM101 132h6v3h-6zM50 129h9v3h-9zM62 129h3v3h-3zM71 129h3v3h-3zM77 129h12v3h-12zM92 129h9v3h-9zM77 126h15v3h-15zM95 126h6v3h-6zM113 126h6v3h-6zM80 123h3v3h-3zM86 123h3v3h-3zM92 123h27v3h-27zM125 123h3v3h-3zM26 120h3v3h-3zM119 120h3v3h-3zM125 120h6v3h-6zM134 120h6v3h-6zM146 120h15v3h-15zM170 120h3v3h-3zM26 117h3v3h-3zM182 117h30v3h-30zM218 117h6v3h-6zM107 114h3v3h-3zM125 114h3v3h-3zM131 114h12v3h-12zM152 114h9v3h-9zM164 114h9v3h-9zM56 111h3v3h-3zM68 111h6v3h-6zM77 111h15v3h-15zM95 111h3v3h-3zM101 111h9v3h-9zM50 108h12v3h-12zM65 108h9v3h-9zM77 108h15v3h-15zM107 108h3v3h-3zM41 105h3v3h-3zM50 105h9v3h-9zM62 105h3v3h-3zM68 105h6v3h-6zM29 102h6v3h-6zM38 102h6v3h-6zM50 102h3v3h-3zM56 102h3v3h-3zM32 99h15v3h-15zM32 96h12v3h-12zM32 93h3v3h-3z" class="s1 fill" style="opacity:0.18"/><path d="M29 132h6v3h-6zM44 132h9v3h-9zM56 132h3v3h-3zM62 132h3v3h-3zM74 132h3v3h-3zM35 129h6v3h-6zM47 129h3v3h-3zM59 129h3v3h-3zM65 129h3v3h-3zM74 129h3v3h-3zM50 126h27v3h-27zM59 123h3v3h-3zM65 123h15v3h-15zM83 123h3v3h-3zM89 123h3v3h-3zM68 120h3v3h-3zM86 120h6v3h-6zM95 120h24v3h-24zM122 120h3v3h-3zM131 120h3v3h-3zM119 117h3v3h-3zM140 117h12v3h-12zM158 117h24v3h-24zM29 114h3v3h-3zM92 114h3v3h-3zM104 114h3v3h-3zM110 114h3v3h-3zM116 114h6v3h-6zM128 114h3v3h-3zM143 114h3v3h-3zM29 111h6v3h-6zM44 111h12v3h-12zM59 111h9v3h-9zM74 111h3v3h-3zM29 108h21v3h-21zM62 108h3v3h-3zM29 105h12v3h-12zM44 105h6v3h-6zM35 102h3v3h-3zM44 102h3v3h-3z" class="s1 fill" style="opacity:0.42"/><path d="M35 132h9v3h-9zM29 129h6v3h-6zM41 129h6v3h-6zM29 126h21v3h-21zM29 123h30v3h-30zM62 123h3v3h-3zM29 120h6v3h-6zM38 120h3v3h-3zM53 120h6v3h-6zM62 120h6v3h-6zM71 120h15v3h-15zM92 120h3v3h-3zM29 117h3v3h-3zM116 117h3v3h-3zM122 117h18v3h-18zM152 117h6v3h-6zM50 114h3v3h-3zM71 114h21v3h-21zM95 114h9v3h-9zM113 114h3v3h-3zM35 111h9v3h-9z" class="s1 fill" style="opacity:0.7"/><path d="M35 120h3v3h-3zM41 120h12v3h-12zM59 120h3v3h-3zM32 117h84v3h-84zM32 114h18v3h-18zM53 114h18v3h-18z" class="s1 fill" style="opacity:1"/><text x="236.0" y="17.0" class="t b" text-anchor="start" >pitch</text><text x="288.0" y="17.0" class="t sm" text-anchor="start" >climbs octave by octave</text><rect x="236.0" y="24.0" width="198.0" height="111.0" rx="4" class="pl"/><path d="M260 132h3v3h-3zM266 132h6v3h-6zM257 129h6v3h-6zM260 126h6v3h-6zM269 123h3v3h-3zM275 123h3v3h-3zM281 123h6v3h-6zM236 120h3v3h-3zM272 120h3v3h-3zM281 120h9v3h-9zM293 120h3v3h-3zM236 117h3v3h-3zM281 117h15v3h-15zM269 114h12v3h-12zM239 111h3v3h-3zM260 111h3v3h-3zM266 111h9v3h-9zM278 111h3v3h-3zM257 108h12v3h-12zM272 105h3v3h-3zM293 105h3v3h-3zM299 105h3v3h-3zM239 102h3v3h-3zM287 102h3v3h-3zM293 102h3v3h-3zM299 102h3v3h-3zM239 99h3v3h-3zM278 99h6v3h-6zM287 99h3v3h-3zM296 99h3v3h-3zM269 96h3v3h-3zM275 96h6v3h-6zM290 96h3v3h-3zM242 93h3v3h-3zM248 93h6v3h-6zM257 93h9v3h-9zM242 90h3v3h-3zM296 90h3v3h-3zM302 90h15v3h-15zM296 87h3v3h-3zM302 87h15v3h-15zM245 84h3v3h-3zM287 84h3v3h-3zM296 84h3v3h-3zM245 81h6v3h-6zM257 81h6v3h-6zM269 81h18v3h-18zM245 78h6v3h-6zM257 78h3v3h-3zM266 78h6v3h-6zM275 78h3v3h-3zM281 78h3v3h-3zM245 75h9v3h-9zM257 75h9v3h-9zM272 75h6v3h-6zM248 72h3v3h-3zM296 72h6v3h-6zM305 72h9v3h-9zM248 69h6v3h-6zM299 69h3v3h-3zM305 69h3v3h-3zM251 66h3v3h-3zM263 66h12v3h-12zM257 63h9v3h-9zM272 63h12v3h-12zM290 63h3v3h-3zM296 63h3v3h-3zM254 60h15v3h-15zM254 57h3v3h-3zM284 57h3v3h-3zM290 57h3v3h-3zM302 57h12v3h-12zM263 54h30v3h-30zM257 51h6v3h-6zM293 51h3v3h-3zM305 51h6v3h-6zM317 51h3v3h-3zM257 48h9v3h-9zM272 48h3v3h-3zM278 48h3v3h-3zM287 48h6v3h-6zM272 45h6v3h-6zM263 42h3v3h-3zM293 42h3v3h-3zM302 42h6v3h-6zM314 42h3v3h-3zM263 36h3v3h-3zM305 36h15v3h-15zM266 33h24v3h-24zM296 33h6v3h-6zM269 30h3v3h-3zM266 27h9v3h-9zM293 27h3v3h-3zM299 27h6v3h-6z" class="s1 fill" style="opacity:0.18"/><path d="M239 132h9v3h-9zM251 132h9v3h-9zM245 129h12v3h-12zM245 126h15v3h-15zM251 123h18v3h-18zM257 120h3v3h-3zM263 120h9v3h-9zM275 120h6v3h-6zM269 117h6v3h-6zM278 117h3v3h-3zM239 114h3v3h-3zM260 114h9v3h-9zM245 111h3v3h-3zM254 111h6v3h-6zM263 111h3v3h-3zM239 108h3v3h-3zM254 108h3v3h-3zM239 105h3v3h-3zM263 105h3v3h-3zM278 105h15v3h-15zM272 102h3v3h-3zM278 102h9v3h-9zM290 102h3v3h-3zM242 99h3v3h-3zM269 99h9v3h-9zM284 99h3v3h-3zM242 96h6v3h-6zM251 96h3v3h-3zM260 96h9v3h-9zM272 96h3v3h-3zM245 93h3v3h-3zM254 93h3v3h-3zM245 90h3v3h-3zM260 90h3v3h-3zM266 90h3v3h-3zM275 90h21v3h-21zM299 90h3v3h-3zM245 87h6v3h-6zM266 87h3v3h-3zM275 87h21v3h-21zM299 87h3v3h-3zM272 84h6v3h-6zM281 84h6v3h-6zM290 84h6v3h-6zM251 81h6v3h-6zM263 81h6v3h-6zM251 78h6v3h-6zM254 75h3v3h-3zM251 72h3v3h-3zM266 72h30v3h-30zM302 72h3v3h-3zM263 69h12v3h-12zM278 69h3v3h-3zM284 69h9v3h-9zM266 63h6v3h-6zM257 57h6v3h-6zM275 57h9v3h-9zM287 57h3v3h-3zM293 57h9v3h-9zM278 51h3v3h-3zM287 51h6v3h-6zM296 51h9v3h-9zM275 48h3v3h-3zM281 48h6v3h-6zM266 42h3v3h-3zM281 42h12v3h-12zM296 42h6v3h-6zM266 36h9v3h-9zM281 36h24v3h-24zM275 27h3v3h-3zM281 27h12v3h-12zM296 27h3v3h-3z" class="s1 fill" style="opacity:0.42"/><path d="M248 132h3v3h-3zM239 129h6v3h-6zM239 126h6v3h-6zM239 123h12v3h-12zM239 120h6v3h-6zM248 120h6v3h-6zM260 120h3v3h-3zM239 117h3v3h-3zM263 117h6v3h-6zM275 117h3v3h-3zM245 114h6v3h-6zM257 114h3v3h-3zM242 111h3v3h-3zM248 111h6v3h-6zM242 108h12v3h-12zM242 105h9v3h-9zM254 105h9v3h-9zM266 105h6v3h-6zM275 105h3v3h-3zM242 102h3v3h-3zM263 102h9v3h-9zM275 102h3v3h-3zM263 99h6v3h-6zM248 96h3v3h-3zM254 96h6v3h-6zM248 90h12v3h-12zM263 90h3v3h-3zM269 90h6v3h-6zM251 87h15v3h-15zM269 87h6v3h-6zM248 84h3v3h-3zM263 84h9v3h-9zM278 84h3v3h-3zM254 72h12v3h-12zM254 69h9v3h-9zM275 69h3v3h-3zM281 69h3v3h-3zM263 57h12v3h-12zM263 51h3v3h-3zM269 51h9v3h-9zM281 51h6v3h-6zM269 42h12v3h-12zM275 36h6v3h-6zM278 27h3v3h-3z" class="s1 fill" style="opacity:0.7"/><path d="M245 120h3v3h-3zM254 120h3v3h-3zM242 117h21v3h-21zM242 114h3v3h-3zM251 114h6v3h-6zM251 105h3v3h-3zM245 102h18v3h-18zM245 99h18v3h-18zM251 84h12v3h-12zM266 51h3v3h-3z" class="s1 fill" style="opacity:1"/><text x="26.0" y="163.0" class="t b" text-anchor="start" >rectify</text><text x="84.0" y="163.0" class="t sm" text-anchor="start" >fills with grit</text><rect x="26.0" y="170.0" width="198.0" height="111.0" rx="4" class="pl"/><path d="M116 278h3v3h-3zM125 278h3v3h-3zM134 278h3v3h-3zM143 278h6v3h-6zM152 278h6v3h-6zM161 278h6v3h-6zM170 278h21v3h-21zM194 278h6v3h-6zM113 275h9v3h-9zM125 275h3v3h-3zM131 275h21v3h-21zM155 275h18v3h-18zM176 275h6v3h-6zM185 275h3v3h-3zM92 272h3v3h-3zM98 272h3v3h-3zM110 272h6v3h-6zM128 272h6v3h-6zM77 269h3v3h-3zM92 269h3v3h-3zM98 269h3v3h-3zM110 269h6v3h-6zM128 269h6v3h-6zM107 266h3v3h-3zM113 266h3v3h-3zM122 266h9v3h-9zM137 266h3v3h-3zM143 266h6v3h-6zM152 266h9v3h-9zM164 266h18v3h-18zM185 266h3v3h-3zM125 263h6v3h-6zM143 263h6v3h-6zM152 263h30v3h-30zM185 263h3v3h-3zM107 260h3v3h-3zM113 260h3v3h-3zM119 260h3v3h-3zM125 260h3v3h-3zM83 257h3v3h-3zM107 257h3v3h-3zM116 257h3v3h-3zM125 257h3v3h-3zM137 257h3v3h-3zM143 257h6v3h-6zM152 257h3v3h-3zM158 257h6v3h-6zM167 257h6v3h-6zM176 257h6v3h-6zM188 257h3v3h-3zM107 254h3v3h-3zM116 254h3v3h-3zM125 254h3v3h-3zM137 254h3v3h-3zM143 254h6v3h-6zM152 254h30v3h-30zM185 254h6v3h-6zM101 251h21v3h-21zM125 251h9v3h-9zM137 251h6v3h-6zM29 248h3v3h-3zM98 248h12v3h-12zM116 248h3v3h-3zM134 248h12v3h-12zM158 248h3v3h-3zM164 248h51v3h-51zM29 245h3v3h-3zM98 245h12v3h-12zM119 245h15v3h-15zM137 245h3v3h-3zM143 245h9v3h-9zM155 245h9v3h-9zM167 245h15v3h-15zM185 245h3v3h-3zM194 245h3v3h-3zM29 242h3v3h-3zM101 242h12v3h-12zM119 242h3v3h-3zM125 242h15v3h-15zM143 242h9v3h-9zM155 242h27v3h-27zM185 242h3v3h-3zM194 242h3v3h-3zM29 239h3v3h-3zM104 239h18v3h-18zM125 239h27v3h-27zM158 239h15v3h-15zM176 239h6v3h-6zM32 236h3v3h-3zM107 236h6v3h-6zM119 236h9v3h-9zM131 236h3v3h-3zM140 236h9v3h-9zM167 236h6v3h-6zM176 236h6v3h-6zM185 236h3v3h-3zM32 233h3v3h-3zM104 233h3v3h-3zM110 233h30v3h-30zM197 233h3v3h-3zM32 230h3v3h-3zM107 230h15v3h-15zM125 230h9v3h-9zM32 227h3v3h-3zM92 227h3v3h-3zM98 227h3v3h-3zM107 227h15v3h-15zM125 227h3v3h-3zM134 227h12v3h-12zM35 224h6v3h-6zM83 224h3v3h-3zM95 224h12v3h-12zM110 224h18v3h-18zM131 224h9v3h-9zM35 221h9v3h-9zM92 221h3v3h-3zM98 221h24v3h-24zM125 221h15v3h-15zM35 218h6v3h-6zM47 218h3v3h-3zM65 218h3v3h-3zM86 218h36v3h-36zM128 218h15v3h-15zM146 218h3v3h-3zM35 215h6v3h-6zM47 215h3v3h-3zM56 215h3v3h-3zM65 215h3v3h-3zM74 215h42v3h-42zM137 215h3v3h-3zM41 212h6v3h-6zM50 212h9v3h-9zM65 212h12v3h-12zM86 212h27v3h-27zM44 209h57v3h-57zM104 209h6v3h-6zM47 206h42v3h-42zM98 206h6v3h-6zM65 203h6v3h-6zM74 203h6v3h-6z" class="s1 fill" style="opacity:0.18"/><path d="M29 278h6v3h-6zM53 278h3v3h-3zM71 278h3v3h-3zM80 278h3v3h-3zM86 278h9v3h-9zM98 278h6v3h-6zM107 278h3v3h-3zM113 278h3v3h-3zM119 278h6v3h-6zM128 278h6v3h-6zM137 278h6v3h-6zM149 278h3v3h-3zM158 278h3v3h-3zM167 278h3v3h-3zM35 275h3v3h-3zM41 275h3v3h-3zM53 275h6v3h-6zM71 275h3v3h-3zM80 275h33v3h-33zM122 275h3v3h-3zM128 275h3v3h-3zM32 272h6v3h-6zM41 272h3v3h-3zM74 272h18v3h-18zM95 272h3v3h-3zM101 272h9v3h-9zM116 272h3v3h-3zM50 269h3v3h-3zM68 269h3v3h-3zM74 269h3v3h-3zM80 269h12v3h-12zM95 269h3v3h-3zM101 269h9v3h-9zM116 269h3v3h-3zM38 266h3v3h-3zM71 266h3v3h-3zM77 266h9v3h-9zM89 266h18v3h-18zM110 266h3v3h-3zM116 266h6v3h-6zM131 266h6v3h-6zM140 266h3v3h-3zM149 266h3v3h-3zM89 263h6v3h-6zM98 263h27v3h-27zM131 263h12v3h-12zM149 263h3v3h-3zM71 260h3v3h-3zM77 260h3v3h-3zM83 260h24v3h-24zM110 260h3v3h-3zM116 260h3v3h-3zM29 257h6v3h-6zM68 257h15v3h-15zM86 257h21v3h-21zM110 257h6v3h-6zM119 257h6v3h-6zM128 257h9v3h-9zM140 257h3v3h-3zM149 257h3v3h-3zM29 254h3v3h-3zM68 254h39v3h-39zM110 254h6v3h-6zM119 254h6v3h-6zM128 254h9v3h-9zM140 254h3v3h-3zM149 254h3v3h-3zM29 251h9v3h-9zM47 251h3v3h-3zM65 251h3v3h-3zM74 251h27v3h-27zM122 251h3v3h-3zM83 248h6v3h-6zM92 248h6v3h-6zM110 248h6v3h-6zM119 248h15v3h-15zM32 245h3v3h-3zM56 245h3v3h-3zM62 245h3v3h-3zM74 245h3v3h-3zM80 245h18v3h-18zM110 245h9v3h-9zM32 242h6v3h-6zM41 242h3v3h-3zM68 242h3v3h-3zM74 242h27v3h-27zM113 242h6v3h-6zM32 239h3v3h-3zM80 239h6v3h-6zM89 239h15v3h-15zM122 239h3v3h-3zM35 236h9v3h-9zM59 236h6v3h-6zM71 236h3v3h-3zM77 236h6v3h-6zM86 236h21v3h-21zM113 236h6v3h-6zM128 236h3v3h-3zM134 236h6v3h-6zM35 233h6v3h-6zM71 233h3v3h-3zM77 233h6v3h-6zM86 233h18v3h-18zM107 233h3v3h-3zM35 230h6v3h-6zM53 230h6v3h-6zM68 230h3v3h-3zM74 230h33v3h-33zM35 227h9v3h-9zM47 227h9v3h-9zM71 227h21v3h-21zM95 227h3v3h-3zM101 227h6v3h-6zM122 227h3v3h-3zM128 227h6v3h-6zM41 224h3v3h-3zM47 224h6v3h-6zM56 224h27v3h-27zM86 224h9v3h-9zM107 224h3v3h-3zM44 221h48v3h-48zM95 221h3v3h-3zM41 218h6v3h-6zM50 218h15v3h-15zM68 218h18v3h-18zM41 215h6v3h-6zM50 215h6v3h-6zM59 215h6v3h-6zM68 215h6v3h-6zM47 212h3v3h-3zM59 212h6v3h-6zM77 212h9v3h-9z" class="s1 fill" style="opacity:0.42"/><path d="M35 278h9v3h-9zM47 278h6v3h-6zM56 278h15v3h-15zM74 278h6v3h-6zM83 278h3v3h-3zM95 278h3v3h-3zM104 278h3v3h-3zM110 278h3v3h-3zM29 275h6v3h-6zM38 275h3v3h-3zM44 275h9v3h-9zM59 275h12v3h-12zM74 275h6v3h-6zM29 272h3v3h-3zM38 272h3v3h-3zM44 272h30v3h-30zM29 269h21v3h-21zM53 269h15v3h-15zM71 269h3v3h-3zM29 266h6v3h-6zM41 266h3v3h-3zM50 266h12v3h-12zM68 266h3v3h-3zM74 266h3v3h-3zM86 266h3v3h-3zM29 263h3v3h-3zM71 263h6v3h-6zM80 263h9v3h-9zM95 263h3v3h-3zM29 260h3v3h-3zM35 260h6v3h-6zM50 260h6v3h-6zM59 260h12v3h-12zM74 260h3v3h-3zM80 260h3v3h-3zM35 257h33v3h-33zM32 254h36v3h-36zM38 251h9v3h-9zM50 251h15v3h-15zM68 251h6v3h-6zM32 248h6v3h-6zM68 248h3v3h-3zM77 248h6v3h-6zM89 248h3v3h-3zM35 245h21v3h-21zM59 245h3v3h-3zM65 245h9v3h-9zM77 245h3v3h-3zM38 242h3v3h-3zM44 242h24v3h-24zM71 242h3v3h-3zM35 239h6v3h-6zM47 239h6v3h-6zM59 239h3v3h-3zM65 239h3v3h-3zM71 239h9v3h-9zM86 239h3v3h-3zM44 236h15v3h-15zM65 236h6v3h-6zM74 236h3v3h-3zM83 236h3v3h-3zM44 233h27v3h-27zM74 233h3v3h-3zM83 233h3v3h-3zM44 230h9v3h-9zM59 230h9v3h-9zM71 230h3v3h-3zM44 227h3v3h-3zM56 227h15v3h-15zM44 224h3v3h-3zM53 224h3v3h-3z" class="s1 fill" style="opacity:0.7"/><path d="M44 278h3v3h-3zM35 266h3v3h-3zM44 266h6v3h-6zM62 266h6v3h-6zM32 263h39v3h-39zM77 263h3v3h-3zM32 260h3v3h-3zM41 260h9v3h-9zM56 260h3v3h-3zM38 248h30v3h-30zM71 248h6v3h-6zM41 239h6v3h-6zM53 239h6v3h-6zM62 239h3v3h-3zM68 239h3v3h-3zM41 233h3v3h-3zM41 230h3v3h-3z" class="s1 fill" style="opacity:1"/><text x="236.0" y="163.0" class="t b" text-anchor="start" >grain</text><text x="288.0" y="163.0" class="t sm" text-anchor="start" >climbs in a scattered way</text><rect x="236.0" y="170.0" width="198.0" height="111.0" rx="4" class="pl"/><path d="M254 278h6v3h-6zM263 278h3v3h-3zM269 278h3v3h-3zM254 275h18v3h-18zM260 272h12v3h-12zM236 269h3v3h-3zM260 269h12v3h-12zM236 266h3v3h-3zM266 266h3v3h-3zM272 266h3v3h-3zM278 266h6v3h-6zM236 263h3v3h-3zM278 263h6v3h-6zM287 263h3v3h-3zM293 263h3v3h-3zM272 260h9v3h-9zM266 257h9v3h-9zM266 254h9v3h-9zM278 254h3v3h-3zM275 251h3v3h-3zM293 251h3v3h-3zM239 248h3v3h-3zM287 248h3v3h-3zM293 248h3v3h-3zM239 245h3v3h-3zM284 245h3v3h-3zM269 242h15v3h-15zM242 239h3v3h-3zM275 239h12v3h-12zM245 236h3v3h-3zM251 236h6v3h-6zM272 236h18v3h-18zM245 233h6v3h-6zM302 233h9v3h-9zM314 233h3v3h-3zM248 230h3v3h-3zM305 230h3v3h-3zM251 227h12v3h-12zM269 227h3v3h-3zM275 227h9v3h-9zM287 227h3v3h-3zM254 224h3v3h-3zM260 224h3v3h-3zM266 224h15v3h-15zM290 224h3v3h-3zM263 221h3v3h-3zM269 221h9v3h-9zM281 221h12v3h-12zM260 218h6v3h-6zM305 218h12v3h-12zM263 215h3v3h-3zM308 215h12v3h-12zM272 212h6v3h-6zM281 212h12v3h-12zM290 206h3v3h-3zM284 203h12v3h-12zM299 203h12v3h-12zM275 200h3v3h-3zM311 200h12v3h-12zM284 197h3v3h-3zM290 197h6v3h-6zM290 185h12v3h-12zM305 185h15v3h-15zM293 182h3v3h-3zM299 182h6v3h-6z" class="s1 fill" style="opacity:0.18"/><path d="M239 278h15v3h-15zM245 275h9v3h-9zM245 272h15v3h-15zM251 269h9v3h-9zM257 266h3v3h-3zM263 266h3v3h-3zM269 266h3v3h-3zM275 266h3v3h-3zM269 263h9v3h-9zM263 260h9v3h-9zM239 257h6v3h-6zM254 257h12v3h-12zM239 254h6v3h-6zM248 254h3v3h-3zM254 254h12v3h-12zM239 251h6v3h-6zM257 251h3v3h-3zM272 251h3v3h-3zM278 251h3v3h-3zM242 248h3v3h-3zM281 248h6v3h-6zM290 248h3v3h-3zM242 245h9v3h-9zM278 245h6v3h-6zM242 242h27v3h-27zM245 239h30v3h-30zM257 236h15v3h-15zM251 233h6v3h-6zM293 233h9v3h-9zM251 230h6v3h-6zM293 230h12v3h-12zM263 227h6v3h-6zM272 227h3v3h-3zM263 224h3v3h-3zM266 218h18v3h-18zM287 218h18v3h-18zM266 215h3v3h-3zM296 215h12v3h-12zM296 203h3v3h-3zM278 200h6v3h-6zM287 200h24v3h-24zM302 185h3v3h-3z" class="s1 fill" style="opacity:0.42"/><path d="M239 275h6v3h-6zM239 272h6v3h-6zM239 269h12v3h-12zM242 266h3v3h-3zM248 266h6v3h-6zM260 266h3v3h-3zM263 263h6v3h-6zM239 260h3v3h-3zM245 260h3v3h-3zM257 260h6v3h-6zM245 257h9v3h-9zM245 254h3v3h-3zM251 254h3v3h-3zM245 251h6v3h-6zM254 251h3v3h-3zM260 251h12v3h-12zM245 248h6v3h-6zM272 248h9v3h-9zM263 245h15v3h-15zM257 233h9v3h-9zM278 233h15v3h-15zM257 230h9v3h-9zM278 230h15v3h-15zM284 218h3v3h-3zM269 215h27v3h-27zM284 200h3v3h-3z" class="s1 fill" style="opacity:0.7"/><path d="M239 266h3v3h-3zM245 266h3v3h-3zM254 266h3v3h-3zM239 263h24v3h-24zM242 260h3v3h-3zM248 260h9v3h-9zM251 251h3v3h-3zM251 248h21v3h-21zM251 245h12v3h-12zM266 233h12v3h-12zM266 230h12v3h-12z" class="s1 fill" style="opacity:1"/><text x="26.0" y="309.0" class="t b" text-anchor="start" >warp</text><text x="78.0" y="309.0" class="t sm" text-anchor="start" >same note, buzzier</text><rect x="26.0" y="316.0" width="198.0" height="111.0" rx="4" class="pl"/><path d="M50 424h6v3h-6zM59 424h3v3h-3zM65 424h9v3h-9zM77 424h6v3h-6zM86 424h3v3h-3zM92 424h6v3h-6zM104 424h3v3h-3zM50 421h15v3h-15zM71 421h3v3h-3zM77 421h12v3h-12zM92 421h3v3h-3zM77 418h15v3h-15zM116 418h3v3h-3zM80 415h15v3h-15zM98 415h9v3h-9zM110 415h3v3h-3zM116 415h3v3h-3zM125 415h3v3h-3zM26 412h3v3h-3zM119 412h12v3h-12zM134 412h3v3h-3zM146 412h9v3h-9zM26 409h3v3h-3zM164 409h3v3h-3zM176 409h33v3h-33zM221 409h3v3h-3zM107 406h3v3h-3zM125 406h3v3h-3zM131 406h12v3h-12zM152 406h9v3h-9zM167 406h3v3h-3zM56 403h3v3h-3zM68 403h6v3h-6zM77 403h3v3h-3zM86 403h6v3h-6zM101 403h6v3h-6zM56 400h18v3h-18zM83 400h6v3h-6zM53 397h24v3h-24zM83 397h6v3h-6zM110 397h3v3h-3zM29 394h3v3h-3zM107 394h3v3h-3zM128 394h3v3h-3zM134 394h3v3h-3zM140 394h6v3h-6zM149 394h18v3h-18zM170 394h3v3h-3zM29 391h6v3h-6zM56 391h6v3h-6zM65 391h6v3h-6zM80 391h3v3h-3zM92 391h3v3h-3zM98 391h3v3h-3zM107 391h9v3h-9zM125 391h6v3h-6zM29 388h12v3h-12zM44 388h9v3h-9zM56 388h15v3h-15zM74 388h9v3h-9zM86 388h3v3h-3zM32 385h9v3h-9zM59 385h3v3h-3zM83 385h9v3h-9zM101 385h6v3h-6zM110 385h15v3h-15zM32 382h12v3h-12zM47 382h36v3h-36zM86 382h3v3h-3zM92 382h9v3h-9zM110 382h3v3h-3zM32 379h6v3h-6zM50 379h3v3h-3zM80 379h30v3h-30zM116 379h3v3h-3zM32 376h6v3h-6zM56 376h6v3h-6zM71 376h3v3h-3zM77 376h6v3h-6zM89 376h6v3h-6zM101 376h3v3h-3zM113 376h6v3h-6zM35 373h6v3h-6zM44 373h3v3h-3zM53 373h3v3h-3zM62 373h6v3h-6zM71 373h15v3h-15zM89 373h6v3h-6zM113 373h6v3h-6zM41 370h12v3h-12zM56 370h21v3h-21zM80 370h15v3h-15zM98 370h3v3h-3zM35 367h3v3h-3zM41 367h12v3h-12zM56 367h6v3h-6zM65 367h27v3h-27zM98 367h3v3h-3zM41 364h3v3h-3zM47 364h27v3h-27zM83 364h6v3h-6zM35 361h12v3h-12zM50 361h3v3h-3zM56 361h24v3h-24zM35 358h18v3h-18zM56 358h3v3h-3zM41 355h6v3h-6zM41 352h9v3h-9zM53 352h3v3h-3z" class="s1 fill" style="opacity:0.18"/><path d="M29 424h6v3h-6zM44 424h6v3h-6zM56 424h3v3h-3zM62 424h3v3h-3zM74 424h3v3h-3zM35 421h6v3h-6zM47 421h3v3h-3zM65 421h3v3h-3zM74 421h3v3h-3zM50 418h27v3h-27zM53 415h3v3h-3zM59 415h3v3h-3zM65 415h15v3h-15zM68 412h3v3h-3zM86 412h3v3h-3zM95 412h24v3h-24zM131 412h3v3h-3zM137 412h3v3h-3zM119 409h6v3h-6zM140 409h12v3h-12zM158 409h6v3h-6zM167 409h9v3h-9zM92 406h6v3h-6zM101 406h6v3h-6zM110 406h12v3h-12zM128 406h3v3h-3zM143 406h3v3h-3zM29 403h3v3h-3zM35 403h3v3h-3zM47 403h9v3h-9zM59 403h9v3h-9zM74 403h3v3h-3zM29 400h3v3h-3zM38 400h3v3h-3zM44 400h12v3h-12zM29 397h24v3h-24zM32 394h6v3h-6zM83 394h3v3h-3zM98 394h9v3h-9zM110 394h18v3h-18zM131 394h3v3h-3zM137 394h3v3h-3zM35 391h6v3h-6zM47 391h9v3h-9zM62 391h3v3h-3zM71 391h9v3h-9zM86 391h6v3h-6zM95 391h3v3h-3zM41 388h3v3h-3zM53 388h3v3h-3zM41 385h3v3h-3zM47 385h6v3h-6zM56 385h3v3h-3zM65 385h18v3h-18zM92 385h9v3h-9zM107 385h3v3h-3zM44 382h3v3h-3zM38 379h3v3h-3zM44 379h6v3h-6zM53 379h27v3h-27zM38 376h18v3h-18zM62 376h9v3h-9zM74 376h3v3h-3zM41 373h3v3h-3zM47 373h6v3h-6zM56 373h6v3h-6zM68 373h3v3h-3zM35 370h6v3h-6zM53 370h3v3h-3zM38 367h3v3h-3zM53 367h3v3h-3zM44 364h3v3h-3zM47 361h3v3h-3z" class="s1 fill" style="opacity:0.42"/><path d="M35 424h9v3h-9zM29 421h6v3h-6zM41 421h6v3h-6zM29 418h21v3h-21zM29 415h24v3h-24zM56 415h3v3h-3zM62 415h3v3h-3zM29 412h6v3h-6zM38 412h3v3h-3zM53 412h6v3h-6zM62 412h6v3h-6zM71 412h15v3h-15zM89 412h6v3h-6zM29 409h3v3h-3zM101 409h3v3h-3zM116 409h3v3h-3zM125 409h15v3h-15zM152 409h6v3h-6zM29 406h3v3h-3zM35 406h3v3h-3zM71 406h21v3h-21zM98 406h3v3h-3zM32 403h3v3h-3zM38 403h9v3h-9zM32 400h6v3h-6zM41 400h3v3h-3zM50 394h6v3h-6zM65 394h3v3h-3zM74 394h9v3h-9zM86 394h12v3h-12zM41 391h6v3h-6zM44 385h3v3h-3zM53 385h3v3h-3zM62 385h3v3h-3zM41 379h3v3h-3z" class="s1 fill" style="opacity:0.7"/><path d="M35 412h3v3h-3zM41 412h12v3h-12zM59 412h3v3h-3zM32 409h69v3h-69zM104 409h12v3h-12zM32 406h3v3h-3zM38 406h33v3h-33zM38 394h12v3h-12zM56 394h9v3h-9zM68 394h6v3h-6z" class="s1 fill" style="opacity:1"/><text x="236.0" y="309.0" class="t b" text-anchor="start" >ring</text><text x="288.0" y="309.0" class="t sm" text-anchor="start" >unrelated notes, bell-like</text><rect x="236.0" y="316.0" width="198.0" height="111.0" rx="4" class="pl"/><path d="M242 424h6v3h-6zM257 424h3v3h-3zM263 424h3v3h-3zM275 424h6v3h-6zM257 421h3v3h-3zM263 421h6v3h-6zM272 421h9v3h-9zM284 421h9v3h-9zM245 418h3v3h-3zM251 418h3v3h-3zM257 418h6v3h-6zM266 418h3v3h-3zM272 418h21v3h-21zM248 415h3v3h-3zM260 415h3v3h-3zM266 415h21v3h-21zM290 415h6v3h-6zM275 412h3v3h-3zM293 412h3v3h-3zM299 412h3v3h-3zM305 412h3v3h-3zM311 412h6v3h-6zM323 412h3v3h-3zM329 412h3v3h-3zM335 412h3v3h-3zM329 409h6v3h-6zM341 409h9v3h-9zM311 406h3v3h-3zM323 406h15v3h-15zM341 406h3v3h-3zM347 406h6v3h-6zM356 406h3v3h-3zM284 403h3v3h-3zM293 403h3v3h-3zM302 403h12v3h-12zM320 403h3v3h-3zM326 403h3v3h-3zM272 400h24v3h-24zM239 397h6v3h-6zM254 397h3v3h-3zM260 397h6v3h-6zM269 397h15v3h-15zM239 394h3v3h-3zM251 394h6v3h-6zM260 394h9v3h-9zM242 391h6v3h-6zM251 391h21v3h-21zM254 388h18v3h-18zM275 388h3v3h-3zM278 385h3v3h-3zM290 385h3v3h-3zM305 385h36v3h-36zM347 385h3v3h-3zM353 385h3v3h-3zM329 382h15v3h-15zM347 382h9v3h-9zM365 382h6v3h-6zM239 379h6v3h-6zM254 379h6v3h-6zM266 379h3v3h-3zM272 379h3v3h-3zM278 379h9v3h-9zM305 379h3v3h-3zM239 376h9v3h-9zM251 376h24v3h-24zM290 373h3v3h-3zM296 373h6v3h-6zM308 373h9v3h-9zM326 373h6v3h-6zM335 373h3v3h-3zM362 373h3v3h-3zM296 370h3v3h-3zM326 370h12v3h-12zM356 370h9v3h-9zM377 370h3v3h-3zM242 367h3v3h-3zM248 367h15v3h-15zM332 364h12v3h-12zM347 364h6v3h-6zM245 361h24v3h-24zM272 361h15v3h-15zM308 361h3v3h-3zM245 358h3v3h-3zM335 358h9v3h-9zM359 358h3v3h-3zM251 355h9v3h-9zM263 355h9v3h-9zM278 355h6v3h-6zM290 355h3v3h-3zM284 352h3v3h-3zM317 352h3v3h-3zM326 352h6v3h-6zM338 352h15v3h-15zM254 349h3v3h-3zM287 349h3v3h-3zM296 349h15v3h-15zM314 349h9v3h-9zM326 349h6v3h-6zM335 349h6v3h-6zM251 346h6v3h-6zM299 346h3v3h-3zM305 346h18v3h-18zM260 343h3v3h-3zM266 343h12v3h-12zM281 343h3v3h-3zM287 343h21v3h-21zM311 343h6v3h-6zM269 340h15v3h-15zM293 340h3v3h-3zM311 340h6v3h-6zM278 337h3v3h-3zM284 337h6v3h-6zM293 337h6v3h-6z" class="s1 fill" style="opacity:0.18"/><path d="M239 424h3v3h-3zM248 424h9v3h-9zM242 421h15v3h-15zM242 418h3v3h-3zM248 418h3v3h-3zM254 418h3v3h-3zM242 415h3v3h-3zM251 415h9v3h-9zM263 415h3v3h-3zM254 412h3v3h-3zM269 412h6v3h-6zM281 412h6v3h-6zM290 412h3v3h-3zM296 412h3v3h-3zM302 412h3v3h-3zM308 412h3v3h-3zM293 409h3v3h-3zM305 409h9v3h-9zM320 409h9v3h-9zM335 409h6v3h-6zM239 406h3v3h-3zM287 406h3v3h-3zM293 406h3v3h-3zM305 406h6v3h-6zM314 406h9v3h-9zM338 406h3v3h-3zM239 403h3v3h-3zM257 403h3v3h-3zM263 403h21v3h-21zM287 403h6v3h-6zM296 403h6v3h-6zM239 400h3v3h-3zM245 400h27v3h-27zM245 397h9v3h-9zM257 397h3v3h-3zM266 397h3v3h-3zM242 394h9v3h-9zM257 394h3v3h-3zM239 391h3v3h-3zM248 391h3v3h-3zM239 388h15v3h-15zM266 385h3v3h-3zM293 385h3v3h-3zM302 385h3v3h-3zM293 382h3v3h-3zM302 382h27v3h-27zM245 379h9v3h-9zM260 379h6v3h-6zM269 379h3v3h-3zM248 376h3v3h-3zM239 373h3v3h-3zM278 373h3v3h-3zM293 373h3v3h-3zM305 373h3v3h-3zM320 373h6v3h-6zM239 370h3v3h-3zM290 370h6v3h-6zM299 370h3v3h-3zM305 370h21v3h-21zM242 364h6v3h-6zM284 364h3v3h-3zM302 364h30v3h-30zM269 361h3v3h-3zM284 358h3v3h-3zM293 358h3v3h-3zM302 358h33v3h-33zM248 352h6v3h-6zM281 352h3v3h-3zM287 352h3v3h-3zM296 352h3v3h-3zM308 352h9v3h-9zM320 352h6v3h-6zM332 352h6v3h-6zM257 349h12v3h-12zM275 349h3v3h-3zM281 349h6v3h-6zM290 349h6v3h-6zM311 349h3v3h-3zM257 346h30v3h-30zM290 346h9v3h-9zM302 346h3v3h-3zM284 343h3v3h-3zM284 340h6v3h-6z" class="s1 fill" style="opacity:0.42"/><path d="M239 421h3v3h-3zM239 418h3v3h-3zM239 415h3v3h-3zM245 415h3v3h-3zM239 412h6v3h-6zM248 412h6v3h-6zM257 412h12v3h-12zM278 412h3v3h-3zM287 412h3v3h-3zM239 409h3v3h-3zM269 409h3v3h-3zM281 409h12v3h-12zM296 409h9v3h-9zM314 409h6v3h-6zM266 406h3v3h-3zM272 406h15v3h-15zM290 406h3v3h-3zM296 406h9v3h-9zM254 403h3v3h-3zM260 403h3v3h-3zM242 400h3v3h-3zM239 385h3v3h-3zM251 385h3v3h-3zM272 385h6v3h-6zM281 385h9v3h-9zM296 385h6v3h-6zM239 382h3v3h-3zM266 382h3v3h-3zM272 382h6v3h-6zM281 382h12v3h-12zM296 382h6v3h-6zM248 373h3v3h-3zM257 373h3v3h-3zM266 373h3v3h-3zM272 373h6v3h-6zM281 373h9v3h-9zM302 373h3v3h-3zM266 370h3v3h-3zM272 370h18v3h-18zM302 370h3v3h-3zM248 364h3v3h-3zM281 364h3v3h-3zM287 364h15v3h-15zM248 358h6v3h-6zM260 358h3v3h-3zM269 358h15v3h-15zM287 358h6v3h-6zM296 358h6v3h-6zM254 352h27v3h-27zM290 352h6v3h-6zM299 352h9v3h-9zM269 349h6v3h-6zM278 349h3v3h-3zM287 346h3v3h-3z" class="s1 fill" style="opacity:0.7"/><path d="M245 412h3v3h-3zM242 409h27v3h-27zM272 409h9v3h-9zM242 406h24v3h-24zM269 406h3v3h-3zM242 403h12v3h-12zM242 385h9v3h-9zM254 385h12v3h-12zM269 385h3v3h-3zM242 382h24v3h-24zM269 382h3v3h-3zM278 382h3v3h-3zM242 373h6v3h-6zM251 373h6v3h-6zM260 373h6v3h-6zM269 373h3v3h-3zM242 370h24v3h-24zM269 370h3v3h-3zM251 364h30v3h-30zM254 358h6v3h-6zM263 358h6v3h-6z" class="s1 fill" style="opacity:1"/><text x="26.0" y="444.0" class="t sm" text-anchor="start" >0 s</text><text x="224.0" y="444.0" class="t sm" text-anchor="end" >3 s</text><text x="236.0" y="444.0" class="t sm" text-anchor="start" >0 s</text><text x="434.0" y="444.0" class="t sm" text-anchor="end" >3 s</text><line x1="14.0" y1="132.0" x2="14.0" y2="31.0" class="ar"/><path d="M14.0 28.0L11.0 34.3L17.0 34.3Z" class="arh"/><line x1="14.0" y1="278.0" x2="14.0" y2="177.0" class="ar"/><path d="M14.0 174.0L11.0 180.3L17.0 180.3Z" class="arh"/><line x1="14.0" y1="424.0" x2="14.0" y2="323.0" class="ar"/><path d="M14.0 320.0L11.0 326.3L17.0 326.3Z" class="arh"/><text x="220.0" y="464.0" class="t sm" text-anchor="middle" >Up = higher notes. Stronger colour = louder</text></svg></div>
+
+<p class="cap">Each at <strong>shimmer</strong> 50 %, <strong>space</strong> 55 % and <strong>pitch</strong> at its default position. Measured.</p>
+<p>What the <strong>pitch</strong> knob <span class="k" data-k="E">E</span> does depends on the mode.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What you hear</th>
+<th>What the <strong>pitch</strong> knob does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>clean</strong></td>
+<td>A plain reverb. <strong>shimmer</strong> has no effect either</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><strong>rectify</strong></td>
+<td>Rough and distorted, like rusty metal</td>
+<td>How much of the reverb is distorted, from 1/8 to all of it</td>
+</tr>
+<tr>
+<td><strong>warp</strong></td>
+<td>Same note, but thicker and buzzier</td>
+<td>How strong the buzz is</td>
+</tr>
+<tr>
+<td><strong>ring</strong></td>
+<td><strong>pitch</strong> knob right of 1 o'clock: bells and metal. Left of 10 o'clock: the reverb pulses louder and softer (tremolo)</td>
+<td>Speed of the movement, 0.5 Hz – 4.1 kHz</td>
+</tr>
+<tr>
+<td><strong>pitch</strong></td>
+<td>The note moves up or down in steps, one step per trip</td>
+<td>Size of each step, −2 to +2 octaves</td>
+</tr>
+<tr>
+<td><strong>grain</strong></td>
+<td>Like <strong>pitch</strong>, but scattered into small grains. A cloud of sound</td>
+<td>Size of each step, −2 to +2 octaves</td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>ring</strong>, more <strong>shimmer</strong> makes the pulse deeper. At 25 % it is a gentle wobble; at 100 % the reverb drops to silence between pulses.</p>
+<p>Not sure? Start with <strong>pitch</strong> and <strong>grain</strong>. <strong>rectify</strong> and <strong>warp</strong> are good for roughing up drums and bass.</p>
+<h2 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Control</th>
+<th>What it does</th>
+<th>Range (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k" data-k="A">A</span></td>
+<td><strong>shimmer</strong></td>
+<td>How strongly the chosen effect acts each time the sound goes around. The lit ray gets thicker with it</td>
+<td>0 – 100 % (50 %)</td>
+</tr>
+<tr>
+<td><span class="k" data-k="B">B</span></td>
+<td><strong>mode</strong></td>
+<td>Type of effect</td>
+<td>6 modes (pitch)</td>
+</tr>
+<tr>
+<td><span class="k" data-k="C">C</span></td>
+<td><strong>space</strong></td>
+<td>Room size and reverb length. Left is a small box, right is an enormous space</td>
+<td>0 – 100 % (55 %, about 3.9 s)</td>
+</tr>
+<tr>
+<td><span class="k" data-k="D">D</span></td>
+<td><strong>freeze</strong></td>
+<td>Press to hold the current reverb. Press again to release. Reopening the patch also releases it</td>
+<td>(off)</td>
+</tr>
+<tr>
+<td><span class="k" data-k="E">E</span></td>
+<td><strong>pitch</strong></td>
+<td>Depends on the mode; see the table above</td>
+<td>Depends on the mode (+12 semitones, one octave up)</td>
+</tr>
+<tr>
+<td><span class="k" data-k="F">F</span></td>
+<td><strong>damp</strong></td>
+<td>How quickly high sounds fade. Further right is rounder and softer</td>
+<td>0 – 100 % (40 %)</td>
+</tr>
+<tr>
+<td><span class="k" data-k="G">G</span></td>
+<td><strong>mix</strong></td>
+<td>Balance of original sound and reverb. Fully left is only the original, fully right only the reverb</td>
+<td>0 – 100 % (40 %)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hold-a-chord-and-play-over-it">Hold a chord and play over it<a class="headerlink" href="#hold-a-chord-and-play-over-it" title="Permanent link">&para;</a></h3>
+<p>Play a chord and press <strong>freeze</strong> <span class="k" data-k="D">D</span> while it rings. The reverb keeps sounding and the arcs beside <strong>space</strong> turn light blue.</p>
+<p>New notes do not enter the held reverb; you hear them dry on top. With <strong>mix</strong> fully right there is no dry sound, so keep it around 12 o'clock.</p>
+<p>While holding, turn <strong>space</strong> right to lower the pitch of the held reverb, or left to raise it. It stays there until you turn <strong>space</strong> back. The volume stays about the same.</p>
+<p>To hold a sound unchanged for a long time, use <strong>clean</strong>, <strong>pitch</strong> or <strong>grain</strong>. In <strong>rectify</strong>, <strong>warp</strong> and <strong>ring</strong>, the held reverb keeps changing slowly.</p>
+<h2 id="factory-presets">Factory presets<a class="headerlink" href="#factory-presets" title="Permanent link">&para;</a></h2>
+<p>Right-click the Refractor panel and open <strong>Preset</strong>. Eight presets are listed under <strong>Factory presets</strong>. Clicking one sets every knob, and replaces your right-click menu settings too.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Mode</th>
+<th>Sound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Octave shimmer</strong></td>
+<td>pitch</td>
+<td>Sparkle climbing in octaves. Try this one first</td>
+</tr>
+<tr>
+<td><strong>Fifth cathedral</strong></td>
+<td>pitch</td>
+<td>A grand cathedral climbing in fifths (C up to G)</td>
+</tr>
+<tr>
+<td><strong>Sinking choir</strong></td>
+<td>pitch</td>
+<td>Dark and heavy, sinking in octaves</td>
+</tr>
+<tr>
+<td><strong>Grain cloud</strong></td>
+<td>grain</td>
+<td>A wide cloud of high, drifting grains</td>
+</tr>
+<tr>
+<td><strong>Bell hall</strong></td>
+<td>ring</td>
+<td>A metallic, bell-like tail</td>
+</tr>
+<tr>
+<td><strong>Tremolo room</strong></td>
+<td>ring</td>
+<td>A room that pulses about four times a second</td>
+</tr>
+<tr>
+<td><strong>Rusted plate</strong></td>
+<td>rectify</td>
+<td>Short, rusty and rough</td>
+</tr>
+<tr>
+<td><strong>Plain hall</strong></td>
+<td>clean</td>
+<td>A hall with no extras</td>
+</tr>
+</tbody>
+</table>
+<h2 id="settings-to-try">Settings to try<a class="headerlink" href="#settings-to-try" title="Permanent link">&para;</a></h2>
+<p>Three of the factory presets. Gold rings mark the knobs that differ from the default. Leave any knob not listed at its default.</p>
+<div class="recipes">
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Refractor: choir"><image href="../assets/shots/refractor-choir.webp?v=b0649d84" x="0.0" y="0.0" width="120.0" height="380"/><circle class="ring" cx="36.0" cy="89.8" r="24.5"/><circle class="ring" cx="28.3" cy="164.2" r="20.0"/><circle class="ring" cx="20.1" cy="224.4" r="13.3"/><circle class="ring" cx="60.0" cy="224.4" r="13.3"/><circle class="ring" cx="99.9" cy="224.4" r="13.3"/></svg></div>
+<div>
+<h3 id="sinking-choir">Sinking choir<a class="headerlink" href="#sinking-choir" title="Permanent link">&para;</a></h3>
+<p>Notes sink an octave at a time and leave a shadow like a low choir. For high melodies and slow chords.</p>
+<p class="set"><span class="chip"><b>shimmer</b> 55%</span><span class="chip"><b>space</b> 68%</span><span class="chip"><b>pitch</b> -12 st</span><span class="chip"><b>damp</b> 25%</span><span class="chip"><b>mix</b> 50%</span></p>
+<p>If the low end builds up, lower <strong>shimmer</strong>.</p>
+</div>
+</div>
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Refractor: grain"><image href="../assets/shots/refractor-grain.webp?v=6baf258b" x="0.0" y="0.0" width="120.0" height="380"/><circle class="ring" cx="36.0" cy="89.8" r="24.5"/><circle class="ring" cx="99.9" cy="137.0" r="11.0"/><circle class="ring" cx="28.3" cy="164.2" r="20.0"/><circle class="ring" cx="60.0" cy="224.4" r="13.3"/><circle class="ring" cx="99.9" cy="224.4" r="13.3"/></svg></div>
+<div>
+<h3 id="grain-cloud">Grain cloud<a class="headerlink" href="#grain-cloud" title="Permanent link">&para;</a></h3>
+<p>Each note scatters into high grains that drift like a cloud. For sparse, single notes.</p>
+<p class="set"><span class="chip"><b>shimmer</b> 70%</span><span class="chip"><b>mode</b> grain</span><span class="chip"><b>space</b> 80%</span><span class="chip"><b>damp</b> 30%</span><span class="chip"><b>mix</b> 60%</span></p>
+<p>Too bright? Turn <strong>damp</strong> right.</p>
+</div>
+</div>
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Refractor: tremolo"><image href="../assets/shots/refractor-tremolo.webp?v=7938e51f" x="0.0" y="0.0" width="120.0" height="380"/><circle class="ring" cx="36.0" cy="89.8" r="24.5"/><circle class="ring" cx="99.9" cy="137.0" r="11.0"/><circle class="ring" cx="20.1" cy="224.4" r="13.3"/><circle class="ring" cx="99.9" cy="224.4" r="13.3"/></svg></div>
+<div>
+<h3 id="tremolo-room">Tremolo room<a class="headerlink" href="#tremolo-room" title="Permanent link">&para;</a></h3>
+<p>The reverb swells and fades about four times a second. For electric piano, organ and held notes.</p>
+<p class="set"><span class="chip"><b>shimmer</b> 80%</span><span class="chip"><b>mode</b> ring</span><span class="chip"><b>pitch</b> 4.02 Hz</span><span class="chip"><b>mix</b> 50%</span></p>
+<p>For a clearer pulse, turn <strong>mix</strong> right. Turn <strong>pitch</strong> right for a faster pulse, which eventually becomes bell tones.</p>
+</div>
+</div>
+</div>
+<h2 id="jacks">Jacks<a class="headerlink" href="#jacks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Jack</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k n" data-k="1">1</span></td>
+<td><strong>space</strong> in</td>
+<td>+1 V adds 10 %</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="2">2</span></td>
+<td><strong>shimmer</strong> in</td>
+<td>+1 V adds 10 %</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="3">3</span></td>
+<td><strong>v/oct</strong> in</td>
+<td>In <strong>pitch</strong> and <strong>grain</strong>, +1 V raises it one octave. Knob and jack together stop at ±2 octaves, so set <strong>pitch</strong> to 12 o'clock (0) for the widest range. In <strong>ring</strong>, +1 V doubles the speed. In <strong>rectify</strong> and <strong>warp</strong>, +1 V equals turning the knob 10 % right</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="4">4</span></td>
+<td><strong>freeze</strong> in</td>
+<td>Each <abbr title="A very short on signal that starts something">trigger</abbr> switches freeze on or off</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="5">5</span></td>
+<td><strong>in L / in R</strong></td>
+<td>Audio. <strong>in L</strong> alone feeds both sides</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="6">6</span></td>
+<td><strong>out L / out R</strong></td>
+<td>Audio</td>
+</tr>
+</tbody>
+</table>
+<h2 id="right-click-menu">Right-click menu<a class="headerlink" href="#right-click-menu" title="Permanent link">&para;</a></h2>
+<p>You can ignore this at first. Open it when you want to set size and length separately.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Room size</strong></td>
+<td>Changes only the size of the room</td>
+<td>×1.15</td>
+</tr>
+<tr>
+<td><strong>Decay time</strong></td>
+<td>Changes only the length of the reverb</td>
+<td>about 3.9 s</td>
+</tr>
+<tr>
+<td><strong>Low decay</strong></td>
+<td>Reverb length of low sounds compared with the middle range (×0.5 – ×2)</td>
+<td>×1</td>
+</tr>
+<tr>
+<td><strong>Pre-delay</strong></td>
+<td>Gap before the reverb starts. Longer keeps the original sound clearer (0 – 250 ms)</td>
+<td>10 ms</td>
+</tr>
+<tr>
+<td><strong>Output level</strong></td>
+<td>Overall volume</td>
+<td>0 dB</td>
+</tr>
+<tr>
+<td><strong>Pitch interval</strong></td>
+<td>Sets <strong>pitch</strong> to an octave, a fifth and so on</td>
+<td>+1 oct</td>
+</tr>
+<tr>
+<td><strong>Quantize pitch to semitones</strong></td>
+<td>Snaps <strong>pitch</strong> and <strong>grain</strong> to whole semitones</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Space <abbr title="Control voltage: a signal that turns a knob for you">CV</abbr> amount / Shimmer <abbr title="Control voltage: a signal that turns a knob for you">CV</abbr> amount</strong></td>
+<td>How strongly jacks <span class="k n" data-k="1">1</span> and <span class="k n" data-k="2">2</span> act. Negative values reverse them</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td><strong>Freeze jack</strong></td>
+<td><strong>Trigger toggles</strong> switches on each signal. <strong>Hold while high</strong> freezes only while the signal is on</td>
+<td>Trigger toggles</td>
+</tr>
+<tr>
+<td><strong>Echo pattern</strong></td>
+<td><strong>Dense</strong> is thick. <strong>Smooth</strong> distorts more gently</td>
+<td>Dense</td>
+</tr>
+<tr>
+<td><strong>Chorus motion</strong></td>
+<td>Slow movement inside the reverb</td>
+<td>Subtle</td>
+</tr>
+<tr>
+<td><strong>Keep the 2.0 sound</strong></td>
+<td>For patches made with old test versions. Leave it off</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h2 id="good-to-know">Good to know<a class="headerlink" href="#good-to-know" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>shimmer and pitch do nothing.</strong> You are in <strong>clean</strong> mode. Pick another with <strong>mode</strong> <span class="k" data-k="B">B</span>.</li>
+<li><strong>New notes get no reverb.</strong> While <strong>freeze</strong> <span class="k" data-k="D">D</span> is lit, new sound does not enter the reverb. Press it again.</li>
+<li><strong>The high octaves are piercing.</strong> Turn <strong>damp</strong> <span class="k" data-k="F">F</span> right or lower <strong>shimmer</strong> <span class="k" data-k="A">A</span>.</li>
+<li><strong>I want a long reverb, but it fades quickly.</strong> A high <strong>shimmer</strong> makes the tail seem shorter. Lower it to around 20 % and raise <strong>space</strong> <span class="k" data-k="C">C</span>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../spatial360/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Spatial 360">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Spatial 360
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../loop/" class="md-footer__link md-footer__link--next" aria-label="Next: Loop">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Loop
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.footer", "search.highlight", "toc.follow", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/manual.js"></script>
+      
+    
+  </body>
+</html>

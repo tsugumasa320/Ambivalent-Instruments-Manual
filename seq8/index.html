@@ -1,0 +1,2047 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User manual for the Ambivalent Instruments modules for VCV Rack">
+      
+      
+      
+        <link rel="canonical" href="https://tsugumasa320.github.io/Ambivalent-Instruments-Manual/seq8/">
+      
+      
+        <link rel="prev" href="../forbidden-boids/">
+      
+      
+        <link rel="next" href="../changelog/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../ja/seq8/" hreflang="ja">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Seq8 - Ambivalent Instruments</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/manual.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#quick-start" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Ambivalent Instruments" class="md-header__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ambivalent Instruments
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Seq8
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ja/seq8/" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Ambivalent Instruments" class="md-nav__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ambivalent Instruments
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay & space
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Delay & space
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grainer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grainer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay-expander/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay Expander
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group-delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GroupDelay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../autopan-tremolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoPanTremolo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial360/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../refractor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refractor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ, filters & dynamics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EQ, filters & dynamics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback-eq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vowel-space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vowel Space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shuttr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shuttr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distortion
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distortion
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lowsn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lowsn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheby/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheby
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codec-decay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codec Decay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound sources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sound sources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xfmn01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XFMN01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noise-err/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NØ!SE//ERR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crackl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crackl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gurgling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gurgling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forbidden-boids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forbidden Boids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequencer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sequencer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seq8
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seq8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cv-and-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cv and g&#97;te
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-a-melody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make a melody
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Make a melody">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#separate-the-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separate the notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loop-fewer-than-eight-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loop fewer than eight steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-jobs-for-tempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two jobs for tempo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-to-try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings to try
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Settings to try">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bass-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bass line
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-tone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving tone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slow-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slow changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cv-and-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cv and g&#97;te
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-a-melody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make a melody
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Make a melody">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#separate-the-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separate the notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loop-fewer-than-eight-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loop fewer than eight steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-jobs-for-tempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two jobs for tempo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-to-try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings to try
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Settings to try">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bass-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bass line
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-tone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving tone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slow-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slow changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="seq8">Seq8<a class="headerlink" href="#seq8" title="Permanent link">&para;</a></h1>
+<p class="lead">A sequencer that sends out eight values in turn, then repeats. Patch it to an oscillator for a short melody, or to a filter for a rhythmic change in tone.</p>
+<div class="hero">
+<div class="panelw"><svg class="panel" style="--w:311px" viewBox="-36.0 -4 192.0 388" role="img" aria-label="Seq8 panel"><image href="../assets/shots/seq8-default.webp?v=eadbc57f" x="0.0" y="0.0" width="120.0" height="380"/><g class="mk" data-k="B"><path class="ld" d="M-16.0 283.5H-6.0L19.0 283.5"/><circle class="dt" cx="19.0" cy="283.5" r="2.1"/><rect class="hl" x="17.0" y="273.7" width="85.1" height="19.5" rx="9.8"/><circle class="bg" cx="-25.0" cy="283.5" r="9.2"/><text x="-25.0" y="287.4">B</text></g><g class="mk" data-k="A"><path class="ld" d="M136.0 153.5H128.0M124.0 50.2H128.0V256.9H124.0"/><rect class="hl" x="17.0" y="40.4" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="70.0" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="99.5" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="129.0" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="158.6" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="188.1" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="217.6" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="247.1" width="85.1" height="19.5" rx="9.8"/><circle class="bg" cx="145.0" cy="153.5" r="9.2"/><text x="145.0" y="157.4">A</text></g><g class="mk jk" data-k="1"><circle class="hl" cx="17.3" cy="332.2" r="13.5"/><circle class="bg" cx="17.3" cy="332.2" r="7.4"/><text x="17.3" y="335.6">1</text></g><g class="mk jk" data-k="2"><circle class="hl" cx="45.3" cy="332.2" r="13.5"/><circle class="bg" cx="45.3" cy="332.2" r="7.4"/><text x="45.3" y="335.6">2</text></g><g class="mk jk" data-k="3"><circle class="hl" cx="73.4" cy="332.2" r="13.5"/><circle class="bg" cx="73.4" cy="332.2" r="7.4"/><text x="73.4" y="335.6">3</text></g><g class="mk jk" data-k="4"><circle class="hl" cx="101.4" cy="332.2" r="13.5"/><circle class="bg" cx="101.4" cy="332.2" r="7.4"/><text x="101.4" y="335.6">4</text></g></svg></div>
+<div class="side">
+<div class="facts">
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Sequencer (makes no sound by itself)</td>
+</tr>
+<tr>
+<td>Width</td>
+<td>8 <abbr title="Unit of module width. 1 HP is 5.08 mm">HP</abbr></td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>40 – 200 BPM, or an external <abbr title="Evenly spaced pulses that set the tempo">clock</abbr></td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Mono, 0 – 10 V</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Patch <strong>cv</strong> <span class="k n" data-k="3">3</span> to an oscillator's <strong><abbr title="The standard pitch signal: +1 V raises the note by one octave">V/Oct</abbr></strong> input, and the oscillator to your audio output. All eight steps start at the same value, so you hear one steady pitch.</li>
+<li>Right-click <strong>S2</strong> <span class="k" data-k="A">A</span>, the second slider from the top. Type <code>1</code> and press Enter. Each name is printed <strong>below</strong> its slider.</li>
+<li>Do the same for <strong>S5</strong>, the fifth from the top, with <code>0.25</code>. <strong>The light moves down the sliders, and the pitch rises on S2 and S5.</strong></li>
+<li>Move <strong>tempo</strong> <span class="k" data-k="B">B</span> right to go faster.</li>
+</ol>
+</div>
+</div>
+<figure class="patch"><svg style="--w:511px" viewBox="0 -4 456.0 400" role="img" aria-label="Patch diagram"><image href="../assets/shots/seq8-default.webp?v=eadbc57f" x="4.0" y="0.0" width="120.0" height="380"/><rect class="ext" x="184.0" y="153.0" width="104.0" height="74" rx="8"/><text class="extt" x="236.0" y="172.0">Oscillator</text><rect class="ext" x="348.0" y="164.0" width="104.0" height="52" rx="8"/><text class="extt" x="400.0" y="183.0">Audio out</text><path class="cab0" d="M77.4 332.2C113.6 379.9 161.8 238.7 198.0 191.0"/><path class="cab" stroke="#5b9bd5" d="M77.4 332.2C113.6 379.9 161.8 238.7 198.0 191.0"/><path class="cab0" d="M274.0 213.0C300.4 245.2 335.6 234.2 362.0 202.0"/><path class="cab" stroke="#e0a34a" d="M274.0 213.0C300.4 245.2 335.6 234.2 362.0 202.0"/><circle cx="77.4" cy="332.2" r="6" fill="#5b9bd5" class="plug"/><circle cx="198.0" cy="191.0" r="6" fill="#5b9bd5" class="plug"/><text class="extp" x="209.0" y="195.0" text-anchor="start">V/Oct</text><circle cx="274.0" cy="213.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="263.0" y="217.0" text-anchor="end">out</text><circle cx="362.0" cy="202.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="206.0" text-anchor="start">L</text></svg><figcaption><span><i style="background:#e0a34a"></i>Audio</span><span><i style="background:#5b9bd5"></i>CV</span></figcaption></figure>
+
+<h2 id="cv-and-gate">cv and g&#97;te<a class="headerlink" href="#cv-and-gate" title="Permanent link">&para;</a></h2>
+<div class="figw" style="--w:440px"><svg class="fig" viewBox="0 0 440 240" role="img" aria-label="cv and gate outputs over one lap" xmlns="http://www.w3.org/2000/svg"><rect x="44.0" y="24.0" width="388.0" height="124.0" rx="4" class="pl"/><rect x="44.0" y="164.0" width="388.0" height="40.0" rx="4" class="pl"/><line x1="44.0" y1="141.6" x2="432.0" y2="141.6" class="gr"/><text x="38.0" y="145.6" class="t sm" text-anchor="end" >0 V</text><line x1="44.0" y1="88.1" x2="432.0" y2="88.1" class="gr"/><text x="38.0" y="92.1" class="t sm" text-anchor="end" >5 V</text><line x1="44.0" y1="34.7" x2="432.0" y2="34.7" class="gr"/><text x="38.0" y="38.7" class="t sm" text-anchor="end" >10 V</text><text x="4.0" y="15.0" class="t b" text-anchor="start" >cv</text><text x="4.0" y="189.0" class="t b" text-anchor="start" >gate</text><text x="68.2" y="16.0" class="t b" text-anchor="middle" >S1</text><text x="116.8" y="16.0" class="t b" text-anchor="middle" >S2</text><line x1="92.5" y1="24.0" x2="92.5" y2="204.0" class="gr"/><text x="165.2" y="16.0" class="t b" text-anchor="middle" >S3</text><line x1="141.0" y1="24.0" x2="141.0" y2="204.0" class="gr"/><text x="213.8" y="16.0" class="t b" text-anchor="middle" >S4</text><line x1="189.5" y1="24.0" x2="189.5" y2="204.0" class="gr"/><text x="262.2" y="16.0" class="t b" text-anchor="middle" >S5</text><line x1="238.0" y1="24.0" x2="238.0" y2="204.0" class="gr"/><text x="310.8" y="16.0" class="t b" text-anchor="middle" >S6</text><line x1="286.5" y1="24.0" x2="286.5" y2="204.0" class="gr"/><text x="359.2" y="16.0" class="t b" text-anchor="middle" >S7</text><line x1="335.0" y1="24.0" x2="335.0" y2="204.0" class="gr"/><text x="407.8" y="16.0" class="t b" text-anchor="middle" >S8</text><line x1="383.5" y1="24.0" x2="383.5" y2="204.0" class="gr"/><line x1="141.0" y1="164.0" x2="141.0" y2="204.0" class="gr"/><text x="141.0" y="219.0" class="t sm" text-anchor="middle" >1 s</text><line x1="238.0" y1="164.0" x2="238.0" y2="204.0" class="gr"/><text x="238.0" y="219.0" class="t sm" text-anchor="middle" >2 s</text><line x1="335.0" y1="164.0" x2="335.0" y2="204.0" class="gr"/><text x="335.0" y="219.0" class="t sm" text-anchor="middle" >3 s</text><path d="M44.1 120.2L44.5 120.2L45.0 120.2L45.4 120.2L45.9 120.2L46.3 120.2L46.7 120.2L47.2 120.2L47.6 120.2L48.1 120.2L48.5 120.2L48.9 120.2L49.4 120.2L49.8 120.2L50.3 120.2L50.7 120.2L51.1 120.2L51.6 120.2L52.0 120.2L52.5 120.2L52.9 120.2L53.3 120.2L53.8 120.2L54.2 120.2L54.7 120.2L55.1 120.2L55.5 120.2L56.0 120.2L56.4 120.2L56.9 120.2L57.3 120.2L57.7 120.2L58.2 120.2L58.6 120.2L59.1 120.2L59.5 120.2L59.9 120.2L60.4 120.2L60.8 120.2L61.3 120.2L61.7 120.2L62.1 120.2L62.6 120.2L63.0 120.2L63.5 120.2L63.9 120.2L64.3 120.2L64.8 120.2L65.2 120.2L65.7 120.2L66.1 120.2L66.5 120.2L67.0 120.2L67.4 120.2L67.9 120.2L68.3 120.2L68.7 120.2L69.2 120.2L69.6 120.2L70.1 120.2L70.5 120.2L70.9 120.2L71.4 120.2L71.8 120.2L72.3 120.2L72.7 120.2L73.1 120.2L73.6 120.2L74.0 120.2L74.5 120.2L74.9 120.2L75.3 120.2L75.8 120.2L76.2 120.2L76.7 120.2L77.1 120.2L77.5 120.2L78.0 120.2L78.4 120.2L78.9 120.2L79.3 120.2L79.7 120.2L80.2 120.2L80.6 120.2L81.1 120.2L81.5 120.2L81.9 120.2L82.4 120.2L82.8 120.2L83.3 120.2L83.7 120.2L84.1 120.2L84.6 120.2L85.0 120.2L85.5 120.2L85.9 120.2L86.3 120.2L86.8 120.2L87.2 120.2L87.7 120.2L88.1 120.2L88.5 120.2L89.0 120.2L89.4 120.2L89.9 120.2L90.3 120.2L90.7 120.2L91.2 120.2L91.6 120.2L92.1 120.2L92.5 77.4L92.9 77.4L93.4 77.4L93.8 77.4L94.3 77.4L94.7 77.4L95.1 77.4L95.6 77.4L96.0 77.4L96.5 77.4L96.9 77.4L97.3 77.4L97.8 77.4L98.2 77.4L98.7 77.4L99.1 77.4L99.5 77.4L100.0 77.4L100.4 77.4L100.9 77.4L101.3 77.4L101.7 77.4L102.2 77.4L102.6 77.4L103.1 77.4L103.5 77.4L103.9 77.4L104.4 77.4L104.8 77.4L105.3 77.4L105.7 77.4L106.1 77.4L106.6 77.4L107.0 77.4L107.5 77.4L107.9 77.4L108.3 77.4L108.8 77.4L109.2 77.4L109.7 77.4L110.1 77.4L110.5 77.4L111.0 77.4L111.4 77.4L111.9 77.4L112.3 77.4L112.7 77.4L113.2 77.4L113.6 77.4L114.1 77.4L114.5 77.4L114.9 77.4L115.4 77.4L115.8 77.4L116.3 77.4L116.7 77.4L117.1 77.4L117.6 77.4L118.0 77.4L118.5 77.4L118.9 77.4L119.3 77.4L119.8 77.4L120.2 77.4L120.7 77.4L121.1 77.4L121.5 77.4L122.0 77.4L122.4 77.4L122.9 77.4L123.3 77.4L123.7 77.4L124.2 77.4L124.6 77.4L125.1 77.4L125.5 77.4L125.9 77.4L126.4 77.4L126.8 77.4L127.3 77.4L127.7 77.4L128.1 77.4L128.6 77.4L129.0 77.4L129.5 77.4L129.9 77.4L130.3 77.4L130.8 77.4L131.2 77.4L131.7 77.4L132.1 77.4L132.5 77.4L133.0 77.4L133.4 77.4L133.9 77.4L134.3 77.4L134.7 77.4L135.2 77.4L135.6 77.4L136.1 77.4L136.5 77.4L136.9 77.4L137.4 77.4L137.8 77.4L138.3 77.4L138.7 77.4L139.1 77.4L139.6 77.4L140.0 77.4L140.5 77.4L140.9 77.4L141.3 98.8L141.8 98.8L142.2 98.8L142.6 98.8L143.1 98.8L143.5 98.8L144.0 98.8L144.4 98.8L144.8 98.8L145.3 98.8L145.7 98.8L146.2 98.8L146.6 98.8L147.0 98.8L147.5 98.8L147.9 98.8L148.4 98.8L148.8 98.8L149.2 98.8L149.7 98.8L150.1 98.8L150.6 98.8L151.0 98.8L151.4 98.8L151.9 98.8L152.3 98.8L152.8 98.8L153.2 98.8L153.6 98.8L154.1 98.8L154.5 98.8L155.0 98.8L155.4 98.8L155.8 98.8L156.3 98.8L156.7 98.8L157.2 98.8L157.6 98.8L158.0 98.8L158.5 98.8L158.9 98.8L159.4 98.8L159.8 98.8L160.2 98.8L160.7 98.8L161.1 98.8L161.6 98.8L162.0 98.8L162.4 98.8L162.9 98.8L163.3 98.8L163.8 98.8L164.2 98.8L164.6 98.8L165.1 98.8L165.5 98.8L166.0 98.8L166.4 98.8L166.8 98.8L167.3 98.8L167.7 98.8L168.2 98.8L168.6 98.8L169.0 98.8L169.5 98.8L169.9 98.8L170.4 98.8L170.8 98.8L171.2 98.8L171.7 98.8L172.1 98.8L172.6 98.8L173.0 98.8L173.4 98.8L173.9 98.8L174.3 98.8L174.8 98.8L175.2 98.8L175.6 98.8L176.1 98.8L176.5 98.8L177.0 98.8L177.4 98.8L177.8 98.8L178.3 98.8L178.7 98.8L179.2 98.8L179.6 98.8L180.0 98.8L180.5 98.8L180.9 98.8L181.4 98.8L181.8 98.8L182.2 98.8L182.7 98.8L183.1 98.8L183.6 98.8L184.0 98.8L184.4 98.8L184.9 98.8L185.3 98.8L185.8 98.8L186.2 98.8L186.6 98.8L187.1 98.8L187.5 98.8L188.0 98.8L188.4 98.8L188.8 98.8L189.3 98.8L189.7 45.4L190.2 45.4L190.6 45.4L191.0 45.4L191.5 45.4L191.9 45.4L192.4 45.4L192.8 45.4L193.2 45.4L193.7 45.4L194.1 45.4L194.6 45.4L195.0 45.4L195.4 45.4L195.9 45.4L196.3 45.4L196.8 45.4L197.2 45.4L197.6 45.4L198.1 45.4L198.5 45.4L199.0 45.4L199.4 45.4L199.8 45.4L200.3 45.4L200.7 45.4L201.2 45.4L201.6 45.4L202.0 45.4L202.5 45.4L202.9 45.4L203.4 45.4L203.8 45.4L204.2 45.4L204.7 45.4L205.1 45.4L205.6 45.4L206.0 45.4L206.4 45.4L206.9 45.4L207.3 45.4L207.8 45.4L208.2 45.4L208.6 45.4L209.1 45.4L209.5 45.4L210.0 45.4L210.4 45.4L210.8 45.4L211.3 45.4L211.7 45.4L212.2 45.4L212.6 45.4L213.0 45.4L213.5 45.4L213.9 45.4L214.4 45.4L214.8 45.4L215.2 45.4L215.7 45.4L216.1 45.4L216.6 45.4L217.0 45.4L217.4 45.4L217.9 45.4L218.3 45.4L218.8 45.4L219.2 45.4L219.6 45.4L220.1 45.4L220.5 45.4L221.0 45.4L221.4 45.4L221.8 45.4L222.3 45.4L222.7 45.4L223.2 45.4L223.6 45.4L224.0 45.4L224.5 45.4L224.9 45.4L225.4 45.4L225.8 45.4L226.2 45.4L226.7 45.4L227.1 45.4L227.6 45.4L228.0 45.4L228.4 45.4L228.9 45.4L229.3 45.4L229.8 45.4L230.2 45.4L230.6 45.4L231.1 45.4L231.5 45.4L232.0 45.4L232.4 45.4L232.8 45.4L233.3 45.4L233.7 45.4L234.2 45.4L234.6 45.4L235.0 45.4L235.5 45.4L235.9 45.4L236.4 45.4L236.8 45.4L237.2 45.4L237.7 45.4L238.1 141.6L238.5 141.6L239.0 141.6L239.4 141.6L239.9 141.6L240.3 141.6L240.7 141.6L241.2 141.6L241.6 141.6L242.1 141.6L242.5 141.6L242.9 141.6L243.4 141.6L243.8 141.6L244.3 141.6L244.7 141.6L245.1 141.6L245.6 141.6L246.0 141.6L246.5 141.6L246.9 141.6L247.3 141.6L247.8 141.6L248.2 141.6L248.7 141.6L249.1 141.6L249.5 141.6L250.0 141.6L250.4 141.6L250.9 141.6L251.3 141.6L251.7 141.6L252.2 141.6L252.6 141.6L253.1 141.6L253.5 141.6L253.9 141.6L254.4 141.6L254.8 141.6L255.3 141.6L255.7 141.6L256.1 141.6L256.6 141.6L257.0 141.6L257.5 141.6L257.9 141.6L258.3 141.6L258.8 141.6L259.2 141.6L259.7 141.6L260.1 141.6L260.5 141.6L261.0 141.6L261.4 141.6L261.9 141.6L262.3 141.6L262.7 141.6L263.2 141.6L263.6 141.6L264.1 141.6L264.5 141.6L264.9 141.6L265.4 141.6L265.8 141.6L266.3 141.6L266.7 141.6L267.1 141.6L267.6 141.6L268.0 141.6L268.5 141.6L268.9 141.6L269.3 141.6L269.8 141.6L270.2 141.6L270.7 141.6L271.1 141.6L271.5 141.6L272.0 141.6L272.4 141.6L272.9 141.6L273.3 141.6L273.7 141.6L274.2 141.6L274.6 141.6L275.1 141.6L275.5 141.6L275.9 141.6L276.4 141.6L276.8 141.6L277.3 141.6L277.7 141.6L278.1 141.6L278.6 141.6L279.0 141.6L279.5 141.6L279.9 141.6L280.3 141.6L280.8 141.6L281.2 141.6L281.7 141.6L282.1 141.6L282.5 141.6L283.0 141.6L283.4 141.6L283.9 141.6L284.3 141.6L284.7 141.6L285.2 141.6L285.6 141.6L286.1 141.6L286.5 66.8L286.9 66.8L287.4 66.8L287.8 66.8L288.3 66.8L288.7 66.8L289.1 66.8L289.6 66.8L290.0 66.8L290.5 66.8L290.9 66.8L291.3 66.8L291.8 66.8L292.2 66.8L292.7 66.8L293.1 66.8L293.5 66.8L294.0 66.8L294.4 66.8L294.9 66.8L295.3 66.8L295.7 66.8L296.2 66.8L296.6 66.8L297.1 66.8L297.5 66.8L297.9 66.8L298.4 66.8L298.8 66.8L299.3 66.8L299.7 66.8L300.1 66.8L300.6 66.8L301.0 66.8L301.5 66.8L301.9 66.8L302.3 66.8L302.8 66.8L303.2 66.8L303.7 66.8L304.1 66.8L304.5 66.8L305.0 66.8L305.4 66.8L305.9 66.8L306.3 66.8L306.7 66.8L307.2 66.8L307.6 66.8L308.1 66.8L308.5 66.8L308.9 66.8L309.4 66.8L309.8 66.8L310.3 66.8L310.7 66.8L311.1 66.8L311.6 66.8L312.0 66.8L312.5 66.8L312.9 66.8L313.3 66.8L313.8 66.8L314.2 66.8L314.7 66.8L315.1 66.8L315.5 66.8L316.0 66.8L316.4 66.8L316.9 66.8L317.3 66.8L317.7 66.8L318.2 66.8L318.6 66.8L319.1 66.8L319.5 66.8L319.9 66.8L320.4 66.8L320.8 66.8L321.3 66.8L321.7 66.8L322.1 66.8L322.6 66.8L323.0 66.8L323.5 66.8L323.9 66.8L324.3 66.8L324.8 66.8L325.2 66.8L325.7 66.8L326.1 66.8L326.5 66.8L327.0 66.8L327.4 66.8L327.9 66.8L328.3 66.8L328.7 66.8L329.2 66.8L329.6 66.8L330.1 66.8L330.5 66.8L330.9 66.8L331.4 66.8L331.8 66.8L332.3 66.8L332.7 66.8L333.1 66.8L333.6 66.8L334.0 66.8L334.5 66.8L334.9 66.8L335.3 88.1L335.8 88.1L336.2 88.1L336.6 88.1L337.1 88.1L337.5 88.1L338.0 88.1L338.4 88.1L338.8 88.1L339.3 88.1L339.7 88.1L340.2 88.1L340.6 88.1L341.0 88.1L341.5 88.1L341.9 88.1L342.4 88.1L342.8 88.1L343.2 88.1L343.7 88.1L344.1 88.1L344.6 88.1L345.0 88.1L345.4 88.1L345.9 88.1L346.3 88.1L346.8 88.1L347.2 88.1L347.6 88.1L348.1 88.1L348.5 88.1L349.0 88.1L349.4 88.1L349.8 88.1L350.3 88.1L350.7 88.1L351.2 88.1L351.6 88.1L352.0 88.1L352.5 88.1L352.9 88.1L353.4 88.1L353.8 88.1L354.2 88.1L354.7 88.1L355.1 88.1L355.6 88.1L356.0 88.1L356.4 88.1L356.9 88.1L357.3 88.1L357.8 88.1L358.2 88.1L358.6 88.1L359.1 88.1L359.5 88.1L360.0 88.1L360.4 88.1L360.8 88.1L361.3 88.1L361.7 88.1L362.2 88.1L362.6 88.1L363.0 88.1L363.5 88.1L363.9 88.1L364.4 88.1L364.8 88.1L365.2 88.1L365.7 88.1L366.1 88.1L366.6 88.1L367.0 88.1L367.4 88.1L367.9 88.1L368.3 88.1L368.8 88.1L369.2 88.1L369.6 88.1L370.1 88.1L370.5 88.1L371.0 88.1L371.4 88.1L371.8 88.1L372.3 88.1L372.7 88.1L373.2 88.1L373.6 88.1L374.0 88.1L374.5 88.1L374.9 88.1L375.4 88.1L375.8 88.1L376.2 88.1L376.7 88.1L377.1 88.1L377.6 88.1L378.0 88.1L378.4 88.1L378.9 88.1L379.3 88.1L379.8 88.1L380.2 88.1L380.6 88.1L381.1 88.1L381.5 88.1L382.0 88.1L382.4 88.1L382.8 88.1L383.3 88.1L383.7 34.7L384.2 34.7L384.6 34.7L385.0 34.7L385.5 34.7L385.9 34.7L386.4 34.7L386.8 34.7L387.2 34.7L387.7 34.7L388.1 34.7L388.6 34.7L389.0 34.7L389.4 34.7L389.9 34.7L390.3 34.7L390.8 34.7L391.2 34.7L391.6 34.7L392.1 34.7L392.5 34.7L393.0 34.7L393.4 34.7L393.8 34.7L394.3 34.7L394.7 34.7L395.2 34.7L395.6 34.7L396.0 34.7L396.5 34.7L396.9 34.7L397.4 34.7L397.8 34.7L398.2 34.7L398.7 34.7L399.1 34.7L399.6 34.7L400.0 34.7L400.4 34.7L400.9 34.7L401.3 34.7L401.8 34.7L402.2 34.7L402.6 34.7L403.1 34.7L403.5 34.7L404.0 34.7L404.4 34.7L404.8 34.7L405.3 34.7L405.7 34.7L406.2 34.7L406.6 34.7L407.0 34.7L407.5 34.7L407.9 34.7L408.4 34.7L408.8 34.7L409.2 34.7L409.7 34.7L410.1 34.7L410.6 34.7L411.0 34.7L411.4 34.7L411.9 34.7L412.3 34.7L412.8 34.7L413.2 34.7L413.6 34.7L414.1 34.7L414.5 34.7L415.0 34.7L415.4 34.7L415.8 34.7L416.3 34.7L416.7 34.7L417.2 34.7L417.6 34.7L418.0 34.7L418.5 34.7L418.9 34.7L419.4 34.7L419.8 34.7L420.2 34.7L420.7 34.7L421.1 34.7L421.6 34.7L422.0 34.7L422.4 34.7L422.9 34.7L423.3 34.7L423.8 34.7L424.2 34.7L424.6 34.7L425.1 34.7L425.5 34.7L426.0 34.7L426.4 34.7L426.8 34.7L427.3 34.7L427.7 34.7L428.2 34.7L428.6 34.7L429.0 34.7L429.5 34.7L429.9 34.7L430.4 34.7L430.8 34.7L431.2 34.7L431.7 34.7" class="s1"/><line x1="44.0" y1="204.0" x2="44.0" y2="170.7" class="s3"/><line x1="92.5" y1="204.0" x2="92.5" y2="170.7" class="s3"/><line x1="141.0" y1="204.0" x2="141.0" y2="170.7" class="s3"/><line x1="189.5" y1="204.0" x2="189.5" y2="170.7" class="s3"/><line x1="238.0" y1="204.0" x2="238.0" y2="170.7" class="s3"/><line x1="286.5" y1="204.0" x2="286.5" y2="170.7" class="s3"/><line x1="335.0" y1="204.0" x2="335.0" y2="170.7" class="s3"/><line x1="383.5" y1="204.0" x2="383.5" y2="170.7" class="s3"/></svg></div>
+
+<p class="cap">One lap with the sliders at different values. Gold is <strong>cv</strong>, green is <strong>g&#97;te</strong>. <strong>tempo</strong> is at its default, 120 BPM. Measured from the module.</p>
+<ul>
+<li><strong>cv</strong> <span class="k n" data-k="3">3</span> holds the value of the slider that is lit. Fully left is 0 V, fully right is 10 V.</li>
+<li><strong>g&#97;te</strong> <span class="k n" data-k="4">4</span> sends one short pulse each time the step changes, even when the value is 0 V.</li>
+</ul>
+<h2 id="make-a-melody">Make a melody<a class="headerlink" href="#make-a-melody" title="Permanent link">&para;</a></h2>
+<p>With <abbr title="The standard pitch signal: +1 V raises the note by one octave">V/Oct</abbr>, 1 V is one octave. The whole slider covers ten octaves, so <strong>you only need the far left part (0 – 2 V)</strong>.</p>
+<div class="figw" style="--w:440px"><svg class="fig" viewBox="0 0 440 108" role="img" aria-label="Two octaves use a fifth of the slider" xmlns="http://www.w3.org/2000/svg"><rect x="20.0" y="44.0" width="400.0" height="16.0" rx="5" class="box"/><rect x="20.0" y="44.0" width="80.0" height="16.0" rx="4" class="s1 fill"/><line x1="60.0" y1="44.0" x2="60.0" y2="60.0" class="ax"/><text x="20.0" y="14.0" class="t b g" text-anchor="start" >Use this part</text><text x="20.0" y="32.0" class="t sm" text-anchor="start" >2 octaves</text><line x1="20.0" y1="60.0" x2="20.0" y2="66.0" class="ax"/><line x1="60.0" y1="60.0" x2="60.0" y2="66.0" class="ax"/><line x1="100.0" y1="60.0" x2="100.0" y2="66.0" class="ax"/><line x1="140.0" y1="60.0" x2="140.0" y2="66.0" class="ax"/><line x1="180.0" y1="60.0" x2="180.0" y2="66.0" class="ax"/><line x1="220.0" y1="60.0" x2="220.0" y2="66.0" class="ax"/><line x1="260.0" y1="60.0" x2="260.0" y2="66.0" class="ax"/><line x1="300.0" y1="60.0" x2="300.0" y2="66.0" class="ax"/><line x1="340.0" y1="60.0" x2="340.0" y2="66.0" class="ax"/><line x1="380.0" y1="60.0" x2="380.0" y2="66.0" class="ax"/><line x1="420.0" y1="60.0" x2="420.0" y2="66.0" class="ax"/><text x="20.0" y="82.0" class="t sm" text-anchor="start" >0 V</text><text x="60.0" y="82.0" class="t sm" text-anchor="middle" >1 V</text><text x="100.0" y="82.0" class="t sm" text-anchor="middle" >2 V</text><text x="220.0" y="82.0" class="t sm" text-anchor="middle" >5 V</text><text x="420.0" y="82.0" class="t sm" text-anchor="end" >10 V</text><text x="260.0" y="32.0" class="t sm" text-anchor="middle" >too high for most tunes</text></svg></div>
+
+<p>That's hard to set by hand. Right-click a slider and type the value instead.</p>
+<table>
+<thead>
+<tr>
+<th>Note</th>
+<th>Type this</th>
+<th>Note</th>
+<th>Type this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td>0</td>
+<td>G</td>
+<td>0.58</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0.17</td>
+<td>A</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>E♭</td>
+<td>0.25</td>
+<td>B♭</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>E</td>
+<td>0.33</td>
+<td>B</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>F</td>
+<td>0.42</td>
+<td>high C</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>This assumes your oscillator plays C at 0 V. Retuning the oscillator moves every note.</p>
+<h3 id="separate-the-notes">Separate the notes<a class="headerlink" href="#separate-the-notes" title="Permanent link">&para;</a></h3>
+<p>Use <strong>g&#97;te</strong> to start an envelope (a module that shapes volume over time), and let it open and close a <abbr title="A volume control that a signal can operate">VCA</abbr>.</p>
+<figure class="patch"><svg style="--w:694px" viewBox="0 -4 620.0 400" role="img" aria-label="Patch diagram"><image href="../assets/shots/seq8-default.webp?v=eadbc57f" x="4.0" y="0.0" width="120.0" height="380"/><rect class="ext" x="184.0" y="103.0" width="104.0" height="74" rx="8"/><text class="extt" x="236.0" y="122.0">Oscillator</text><rect class="ext" x="184.0" y="203.0" width="104.0" height="74" rx="8"/><text class="extt" x="236.0" y="222.0">Envelope</text><rect class="ext" x="348.0" y="142.0" width="104.0" height="96" rx="8"/><text class="extt" x="400.0" y="161.0">VCA</text><rect class="ext" x="512.0" y="164.0" width="104.0" height="52" rx="8"/><text class="extt" x="564.0" y="183.0">Audio out</text><path class="cab0" d="M77.4 332.2C113.6 386.4 161.8 195.2 198.0 141.0"/><path class="cab" stroke="#5b9bd5" d="M77.4 332.2C113.6 386.4 161.8 195.2 198.0 141.0"/><path class="cab0" d="M105.4 332.2C133.2 371.0 170.2 279.8 198.0 241.0"/><path class="cab" stroke="#69b578" d="M105.4 332.2C133.2 371.0 170.2 279.8 198.0 241.0"/><path class="cab0" d="M274.0 163.0C300.4 195.3 335.6 212.3 362.0 180.0"/><path class="cab" stroke="#e0a34a" d="M274.0 163.0C300.4 195.3 335.6 212.3 362.0 180.0"/><path class="cab0" d="M274.0 263.0C300.4 298.1 335.6 237.1 362.0 202.0"/><path class="cab" stroke="#5b9bd5" d="M274.0 263.0C300.4 298.1 335.6 237.1 362.0 202.0"/><path class="cab0" d="M438.0 224.0C464.4 256.5 499.6 234.5 526.0 202.0"/><path class="cab" stroke="#e0a34a" d="M438.0 224.0C464.4 256.5 499.6 234.5 526.0 202.0"/><circle cx="77.4" cy="332.2" r="6" fill="#5b9bd5" class="plug"/><circle cx="198.0" cy="141.0" r="6" fill="#5b9bd5" class="plug"/><text class="extp" x="209.0" y="145.0" text-anchor="start">V/Oct</text><circle cx="105.4" cy="332.2" r="6" fill="#69b578" class="plug"/><circle cx="198.0" cy="241.0" r="6" fill="#69b578" class="plug"/><text class="extp" x="209.0" y="245.0" text-anchor="start">gate</text><circle cx="274.0" cy="163.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="263.0" y="167.0" text-anchor="end">out</text><circle cx="362.0" cy="180.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="184.0" text-anchor="start">in</text><circle cx="274.0" cy="263.0" r="6" fill="#5b9bd5" class="plug"/><text class="extp" x="263.0" y="267.0" text-anchor="end">env</text><circle cx="362.0" cy="202.0" r="6" fill="#5b9bd5" class="plug"/><text class="extp" x="373.0" y="206.0" text-anchor="start">cv</text><circle cx="438.0" cy="224.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="427.0" y="228.0" text-anchor="end">out</text><circle cx="526.0" cy="202.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="537.0" y="206.0" text-anchor="start">L</text></svg><figcaption><span><i style="background:#e0a34a"></i>Audio</span><span><i style="background:#5b9bd5"></i>CV</span><span><i style="background:#69b578"></i>Gate / clock</span></figcaption></figure>
+
+<p class="cap">This shows the cables only. Keep the slider values you set above.</p>
+<p>The <strong>g&#97;te</strong> pulse is very short, about 0.001 seconds. On the envelope, set <strong>attack</strong> to its shortest and turn up <strong>decay</strong> and <strong>release</strong>. Otherwise you may hear only a click.</p>
+<h3 id="loop-fewer-than-eight-steps">Loop fewer than eight steps<a class="headerlink" href="#loop-fewer-than-eight-steps" title="Permanent link">&para;</a></h3>
+<p>You need a <abbr title="Evenly spaced pulses that set the tempo">clock</abbr> divider, a module that passes on only some of the pulses.</p>
+<ol>
+<li>Patch your <abbr title="Evenly spaced pulses that set the tempo">clock</abbr> straight into <strong>sync</strong> <span class="k n" data-k="1">1</span> and set <strong>tempo</strong> <span class="k" data-k="B">B</span> to the centre (<strong>1x</strong>).</li>
+<li>Patch the same <abbr title="Evenly spaced pulses that set the tempo">clock</abbr> into the divider, and its every-4th-pulse output (often marked ÷4) into <strong>reset</strong> <span class="k n" data-k="2">2</span>. <strong>The loop is now four steps, S1 to S4.</strong></li>
+</ol>
+<h2 id="two-jobs-for-tempo">Two jobs for tempo<a class="headerlink" href="#two-jobs-for-tempo" title="Permanent link">&para;</a></h2>
+<p>What <strong>tempo</strong> <span class="k" data-k="B">B</span> does depends on whether anything is patched into <strong>sync</strong> <span class="k n" data-k="1">1</span>.</p>
+<div class="figw" style="--w:440px"><svg class="fig" viewBox="0 0 440 196" role="img" aria-label="Two jobs of the tempo slider" xmlns="http://www.w3.org/2000/svg"><text x="20.0" y="18.0" class="t b" text-anchor="start" >Nothing in sync: speed</text><rect x="20.0" y="40.0" width="400.0" height="12.0" rx="6" class="box"/><line x1="20.0" y1="52.0" x2="20.0" y2="58.0" class="ax"/><text x="20.0" y="73.0" class="t sm" text-anchor="start" >40</text><line x1="120.0" y1="52.0" x2="120.0" y2="58.0" class="ax"/><text x="120.0" y="73.0" class="t sm" text-anchor="middle" >80</text><line x1="220.0" y1="52.0" x2="220.0" y2="58.0" class="ax"/><text x="220.0" y="73.0" class="t sm" text-anchor="middle" >120 BPM</text><line x1="320.0" y1="52.0" x2="320.0" y2="58.0" class="ax"/><text x="320.0" y="73.0" class="t sm" text-anchor="middle" >160</text><line x1="420.0" y1="52.0" x2="420.0" y2="58.0" class="ax"/><text x="420.0" y="73.0" class="t sm" text-anchor="end" >200</text><text x="20.0" y="112.0" class="t b" text-anchor="start" >Clock in sync: steps per clock pulse</text><rect x="21.0" y="128.0" width="48.0" height="34.0" rx="5" class="box"/><text x="45.0" y="150.0" class="t b" text-anchor="middle" >0.25x</text><rect x="71.0" y="128.0" width="98.0" height="34.0" rx="5" class="box"/><text x="120.0" y="150.0" class="t b" text-anchor="middle" >0.5x</text><rect x="171.0" y="128.0" width="98.0" height="34.0" rx="5" class="box hi"/><text x="220.0" y="150.0" class="t b" text-anchor="middle" >1x</text><rect x="271.0" y="128.0" width="98.0" height="34.0" rx="5" class="box"/><text x="320.0" y="150.0" class="t b" text-anchor="middle" >2x</text><rect x="371.0" y="128.0" width="48.0" height="34.0" rx="5" class="box"/><text x="395.0" y="150.0" class="t b" text-anchor="middle" >4x</text><text x="45.0" y="180.0" class="t sm" text-anchor="middle" >1 in 4</text><text x="120.0" y="180.0" class="t sm" text-anchor="middle" >1 in 2</text><text x="220.0" y="180.0" class="t b g" text-anchor="middle" >1 step</text><text x="320.0" y="180.0" class="t sm" text-anchor="middle" >2 steps</text><text x="395.0" y="180.0" class="t sm" text-anchor="middle" >4 steps</text></svg></div>
+
+<ul>
+<li><strong>Nothing in sync:</strong> it runs at its own speed, one step per beat.</li>
+<li><strong>Clock in sync:</strong> it follows the <abbr title="Evenly spaced pulses that set the tempo">clock</abbr>. At <strong>1x</strong>, in the centre, each pulse moves one step. Move right for twice or four times the speed, left for a half or a quarter.</li>
+</ul>
+<p>The two faster settings first measure the gap between pulses, so the very first pulse moves just one step. Send a pulse to <strong>reset</strong> <span class="k n" data-k="2">2</span> to line up the start.</p>
+<h2 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Control</th>
+<th>What it does</th>
+<th>Range (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k" data-k="A">A</span></td>
+<td><strong>S1 – S8</strong></td>
+<td>The value <strong>cv</strong> sends on each step. The current step lights up</td>
+<td>0 – 10 V (0 V)</td>
+</tr>
+<tr>
+<td><span class="k" data-k="B">B</span></td>
+<td><strong>tempo</strong></td>
+<td>Speed. Becomes a multiplier when a <abbr title="Evenly spaced pulses that set the tempo">clock</abbr> is patched into <strong>sync</strong></td>
+<td>40 – 200 BPM (120 BPM)<br>0.25x – 4x (1x)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="settings-to-try">Settings to try<a class="headerlink" href="#settings-to-try" title="Permanent link">&para;</a></h2>
+<div class="recipes">
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Seq8: bass"><image href="../assets/shots/seq8-bass.webp?v=b65d6f14" x="0.0" y="0.0" width="120.0" height="380"/><rect class="ring" x="17.0" y="103.3" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="162.3" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="221.4" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="250.9" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="277.5" width="85.1" height="12.0" rx="5"/></svg></div>
+<div>
+<h3 id="bass-line">Bass line<a class="headerlink" href="#bass-line" title="Permanent link">&para;</a></h3>
+<p>C, C, high C, C, E♭, C, G, F. Use the patch from "Separate the notes" above.</p>
+<p class="set"><span class="chip"><b>S3</b> 1.00 V</span><span class="chip"><b>S5</b> 0.25 V</span><span class="chip"><b>S7</b> 0.58 V</span><span class="chip"><b>S8</b> 0.42 V</span><span class="chip"><b>tempo</b> 200 BPM</span><span class="chip"><b>S1, S2, S4, S6</b> 0.00 V</span></p>
+<p>Tune the oscillator down for a bass sound.</p>
+</div>
+</div>
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Seq8: filter"><image href="../assets/shots/seq8-filter.webp?v=756a688a" x="0.0" y="0.0" width="120.0" height="380"/><rect class="ring" x="17.0" y="44.2" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="73.7" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="103.3" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="132.8" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="162.3" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="191.8" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="221.4" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="250.9" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="277.5" width="85.1" height="12.0" rx="5"/></svg></div>
+<div>
+<h3 id="moving-tone">Moving tone<a class="headerlink" href="#moving-tone" title="Permanent link">&para;</a></h3>
+<p>Run an oscillator through a filter to your audio output, and patch <strong>cv</strong> to the filter's <strong>cutoff</strong> input. The held note brightens step by step, then darkens again.</p>
+<p class="set"><span class="chip"><b>S1</b> 1.00 V</span><span class="chip"><b>S2</b> 3.00 V</span><span class="chip"><b>S3</b> 5.00 V</span><span class="chip"><b>S4</b> 8.00 V</span><span class="chip"><b>S5</b> 10.00 V</span><span class="chip"><b>S6</b> 7.00 V</span><span class="chip"><b>S7</b> 4.00 V</span><span class="chip"><b>S8</b> 2.00 V</span><span class="chip"><b>tempo</b> 180 BPM</span></p>
+<p>No change? Turn up the <abbr title="Control voltage: a signal that turns a knob for you">CV</abbr> amount on the filter. Too strong? Turn it down.</p>
+</div>
+</div>
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Seq8: slow"><image href="../assets/shots/seq8-slow.webp?v=fee868d6" x="0.0" y="0.0" width="120.0" height="380"/><rect class="ring" x="17.0" y="44.2" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="73.7" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="103.3" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="132.8" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="162.3" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="191.8" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="221.4" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="250.9" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="277.5" width="85.1" height="12.0" rx="5"/></svg></div>
+<div>
+<h3 id="slow-changes">Slow changes<a class="headerlink" href="#slow-changes" title="Permanent link">&para;</a></h3>
+<p>Patch a <abbr title="Evenly spaced pulses that set the tempo">clock</abbr> that pulses once per beat into <strong>sync</strong>, and <strong>cv</strong> to the <strong>wet</strong> input of <a href="../delay/">Delay</a>. Turn the <strong>wet</strong> knob on Delay fully left. The amount of echo changes every two beats.</p>
+<p class="set"><span class="chip"><b>S1</b> 2.00 V</span><span class="chip"><b>S2</b> 6.00 V</span><span class="chip"><b>S3</b> 4.00 V</span><span class="chip"><b>S4</b> 9.00 V</span><span class="chip"><b>S5</b> 3.00 V</span><span class="chip"><b>S6</b> 7.00 V</span><span class="chip"><b>S7</b> 5.00 V</span><span class="chip"><b>S8</b> 10.00 V</span><span class="chip"><b>tempo</b> 0.5x</span></p>
+<p><strong>tempo</strong> reads <strong>0.5x</strong> once the <abbr title="Evenly spaced pulses that set the tempo">clock</abbr> is patched in.</p>
+</div>
+</div>
+</div>
+<h2 id="jacks">Jacks<a class="headerlink" href="#jacks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Jack</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k n" data-k="1">1</span></td>
+<td><strong>sync</strong> in</td>
+<td>A <abbr title="Evenly spaced pulses that set the tempo">clock</abbr>. While patched, the built-in tempo stops and steps follow the pulses</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="2">2</span></td>
+<td><strong>reset</strong> in</td>
+<td>A <abbr title="A very short on signal that starts something">trigger</abbr> returns to <strong>S1</strong> and also fires <strong>g&#97;te</strong> once</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="3">3</span></td>
+<td><strong>cv</strong> out</td>
+<td>Value of the current step, 0 – 10 V</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="4">4</span></td>
+<td><strong>g&#97;te</strong> out</td>
+<td>A short pulse on every step (10 V, about 1 ms)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="good-to-know">Good to know<a class="headerlink" href="#good-to-know" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The sound never changes.</strong> All eight steps start at 0 V. Move one of the sliders.</li>
+<li><strong>The pitch is far too high, or I hear nothing.</strong> The sliders are too far right. For <abbr title="The standard pitch signal: +1 V raises the note by one octave">V/Oct</abbr>, stay between 0 and 2 V.</li>
+<li><strong>The light is stuck.</strong> With a cable in <strong>sync</strong>, it waits for pulses. Start your <abbr title="Evenly spaced pulses that set the tempo">clock</abbr> or unplug the cable.</li>
+<li><strong>It's out of step with another sequencer.</strong> Send the same <abbr title="A very short on signal that starts something">trigger</abbr> to <strong>reset</strong> on both.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../forbidden-boids/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Forbidden Boids">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Forbidden Boids
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../changelog/" class="md-footer__link md-footer__link--next" aria-label="Next: Changelog">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Changelog
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.footer", "search.highlight", "toc.follow", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/manual.js"></script>
+      
+    
+  </body>
+</html>

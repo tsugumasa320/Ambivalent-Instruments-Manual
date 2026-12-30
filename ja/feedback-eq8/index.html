@@ -1,0 +1,1978 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ambivalent Instruments（VCV Rack 用モジュール）のユーザーマニュアル">
+      
+      
+      
+        <link rel="canonical" href="https://tsugumasa320.github.io/Ambivalent-Instruments-Manual/ja/feedback-eq8/">
+      
+      
+        <link rel="prev" href="../eq8/">
+      
+      
+        <link rel="next" href="../vowel-space/">
+      
+      
+        
+          <link rel="alternate" href="../../feedback-eq8/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="ja">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Feedback EQ8 - Ambivalent Instruments</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/manual.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../" title="Ambivalent Instruments" class="md-header__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ambivalent Instruments
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Feedback EQ8
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="言語切り替え">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../feedback-eq8/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Ambivalent Instruments" class="md-nav__button md-logo" aria-label="Ambivalent Instruments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ambivalent Instruments
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tsugumasa320/Ambivalent-Instruments-Manual" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tsugumasa320/Ambivalent-Instruments-Manual
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ホーム
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめに
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ディレイ・空間
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ディレイ・空間
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grainer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grainer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delay-expander/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delay Expander
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group-delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GroupDelay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../autopan-tremolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoPanTremolo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial360/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../refractor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refractor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ・フィルター・ダイナミクス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EQ・フィルター・ダイナミクス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback EQ8
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback EQ8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        まず鳴らす
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        しくみ: 出た音がもう一度入る
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="しくみ: 出た音がもう一度入る">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        feedback の右と左
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eq8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EQ8 との使い分け
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        つまみ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定例
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定例">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        鳴り続けるドローン
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        細く乾いた音
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        端子
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        右クリックメニュー
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        困ったとき
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vowel-space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vowel Space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shuttr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shuttr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    歪み
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    歪み
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lowsn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lowsn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheby/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheby
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codec-decay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codec Decay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    音源
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    音源
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xfmn01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XFMN01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noise-err/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NØ!SE//ERR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crackl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crackl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gurgling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gurgling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forbidden-boids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forbidden Boids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    シーケンサー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    シーケンサー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seq8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seq8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    更新履歴
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        まず鳴らす
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        しくみ: 出た音がもう一度入る
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="しくみ: 出た音がもう一度入る">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        feedback の右と左
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eq8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EQ8 との使い分け
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        つまみ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定例
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定例">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        鳴り続けるドローン
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        細く乾いた音
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        端子
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        右クリックメニュー
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        困ったとき
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="feedback-eq8">Feedback EQ8<a class="headerlink" href="#feedback-eq8" title="Permanent link">&para;</a></h1>
+<p class="lead">出た音をもう一度入口へ戻すイコライザーです。上げた音域が「ボーン」と響き、<strong>feedback</strong> を上げていくと、マイクのハウリングのように鳴り続けます。</p>
+<div class="admonition warning">
+<p class="admonition-title">最初に音量を下げてください</p>
+<p>鳴り続ける状態になると、普段の 2 倍近い大きな音（最大 ±10 V）が急に出ることがあります。このモジュールと音声出力の間に、音量を下げられるモジュール（ <abbr title="信号で操作できる音量つまみ">VCA</abbr> やミキサー）を入れ、小さい音から始めてください。</p>
+</div>
+<div class="hero">
+<div class="panelw"><svg class="panel" style="--w:311px" viewBox="-36.0 -4 192.0 388" role="img" aria-label="Feedback EQ8 のパネル図"><image href="../../assets/shots/feedback-eq8-default.webp?v=e0f31adf" x="0.0" y="0.0" width="120.0" height="380"/><g class="mk" data-k="B"><path class="ld" d="M-16.0 283.5H-6.0L19.0 283.5"/><circle class="dt" cx="19.0" cy="283.5" r="2.1"/><rect class="hl" x="17.0" y="273.7" width="85.1" height="19.5" rx="9.8"/><circle class="bg" cx="-25.0" cy="283.5" r="9.2"/><text x="-25.0" y="287.4">B</text></g><g class="mk" data-k="A"><path class="ld" d="M136.0 153.5H128.0M124.0 50.2H128.0V256.9H124.0"/><rect class="hl" x="17.0" y="40.4" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="70.0" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="99.5" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="129.0" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="158.6" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="188.1" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="217.6" width="85.1" height="19.5" rx="9.8"/><rect class="hl" x="17.0" y="247.1" width="85.1" height="19.5" rx="9.8"/><circle class="bg" cx="145.0" cy="153.5" r="9.2"/><text x="145.0" y="157.4">A</text></g><g class="mk jk" data-k="1"><circle class="hl" cx="17.3" cy="332.2" r="13.5"/><circle class="bg" cx="17.3" cy="332.2" r="7.4"/><text x="17.3" y="335.6">1</text></g><g class="mk jk" data-k="1"><circle class="hl" cx="45.3" cy="332.2" r="13.5"/><circle class="bg" cx="45.3" cy="332.2" r="7.4"/><text x="45.3" y="335.6">1</text></g><g class="mk jk" data-k="2"><circle class="hl" cx="73.4" cy="332.2" r="13.5"/><circle class="bg" cx="73.4" cy="332.2" r="7.4"/><text x="73.4" y="335.6">2</text></g><g class="mk jk" data-k="2"><circle class="hl" cx="101.4" cy="332.2" r="13.5"/><circle class="bg" cx="101.4" cy="332.2" r="7.4"/><text x="101.4" y="335.6">2</text></g></svg></div>
+<div class="side">
+<div class="facts">
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>種類</td>
+<td>ステレオエフェクト</td>
+</tr>
+<tr>
+<td>幅</td>
+<td>8 <abbr title="モジュールの幅の単位。1 HP = 5.08 mm">HP</abbr></td>
+</tr>
+<tr>
+<td>音域</td>
+<td>60 Hz〜12 kHz の 8 か所（固定）</td>
+</tr>
+<tr>
+<td><abbr title="和音の各音など、最大 16 個の信号を 1 本のケーブルで送ること">ポリフォニー</abbr></td>
+<td>最大 16 チャンネル</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="_1">まず鳴らす<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li>ドラムのような短い音を <strong>inL</strong> <span class="k n" data-k="1">1</span> に入れ、<strong>outL / outR</strong> <span class="k n" data-k="2">2</span> を <abbr title="信号で操作できる音量つまみ">VCA</abbr> やミキサーを通して音声出力（<strong>Audio</strong>）につなぎ、音量を下げておきます。初期値では<strong>音は変わりません</strong>。</li>
+<li><strong>170Hz</strong> <span class="k" data-k="A">A</span> を中央と右端の真ん中（+6 dB）まで上げます。</li>
+<li><strong>feedback</strong> <span class="k" data-k="B">B</span> を右クリックし、<code>47</code> と入力して Enter を押します。音の後ろに「ボーン」と短い響きが付けば成功です。<code>50</code> にすると、響きが長く伸びます。</li>
+<li><code>55</code> にすると鳴り続けます。止めるには <strong>feedback</strong> をダブルクリックして中央に戻します。</li>
+</ol>
+</div>
+</div>
+<figure class="patch"><svg style="--w:694px" viewBox="0 -4 620.0 400" role="img" aria-label="接続図"><rect class="ext" x="4.0" y="263.0" width="104.0" height="74" rx="8"/><text class="extt" x="56.0" y="282.0">ドラム</text><image href="../../assets/shots/feedback-eq8-default.webp?v=e0f31adf" x="168.0" y="0.0" width="120.0" height="380"/><rect class="ext" x="348.0" y="263.0" width="104.0" height="74" rx="8"/><text class="extt" x="400.0" y="282.0">音量（VCA）</text><rect class="ext" x="512.0" y="263.0" width="104.0" height="74" rx="8"/><text class="extt" x="564.0" y="282.0">音声出力</text><path class="cab0" d="M94.0 301.0C121.4 334.4 157.9 365.6 185.3 332.2"/><path class="cab" stroke="#e0a34a" d="M94.0 301.0C121.4 334.4 157.9 365.6 185.3 332.2"/><path class="cab0" d="M94.0 323.0C129.8 360.2 177.5 369.3 213.3 332.2"/><path class="cab" stroke="#e0a34a" d="M94.0 323.0C129.8 360.2 177.5 369.3 213.3 332.2"/><path class="cab0" d="M241.4 332.2C277.6 370.1 325.8 338.9 362.0 301.0"/><path class="cab" stroke="#e0a34a" d="M241.4 332.2C277.6 370.1 325.8 338.9 362.0 301.0"/><path class="cab0" d="M269.4 332.2C297.2 365.1 334.2 355.9 362.0 323.0"/><path class="cab" stroke="#e0a34a" d="M269.4 332.2C297.2 365.1 334.2 355.9 362.0 323.0"/><path class="cab0" d="M438.0 301.0C464.4 333.1 499.6 333.1 526.0 301.0"/><path class="cab" stroke="#e0a34a" d="M438.0 301.0C464.4 333.1 499.6 333.1 526.0 301.0"/><path class="cab0" d="M438.0 323.0C464.4 355.1 499.6 355.1 526.0 323.0"/><path class="cab" stroke="#e0a34a" d="M438.0 323.0C464.4 355.1 499.6 355.1 526.0 323.0"/><circle cx="94.0" cy="301.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="83.0" y="305.0" text-anchor="end">L</text><circle cx="185.3" cy="332.2" r="6" fill="#e0a34a" class="plug"/><circle cx="94.0" cy="323.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="83.0" y="327.0" text-anchor="end">R</text><circle cx="213.3" cy="332.2" r="6" fill="#e0a34a" class="plug"/><circle cx="241.4" cy="332.2" r="6" fill="#e0a34a" class="plug"/><circle cx="362.0" cy="301.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="305.0" text-anchor="start">L</text><circle cx="269.4" cy="332.2" r="6" fill="#e0a34a" class="plug"/><circle cx="362.0" cy="323.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="373.0" y="327.0" text-anchor="start">R</text><circle cx="438.0" cy="301.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="427.0" y="305.0" text-anchor="end">L</text><circle cx="526.0" cy="301.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="537.0" y="305.0" text-anchor="start">L</text><circle cx="438.0" cy="323.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="427.0" y="327.0" text-anchor="end">R</text><circle cx="526.0" cy="323.0" r="6" fill="#e0a34a" class="plug"/><text class="extp" x="537.0" y="327.0" text-anchor="start">R</text></svg><figcaption><span><i style="background:#e0a34a"></i>オーディオ</span></figcaption></figure>
+
+<h2 id="_2">しくみ: 出た音がもう一度入る<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<div class="figw" style="--w:720px"><svg class="fig" viewBox="0 0 720 140" role="img" aria-label="信号の流れ。出力が入力へ戻る" xmlns="http://www.w3.org/2000/svg"><rect x="60.0" y="18.0" width="115.5" height="54.0" rx="6" class="box io"/><text x="117.8" y="49.5" class="t b" text-anchor="middle" >in</text><rect x="221.5" y="18.0" width="115.5" height="54.0" rx="6" class="box"/><text x="279.2" y="49.5" class="t b" text-anchor="middle" >+</text><line x1="177.5" y1="45.0" x2="216.5" y2="45.0" class="ar"/><path d="M219.5 45.0L213.2 42.0L213.2 48.0Z" class="arh"/><rect x="383.0" y="18.0" width="115.5" height="54.0" rx="6" class="box hi"/><text x="440.8" y="41.5" class="t b" text-anchor="middle" >8 本のスライダー</text><text x="440.8" y="57.5" class="t sm" text-anchor="middle" >音域を上げる</text><line x1="339.0" y1="45.0" x2="378.0" y2="45.0" class="ar"/><path d="M381.0 45.0L374.7 42.0L374.7 48.0Z" class="arh"/><rect x="544.5" y="18.0" width="115.5" height="54.0" rx="6" class="box io"/><text x="602.2" y="49.5" class="t b" text-anchor="middle" >out</text><line x1="500.5" y1="45.0" x2="539.5" y2="45.0" class="ar"/><path d="M542.5 45.0L536.2 42.0L536.2 48.0Z" class="arh"/><path d="M522 45V108H279V80" class="ar"/><line x1="279.2" y1="86.0" x2="279.2" y2="77.0" class="ar"/><path d="M279.2 74.0L276.2 80.3L282.3 80.3Z" class="arh"/><text x="400.4" y="126.0" class="t b g" text-anchor="middle" >feedback: 出た音をもう一度入れる</text></svg></div>
+
+<p><strong>feedback</strong> は、出口の音を入口へ戻す量です。同じ音が何度もスライダーを通るので、<strong>上げた音域だけ</strong>がどんどん強くなります。どの音が響くかはスライダーで、どれだけ響くかは <strong>feedback</strong> で決めます。</p>
+<div class="figw" style="--w:720px"><svg class="fig" viewBox="0 0 720 330" role="img" aria-label="feedback を変えて短い音を 1 つ入れたときの出力" xmlns="http://www.w3.org/2000/svg"><text x="4.0" y="40.0" class="t b" text-anchor="start" >0 %</text><text x="4.0" y="58.0" class="t sm" text-anchor="start" >「コッ」と鳴るだけ</text><rect x="170.0" y="12.0" width="540.0" height="64.0" rx="4" class="pl"/><line x1="190.8" y1="12.0" x2="190.8" y2="76.0" class="gr"/><text x="190.8" y="91.0" class="t sm" text-anchor="middle" ></text><line x1="294.6" y1="12.0" x2="294.6" y2="76.0" class="gr"/><text x="294.6" y="91.0" class="t sm" text-anchor="middle" ></text><line x1="398.5" y1="12.0" x2="398.5" y2="76.0" class="gr"/><text x="398.5" y="91.0" class="t sm" text-anchor="middle" ></text><line x1="502.3" y1="12.0" x2="502.3" y2="76.0" class="gr"/><text x="502.3" y="91.0" class="t sm" text-anchor="middle" ></text><line x1="606.2" y1="12.0" x2="606.2" y2="76.0" class="gr"/><text x="606.2" y="91.0" class="t sm" text-anchor="middle" ></text><path d="M170.5 43.6L171.5 43.6L172.5 43.6L173.5 43.6L174.5 43.6L175.5 43.6L176.5 43.6L177.5 43.6L178.5 43.6L179.5 43.6L180.5 43.6L181.5 43.6L182.5 43.6L183.5 43.6L184.5 43.6L185.5 43.6L186.5 43.6L187.5 43.6L188.5 43.6L189.5 43.6L190.5 40.0L191.5 36.3L192.5 44.2L193.5 40.4L194.5 44.2L195.5 41.2L196.5 43.1L197.5 42.1L198.5 43.0L199.5 42.8L200.5 43.1L201.5 43.1L202.5 43.2L203.5 43.3L204.5 43.3L205.5 43.4L206.5 43.4L207.5 43.5L208.5 43.5L209.5 43.5L210.5 43.5L211.5 43.6L212.5 43.6L213.5 43.6L214.5 43.6L215.5 43.6L216.5 43.6L217.5 43.6L218.5 43.6L219.5 43.6L220.5 43.6L221.5 43.6L222.5 43.6L223.5 43.6L224.5 43.6L225.5 43.6L226.5 43.6L227.5 43.6L228.5 43.6L229.5 43.6L230.5 43.6L231.5 43.6L232.5 43.6L233.5 43.6L234.5 43.6L235.5 43.6L236.5 43.6L237.5 43.6L238.5 43.6L239.5 43.6L240.5 43.6L241.5 43.6L242.5 43.6L243.5 43.6L244.5 43.6L245.5 43.6L246.5 43.6L247.5 43.6L248.5 43.6L249.5 43.6L250.5 43.6L251.5 43.6L252.5 43.6L253.5 43.6L254.5 43.6L255.5 43.6L256.5 43.6L257.5 43.6L258.5 43.6L259.5 43.6L260.5 43.6L261.5 43.6L262.5 43.6L263.5 43.6L264.5 43.6L265.5 43.6L266.5 43.6L267.5 43.6L268.5 43.6L269.5 43.6L270.5 43.6L271.5 43.6L272.5 43.6L273.5 43.6L274.5 43.6L275.5 43.6L276.5 43.6L277.5 43.6L278.5 43.6L279.5 43.6L280.5 43.6L281.5 43.6L282.5 43.6L283.5 43.6L284.5 43.6L285.5 43.6L286.5 43.6L287.5 43.6L288.5 43.6L289.5 43.6L290.5 43.6L291.5 43.6L292.5 43.6L293.5 43.6L294.5 43.6L295.5 43.6L296.5 43.6L297.5 43.6L298.5 43.6L299.5 43.6L300.5 43.6L301.5 43.6L302.5 43.6L303.5 43.6L304.5 43.6L305.5 43.6L306.5 43.6L307.5 43.6L308.5 43.6L309.5 43.6L310.5 43.6L311.5 43.6L312.5 43.6L313.5 43.6L314.5 43.6L315.5 43.6L316.5 43.6L317.5 43.6L318.5 43.6L319.5 43.6L320.5 43.6L321.5 43.6L322.5 43.6L323.5 43.6L324.5 43.6L325.5 43.6L326.5 43.6L327.5 43.6L328.5 43.6L329.5 43.6L330.5 43.6L331.5 43.6L332.5 43.6L333.5 43.6L334.5 43.6L335.5 43.6L336.5 43.6L337.5 43.6L338.5 43.6L339.5 43.6L340.5 43.6L341.5 43.6L342.5 43.6L343.5 43.6L344.5 43.6L345.5 43.6L346.5 43.6L347.5 43.6L348.5 43.6L349.5 43.6L350.5 43.6L351.5 43.6L352.5 43.6L353.5 43.6L354.5 43.6L355.5 43.6L356.5 43.6L357.5 43.6L358.5 43.6L359.5 43.6L360.5 43.6L361.5 43.6L362.5 43.6L363.5 43.6L364.5 43.6L365.5 43.6L366.5 43.6L367.5 43.6L368.5 43.6L369.5 43.6L370.5 43.6L371.5 43.6L372.5 43.6L373.5 43.6L374.5 43.6L375.5 43.6L376.5 43.6L377.5 43.6L378.5 43.6L379.5 43.6L380.5 43.6L381.5 43.6L382.5 43.6L383.5 43.6L384.5 43.6L385.5 43.6L386.5 43.6L387.5 43.6L388.5 43.6L389.5 43.6L390.5 43.6L391.5 43.6L392.5 43.6L393.5 43.6L394.5 43.6L395.5 43.6L396.5 43.6L397.5 43.6L398.5 43.6L399.5 43.6L400.5 43.6L401.5 43.6L402.5 43.6L403.5 43.6L404.5 43.6L405.5 43.6L406.5 43.6L407.5 43.6L408.5 43.6L409.5 43.6L410.5 43.6L411.5 43.6L412.5 43.6L413.5 43.6L414.5 43.6L415.5 43.6L416.5 43.6L417.5 43.6L418.5 43.6L419.5 43.6L420.5 43.6L421.5 43.6L422.5 43.6L423.5 43.6L424.5 43.6L425.5 43.6L426.5 43.6L427.5 43.6L428.5 43.6L429.5 43.6L430.5 43.6L431.5 43.6L432.5 43.6L433.5 43.6L434.5 43.6L435.5 43.6L436.5 43.6L437.5 43.6L438.5 43.6L439.5 43.6L440.5 43.6L441.5 43.6L442.5 43.6L443.5 43.6L444.5 43.6L445.5 43.6L446.5 43.6L447.5 43.6L448.5 43.6L449.5 43.6L450.5 43.6L451.5 43.6L452.5 43.6L453.5 43.6L454.5 43.6L455.5 43.6L456.5 43.6L457.5 43.6L458.5 43.6L459.5 43.6L460.5 43.6L461.5 43.6L462.5 43.6L463.5 43.6L464.5 43.6L465.5 43.6L466.5 43.6L467.5 43.6L468.5 43.6L469.5 43.6L470.5 43.6L471.5 43.6L472.5 43.6L473.5 43.6L474.5 43.6L475.5 43.6L476.5 43.6L477.5 43.6L478.5 43.6L479.5 43.6L480.5 43.6L481.5 43.6L482.5 43.6L483.5 43.6L484.5 43.6L485.5 43.6L486.5 43.6L487.5 43.6L488.5 43.6L489.5 43.6L490.5 43.6L491.5 43.6L492.5 43.6L493.5 43.6L494.5 43.6L495.5 43.6L496.5 43.6L497.5 43.6L498.5 43.6L499.5 43.6L500.5 43.6L501.5 43.6L502.5 43.6L503.5 43.6L504.5 43.6L505.5 43.6L506.5 43.6L507.5 43.6L508.5 43.6L509.5 43.6L510.5 43.6L511.5 43.6L512.5 43.6L513.5 43.6L514.5 43.6L515.5 43.6L516.5 43.6L517.5 43.6L518.5 43.6L519.5 43.6L520.5 43.6L521.5 43.6L522.5 43.6L523.5 43.6L524.5 43.6L525.5 43.6L526.5 43.6L527.5 43.6L528.5 43.6L529.5 43.6L530.5 43.6L531.5 43.6L532.5 43.6L533.5 43.6L534.5 43.6L535.5 43.6L536.5 43.6L537.5 43.6L538.5 43.6L539.5 43.6L540.5 43.6L541.5 43.6L542.5 43.6L543.5 43.6L544.5 43.6L545.5 43.6L546.5 43.6L547.5 43.6L548.5 43.6L549.5 43.6L550.5 43.6L551.5 43.6L552.5 43.6L553.5 43.6L554.5 43.6L555.5 43.6L556.5 43.6L557.5 43.6L558.5 43.6L559.5 43.6L560.5 43.6L561.5 43.6L562.5 43.6L563.5 43.6L564.5 43.6L565.5 43.6L566.5 43.6L567.5 43.6L568.5 43.6L569.5 43.6L570.5 43.6L571.5 43.6L572.5 43.6L573.5 43.6L574.5 43.6L575.5 43.6L576.5 43.6L577.5 43.6L578.5 43.6L579.5 43.6L580.5 43.6L581.5 43.6L582.5 43.6L583.5 43.6L584.5 43.6L585.5 43.6L586.5 43.6L587.5 43.6L588.5 43.6L589.5 43.6L590.5 43.6L591.5 43.6L592.5 43.6L593.5 43.6L594.5 43.6L595.5 43.6L596.5 43.6L597.5 43.6L598.5 43.6L599.5 43.6L600.5 43.6L601.5 43.6L602.5 43.6L603.5 43.6L604.5 43.6L605.5 43.6L606.5 43.6L607.5 43.6L608.5 43.6L609.5 43.6L610.5 43.6L611.5 43.6L612.5 43.6L613.5 43.6L614.5 43.6L615.5 43.6L616.5 43.6L617.5 43.6L618.5 43.6L619.5 43.6L620.5 43.6L621.5 43.6L622.5 43.6L623.5 43.6L624.5 43.6L625.5 43.6L626.5 43.6L627.5 43.6L628.5 43.6L629.5 43.6L630.5 43.6L631.5 43.6L632.5 43.6L633.5 43.6L634.5 43.6L635.5 43.6L636.5 43.6L637.5 43.6L638.5 43.6L639.5 43.6L640.5 43.6L641.5 43.6L642.5 43.6L643.5 43.6L644.5 43.6L645.5 43.6L646.5 43.6L647.5 43.6L648.5 43.6L649.5 43.6L650.5 43.6L651.5 43.6L652.5 43.6L653.5 43.6L654.5 43.6L655.5 43.6L656.5 43.6L657.5 43.6L658.5 43.6L659.5 43.6L660.5 43.6L661.5 43.6L662.5 43.6L663.5 43.6L664.5 43.6L665.5 43.6L666.5 43.6L667.5 43.6L668.5 43.6L669.5 43.6L670.5 43.6L671.5 43.6L672.5 43.6L673.5 43.6L674.5 43.6L675.5 43.6L676.5 43.6L677.5 43.6L678.5 43.6L679.5 43.6L680.5 43.6L681.5 43.6L682.5 43.6L683.5 43.6L684.5 43.6L685.5 43.6L686.5 43.6L687.5 43.6L688.5 43.6L689.5 43.6L690.5 43.6L691.5 43.6L692.5 43.6L693.5 43.6L694.5 43.6L695.5 43.6L696.5 43.6L697.5 43.6L698.5 43.6L699.5 43.6L700.5 43.6L701.5 43.6L702.5 43.6L703.5 43.6L704.5 43.6L705.5 43.6L706.5 43.6L707.5 43.6L708.5 43.6L709.5 43.6L709.5 44.4L708.5 44.4L707.5 44.4L706.5 44.4L705.5 44.4L704.5 44.4L703.5 44.4L702.5 44.4L701.5 44.4L700.5 44.4L699.5 44.4L698.5 44.4L697.5 44.4L696.5 44.4L695.5 44.4L694.5 44.4L693.5 44.4L692.5 44.4L691.5 44.4L690.5 44.4L689.5 44.4L688.5 44.4L687.5 44.4L686.5 44.4L685.5 44.4L684.5 44.4L683.5 44.4L682.5 44.4L681.5 44.4L680.5 44.4L679.5 44.4L678.5 44.4L677.5 44.4L676.5 44.4L675.5 44.4L674.5 44.4L673.5 44.4L672.5 44.4L671.5 44.4L670.5 44.4L669.5 44.4L668.5 44.4L667.5 44.4L666.5 44.4L665.5 44.4L664.5 44.4L663.5 44.4L662.5 44.4L661.5 44.4L660.5 44.4L659.5 44.4L658.5 44.4L657.5 44.4L656.5 44.4L655.5 44.4L654.5 44.4L653.5 44.4L652.5 44.4L651.5 44.4L650.5 44.4L649.5 44.4L648.5 44.4L647.5 44.4L646.5 44.4L645.5 44.4L644.5 44.4L643.5 44.4L642.5 44.4L641.5 44.4L640.5 44.4L639.5 44.4L638.5 44.4L637.5 44.4L636.5 44.4L635.5 44.4L634.5 44.4L633.5 44.4L632.5 44.4L631.5 44.4L630.5 44.4L629.5 44.4L628.5 44.4L627.5 44.4L626.5 44.4L625.5 44.4L624.5 44.4L623.5 44.4L622.5 44.4L621.5 44.4L620.5 44.4L619.5 44.4L618.5 44.4L617.5 44.4L616.5 44.4L615.5 44.4L614.5 44.4L613.5 44.4L612.5 44.4L611.5 44.4L610.5 44.4L609.5 44.4L608.5 44.4L607.5 44.4L606.5 44.4L605.5 44.4L604.5 44.4L603.5 44.4L602.5 44.4L601.5 44.4L600.5 44.4L599.5 44.4L598.5 44.4L597.5 44.4L596.5 44.4L595.5 44.4L594.5 44.4L593.5 44.4L592.5 44.4L591.5 44.4L590.5 44.4L589.5 44.4L588.5 44.4L587.5 44.4L586.5 44.4L585.5 44.4L584.5 44.4L583.5 44.4L582.5 44.4L581.5 44.4L580.5 44.4L579.5 44.4L578.5 44.4L577.5 44.4L576.5 44.4L575.5 44.4L574.5 44.4L573.5 44.4L572.5 44.4L571.5 44.4L570.5 44.4L569.5 44.4L568.5 44.4L567.5 44.4L566.5 44.4L565.5 44.4L564.5 44.4L563.5 44.4L562.5 44.4L561.5 44.4L560.5 44.4L559.5 44.4L558.5 44.4L557.5 44.4L556.5 44.4L555.5 44.4L554.5 44.4L553.5 44.4L552.5 44.4L551.5 44.4L550.5 44.4L549.5 44.4L548.5 44.4L547.5 44.4L546.5 44.4L545.5 44.4L544.5 44.4L543.5 44.4L542.5 44.4L541.5 44.4L540.5 44.4L539.5 44.4L538.5 44.4L537.5 44.4L536.5 44.4L535.5 44.4L534.5 44.4L533.5 44.4L532.5 44.4L531.5 44.4L530.5 44.4L529.5 44.4L528.5 44.4L527.5 44.4L526.5 44.4L525.5 44.4L524.5 44.4L523.5 44.4L522.5 44.4L521.5 44.4L520.5 44.4L519.5 44.4L518.5 44.4L517.5 44.4L516.5 44.4L515.5 44.4L514.5 44.4L513.5 44.4L512.5 44.4L511.5 44.4L510.5 44.4L509.5 44.4L508.5 44.4L507.5 44.4L506.5 44.4L505.5 44.4L504.5 44.4L503.5 44.4L502.5 44.4L501.5 44.4L500.5 44.4L499.5 44.4L498.5 44.4L497.5 44.4L496.5 44.4L495.5 44.4L494.5 44.4L493.5 44.4L492.5 44.4L491.5 44.4L490.5 44.4L489.5 44.4L488.5 44.4L487.5 44.4L486.5 44.4L485.5 44.4L484.5 44.4L483.5 44.4L482.5 44.4L481.5 44.4L480.5 44.4L479.5 44.4L478.5 44.4L477.5 44.4L476.5 44.4L475.5 44.4L474.5 44.4L473.5 44.4L472.5 44.4L471.5 44.4L470.5 44.4L469.5 44.4L468.5 44.4L467.5 44.4L466.5 44.4L465.5 44.4L464.5 44.4L463.5 44.4L462.5 44.4L461.5 44.4L460.5 44.4L459.5 44.4L458.5 44.4L457.5 44.4L456.5 44.4L455.5 44.4L454.5 44.4L453.5 44.4L452.5 44.4L451.5 44.4L450.5 44.4L449.5 44.4L448.5 44.4L447.5 44.4L446.5 44.4L445.5 44.4L444.5 44.4L443.5 44.4L442.5 44.4L441.5 44.4L440.5 44.4L439.5 44.4L438.5 44.4L437.5 44.4L436.5 44.4L435.5 44.4L434.5 44.4L433.5 44.4L432.5 44.4L431.5 44.4L430.5 44.4L429.5 44.4L428.5 44.4L427.5 44.4L426.5 44.4L425.5 44.4L424.5 44.4L423.5 44.4L422.5 44.4L421.5 44.4L420.5 44.4L419.5 44.4L418.5 44.4L417.5 44.4L416.5 44.4L415.5 44.4L414.5 44.4L413.5 44.4L412.5 44.4L411.5 44.4L410.5 44.4L409.5 44.4L408.5 44.4L407.5 44.4L406.5 44.4L405.5 44.4L404.5 44.4L403.5 44.4L402.5 44.4L401.5 44.4L400.5 44.4L399.5 44.4L398.5 44.4L397.5 44.4L396.5 44.4L395.5 44.4L394.5 44.4L393.5 44.4L392.5 44.4L391.5 44.4L390.5 44.4L389.5 44.4L388.5 44.4L387.5 44.4L386.5 44.4L385.5 44.4L384.5 44.4L383.5 44.4L382.5 44.4L381.5 44.4L380.5 44.4L379.5 44.4L378.5 44.4L377.5 44.4L376.5 44.4L375.5 44.4L374.5 44.4L373.5 44.4L372.5 44.4L371.5 44.4L370.5 44.4L369.5 44.4L368.5 44.4L367.5 44.4L366.5 44.4L365.5 44.4L364.5 44.4L363.5 44.4L362.5 44.4L361.5 44.4L360.5 44.4L359.5 44.4L358.5 44.4L357.5 44.4L356.5 44.4L355.5 44.4L354.5 44.4L353.5 44.4L352.5 44.4L351.5 44.4L350.5 44.4L349.5 44.4L348.5 44.4L347.5 44.4L346.5 44.4L345.5 44.4L344.5 44.4L343.5 44.4L342.5 44.4L341.5 44.4L340.5 44.4L339.5 44.4L338.5 44.4L337.5 44.4L336.5 44.4L335.5 44.4L334.5 44.4L333.5 44.4L332.5 44.4L331.5 44.4L330.5 44.4L329.5 44.4L328.5 44.4L327.5 44.4L326.5 44.4L325.5 44.4L324.5 44.4L323.5 44.4L322.5 44.4L321.5 44.4L320.5 44.4L319.5 44.4L318.5 44.4L317.5 44.4L316.5 44.4L315.5 44.4L314.5 44.4L313.5 44.4L312.5 44.4L311.5 44.4L310.5 44.4L309.5 44.4L308.5 44.4L307.5 44.4L306.5 44.4L305.5 44.4L304.5 44.4L303.5 44.4L302.5 44.4L301.5 44.4L300.5 44.4L299.5 44.4L298.5 44.4L297.5 44.4L296.5 44.4L295.5 44.4L294.5 44.4L293.5 44.4L292.5 44.4L291.5 44.4L290.5 44.4L289.5 44.4L288.5 44.4L287.5 44.4L286.5 44.4L285.5 44.4L284.5 44.4L283.5 44.4L282.5 44.4L281.5 44.4L280.5 44.4L279.5 44.4L278.5 44.4L277.5 44.4L276.5 44.4L275.5 44.4L274.5 44.4L273.5 44.4L272.5 44.4L271.5 44.4L270.5 44.4L269.5 44.4L268.5 44.4L267.5 44.4L266.5 44.4L265.5 44.4L264.5 44.4L263.5 44.4L262.5 44.4L261.5 44.4L260.5 44.4L259.5 44.4L258.5 44.4L257.5 44.4L256.5 44.4L255.5 44.4L254.5 44.4L253.5 44.4L252.5 44.4L251.5 44.4L250.5 44.4L249.5 44.4L248.5 44.4L247.5 44.4L246.5 44.4L245.5 44.4L244.5 44.4L243.5 44.4L242.5 44.4L241.5 44.4L240.5 44.4L239.5 44.4L238.5 44.4L237.5 44.4L236.5 44.4L235.5 44.4L234.5 44.4L233.5 44.4L232.5 44.4L231.5 44.4L230.5 44.4L229.5 44.4L228.5 44.4L227.5 44.4L226.5 44.4L225.5 44.4L224.5 44.4L223.5 44.4L222.5 44.4L221.5 44.4L220.5 44.4L219.5 44.4L218.5 44.4L217.5 44.4L216.5 44.4L215.5 44.4L214.5 44.4L213.5 44.4L212.5 44.4L211.5 44.5L210.5 44.5L209.5 44.5L208.5 44.5L207.5 44.5L206.5 44.6L205.5 44.6L204.5 44.6L203.5 44.7L202.5 44.8L201.5 44.9L200.5 45.1L199.5 45.0L198.5 45.5L197.5 44.9L196.5 46.1L195.5 44.9L194.5 47.7L193.5 44.7L192.5 49.9L191.5 45.5L190.5 44.4L189.5 44.4L188.5 44.4L187.5 44.4L186.5 44.4L185.5 44.4L184.5 44.4L183.5 44.4L182.5 44.4L181.5 44.4L180.5 44.4L179.5 44.4L178.5 44.4L177.5 44.4L176.5 44.4L175.5 44.4L174.5 44.4L173.5 44.4L172.5 44.4L171.5 44.4L170.5 44.4Z" class="s1 fill"/><text x="4.0" y="115.0" class="t b" text-anchor="start" >47 %</text><text x="4.0" y="133.0" class="t sm" text-anchor="start" >短く響く</text><rect x="170.0" y="87.0" width="540.0" height="64.0" rx="4" class="pl"/><line x1="190.8" y1="87.0" x2="190.8" y2="151.0" class="gr"/><text x="190.8" y="166.0" class="t sm" text-anchor="middle" ></text><line x1="294.6" y1="87.0" x2="294.6" y2="151.0" class="gr"/><text x="294.6" y="166.0" class="t sm" text-anchor="middle" ></text><line x1="398.5" y1="87.0" x2="398.5" y2="151.0" class="gr"/><text x="398.5" y="166.0" class="t sm" text-anchor="middle" ></text><line x1="502.3" y1="87.0" x2="502.3" y2="151.0" class="gr"/><text x="502.3" y="166.0" class="t sm" text-anchor="middle" ></text><line x1="606.2" y1="87.0" x2="606.2" y2="151.0" class="gr"/><text x="606.2" y="166.0" class="t sm" text-anchor="middle" ></text><path d="M170.5 118.6L171.5 118.6L172.5 118.6L173.5 118.6L174.5 118.6L175.5 118.6L176.5 118.6L177.5 118.6L178.5 118.6L179.5 118.6L180.5 118.6L181.5 118.6L182.5 118.6L183.5 118.6L184.5 118.6L185.5 118.6L186.5 118.6L187.5 118.6L188.5 118.6L189.5 118.6L190.5 112.4L191.5 104.8L192.5 118.1L193.5 116.3L194.5 120.6L195.5 111.7L196.5 113.3L197.5 115.3L198.5 117.4L199.5 119.1L200.5 119.1L201.5 115.4L202.5 115.4L203.5 118.1L204.5 118.9L205.5 119.1L206.5 118.0L207.5 116.9L208.5 116.9L209.5 118.3L210.5 119.4L211.5 118.8L212.5 117.8L213.5 117.7L214.5 117.7L215.5 118.6L216.5 119.2L217.5 118.5L218.5 118.0L219.5 117.9L220.5 118.2L221.5 118.8L222.5 118.9L223.5 118.4L224.5 118.2L225.5 118.2L226.5 118.4L227.5 118.8L228.5 118.7L229.5 118.4L230.5 118.3L231.5 118.3L232.5 118.6L233.5 118.8L234.5 118.6L235.5 118.4L236.5 118.4L237.5 118.5L238.5 118.6L239.5 118.7L240.5 118.6L241.5 118.5L242.5 118.5L243.5 118.5L244.5 118.7L245.5 118.6L246.5 118.5L247.5 118.5L248.5 118.5L249.5 118.6L250.5 118.7L251.5 118.6L252.5 118.5L253.5 118.5L254.5 118.6L255.5 118.6L256.5 118.6L257.5 118.6L258.5 118.6L259.5 118.6L260.5 118.6L261.5 118.6L262.5 118.6L263.5 118.6L264.5 118.6L265.5 118.6L266.5 118.6L267.5 118.6L268.5 118.6L269.5 118.6L270.5 118.6L271.5 118.6L272.5 118.6L273.5 118.6L274.5 118.6L275.5 118.6L276.5 118.6L277.5 118.6L278.5 118.6L279.5 118.6L280.5 118.6L281.5 118.6L282.5 118.6L283.5 118.6L284.5 118.6L285.5 118.6L286.5 118.6L287.5 118.6L288.5 118.6L289.5 118.6L290.5 118.6L291.5 118.6L292.5 118.6L293.5 118.6L294.5 118.6L295.5 118.6L296.5 118.6L297.5 118.6L298.5 118.6L299.5 118.6L300.5 118.6L301.5 118.6L302.5 118.6L303.5 118.6L304.5 118.6L305.5 118.6L306.5 118.6L307.5 118.6L308.5 118.6L309.5 118.6L310.5 118.6L311.5 118.6L312.5 118.6L313.5 118.6L314.5 118.6L315.5 118.6L316.5 118.6L317.5 118.6L318.5 118.6L319.5 118.6L320.5 118.6L321.5 118.6L322.5 118.6L323.5 118.6L324.5 118.6L325.5 118.6L326.5 118.6L327.5 118.6L328.5 118.6L329.5 118.6L330.5 118.6L331.5 118.6L332.5 118.6L333.5 118.6L334.5 118.6L335.5 118.6L336.5 118.6L337.5 118.6L338.5 118.6L339.5 118.6L340.5 118.6L341.5 118.6L342.5 118.6L343.5 118.6L344.5 118.6L345.5 118.6L346.5 118.6L347.5 118.6L348.5 118.6L349.5 118.6L350.5 118.6L351.5 118.6L352.5 118.6L353.5 118.6L354.5 118.6L355.5 118.6L356.5 118.6L357.5 118.6L358.5 118.6L359.5 118.6L360.5 118.6L361.5 118.6L362.5 118.6L363.5 118.6L364.5 118.6L365.5 118.6L366.5 118.6L367.5 118.6L368.5 118.6L369.5 118.6L370.5 118.6L371.5 118.6L372.5 118.6L373.5 118.6L374.5 118.6L375.5 118.6L376.5 118.6L377.5 118.6L378.5 118.6L379.5 118.6L380.5 118.6L381.5 118.6L382.5 118.6L383.5 118.6L384.5 118.6L385.5 118.6L386.5 118.6L387.5 118.6L388.5 118.6L389.5 118.6L390.5 118.6L391.5 118.6L392.5 118.6L393.5 118.6L394.5 118.6L395.5 118.6L396.5 118.6L397.5 118.6L398.5 118.6L399.5 118.6L400.5 118.6L401.5 118.6L402.5 118.6L403.5 118.6L404.5 118.6L405.5 118.6L406.5 118.6L407.5 118.6L408.5 118.6L409.5 118.6L410.5 118.6L411.5 118.6L412.5 118.6L413.5 118.6L414.5 118.6L415.5 118.6L416.5 118.6L417.5 118.6L418.5 118.6L419.5 118.6L420.5 118.6L421.5 118.6L422.5 118.6L423.5 118.6L424.5 118.6L425.5 118.6L426.5 118.6L427.5 118.6L428.5 118.6L429.5 118.6L430.5 118.6L431.5 118.6L432.5 118.6L433.5 118.6L434.5 118.6L435.5 118.6L436.5 118.6L437.5 118.6L438.5 118.6L439.5 118.6L440.5 118.6L441.5 118.6L442.5 118.6L443.5 118.6L444.5 118.6L445.5 118.6L446.5 118.6L447.5 118.6L448.5 118.6L449.5 118.6L450.5 118.6L451.5 118.6L452.5 118.6L453.5 118.6L454.5 118.6L455.5 118.6L456.5 118.6L457.5 118.6L458.5 118.6L459.5 118.6L460.5 118.6L461.5 118.6L462.5 118.6L463.5 118.6L464.5 118.6L465.5 118.6L466.5 118.6L467.5 118.6L468.5 118.6L469.5 118.6L470.5 118.6L471.5 118.6L472.5 118.6L473.5 118.6L474.5 118.6L475.5 118.6L476.5 118.6L477.5 118.6L478.5 118.6L479.5 118.6L480.5 118.6L481.5 118.6L482.5 118.6L483.5 118.6L484.5 118.6L485.5 118.6L486.5 118.6L487.5 118.6L488.5 118.6L489.5 118.6L490.5 118.6L491.5 118.6L492.5 118.6L493.5 118.6L494.5 118.6L495.5 118.6L496.5 118.6L497.5 118.6L498.5 118.6L499.5 118.6L500.5 118.6L501.5 118.6L502.5 118.6L503.5 118.6L504.5 118.6L505.5 118.6L506.5 118.6L507.5 118.6L508.5 118.6L509.5 118.6L510.5 118.6L511.5 118.6L512.5 118.6L513.5 118.6L514.5 118.6L515.5 118.6L516.5 118.6L517.5 118.6L518.5 118.6L519.5 118.6L520.5 118.6L521.5 118.6L522.5 118.6L523.5 118.6L524.5 118.6L525.5 118.6L526.5 118.6L527.5 118.6L528.5 118.6L529.5 118.6L530.5 118.6L531.5 118.6L532.5 118.6L533.5 118.6L534.5 118.6L535.5 118.6L536.5 118.6L537.5 118.6L538.5 118.6L539.5 118.6L540.5 118.6L541.5 118.6L542.5 118.6L543.5 118.6L544.5 118.6L545.5 118.6L546.5 118.6L547.5 118.6L548.5 118.6L549.5 118.6L550.5 118.6L551.5 118.6L552.5 118.6L553.5 118.6L554.5 118.6L555.5 118.6L556.5 118.6L557.5 118.6L558.5 118.6L559.5 118.6L560.5 118.6L561.5 118.6L562.5 118.6L563.5 118.6L564.5 118.6L565.5 118.6L566.5 118.6L567.5 118.6L568.5 118.6L569.5 118.6L570.5 118.6L571.5 118.6L572.5 118.6L573.5 118.6L574.5 118.6L575.5 118.6L576.5 118.6L577.5 118.6L578.5 118.6L579.5 118.6L580.5 118.6L581.5 118.6L582.5 118.6L583.5 118.6L584.5 118.6L585.5 118.6L586.5 118.6L587.5 118.6L588.5 118.6L589.5 118.6L590.5 118.6L591.5 118.6L592.5 118.6L593.5 118.6L594.5 118.6L595.5 118.6L596.5 118.6L597.5 118.6L598.5 118.6L599.5 118.6L600.5 118.6L601.5 118.6L602.5 118.6L603.5 118.6L604.5 118.6L605.5 118.6L606.5 118.6L607.5 118.6L608.5 118.6L609.5 118.6L610.5 118.6L611.5 118.6L612.5 118.6L613.5 118.6L614.5 118.6L615.5 118.6L616.5 118.6L617.5 118.6L618.5 118.6L619.5 118.6L620.5 118.6L621.5 118.6L622.5 118.6L623.5 118.6L624.5 118.6L625.5 118.6L626.5 118.6L627.5 118.6L628.5 118.6L629.5 118.6L630.5 118.6L631.5 118.6L632.5 118.6L633.5 118.6L634.5 118.6L635.5 118.6L636.5 118.6L637.5 118.6L638.5 118.6L639.5 118.6L640.5 118.6L641.5 118.6L642.5 118.6L643.5 118.6L644.5 118.6L645.5 118.6L646.5 118.6L647.5 118.6L648.5 118.6L649.5 118.6L650.5 118.6L651.5 118.6L652.5 118.6L653.5 118.6L654.5 118.6L655.5 118.6L656.5 118.6L657.5 118.6L658.5 118.6L659.5 118.6L660.5 118.6L661.5 118.6L662.5 118.6L663.5 118.6L664.5 118.6L665.5 118.6L666.5 118.6L667.5 118.6L668.5 118.6L669.5 118.6L670.5 118.6L671.5 118.6L672.5 118.6L673.5 118.6L674.5 118.6L675.5 118.6L676.5 118.6L677.5 118.6L678.5 118.6L679.5 118.6L680.5 118.6L681.5 118.6L682.5 118.6L683.5 118.6L684.5 118.6L685.5 118.6L686.5 118.6L687.5 118.6L688.5 118.6L689.5 118.6L690.5 118.6L691.5 118.6L692.5 118.6L693.5 118.6L694.5 118.6L695.5 118.6L696.5 118.6L697.5 118.6L698.5 118.6L699.5 118.6L700.5 118.6L701.5 118.6L702.5 118.6L703.5 118.6L704.5 118.6L705.5 118.6L706.5 118.6L707.5 118.6L708.5 118.6L709.5 118.6L709.5 119.4L708.5 119.4L707.5 119.4L706.5 119.4L705.5 119.4L704.5 119.4L703.5 119.4L702.5 119.4L701.5 119.4L700.5 119.4L699.5 119.4L698.5 119.4L697.5 119.4L696.5 119.4L695.5 119.4L694.5 119.4L693.5 119.4L692.5 119.4L691.5 119.4L690.5 119.4L689.5 119.4L688.5 119.4L687.5 119.4L686.5 119.4L685.5 119.4L684.5 119.4L683.5 119.4L682.5 119.4L681.5 119.4L680.5 119.4L679.5 119.4L678.5 119.4L677.5 119.4L676.5 119.4L675.5 119.4L674.5 119.4L673.5 119.4L672.5 119.4L671.5 119.4L670.5 119.4L669.5 119.4L668.5 119.4L667.5 119.4L666.5 119.4L665.5 119.4L664.5 119.4L663.5 119.4L662.5 119.4L661.5 119.4L660.5 119.4L659.5 119.4L658.5 119.4L657.5 119.4L656.5 119.4L655.5 119.4L654.5 119.4L653.5 119.4L652.5 119.4L651.5 119.4L650.5 119.4L649.5 119.4L648.5 119.4L647.5 119.4L646.5 119.4L645.5 119.4L644.5 119.4L643.5 119.4L642.5 119.4L641.5 119.4L640.5 119.4L639.5 119.4L638.5 119.4L637.5 119.4L636.5 119.4L635.5 119.4L634.5 119.4L633.5 119.4L632.5 119.4L631.5 119.4L630.5 119.4L629.5 119.4L628.5 119.4L627.5 119.4L626.5 119.4L625.5 119.4L624.5 119.4L623.5 119.4L622.5 119.4L621.5 119.4L620.5 119.4L619.5 119.4L618.5 119.4L617.5 119.4L616.5 119.4L615.5 119.4L614.5 119.4L613.5 119.4L612.5 119.4L611.5 119.4L610.5 119.4L609.5 119.4L608.5 119.4L607.5 119.4L606.5 119.4L605.5 119.4L604.5 119.4L603.5 119.4L602.5 119.4L601.5 119.4L600.5 119.4L599.5 119.4L598.5 119.4L597.5 119.4L596.5 119.4L595.5 119.4L594.5 119.4L593.5 119.4L592.5 119.4L591.5 119.4L590.5 119.4L589.5 119.4L588.5 119.4L587.5 119.4L586.5 119.4L585.5 119.4L584.5 119.4L583.5 119.4L582.5 119.4L581.5 119.4L580.5 119.4L579.5 119.4L578.5 119.4L577.5 119.4L576.5 119.4L575.5 119.4L574.5 119.4L573.5 119.4L572.5 119.4L571.5 119.4L570.5 119.4L569.5 119.4L568.5 119.4L567.5 119.4L566.5 119.4L565.5 119.4L564.5 119.4L563.5 119.4L562.5 119.4L561.5 119.4L560.5 119.4L559.5 119.4L558.5 119.4L557.5 119.4L556.5 119.4L555.5 119.4L554.5 119.4L553.5 119.4L552.5 119.4L551.5 119.4L550.5 119.4L549.5 119.4L548.5 119.4L547.5 119.4L546.5 119.4L545.5 119.4L544.5 119.4L543.5 119.4L542.5 119.4L541.5 119.4L540.5 119.4L539.5 119.4L538.5 119.4L537.5 119.4L536.5 119.4L535.5 119.4L534.5 119.4L533.5 119.4L532.5 119.4L531.5 119.4L530.5 119.4L529.5 119.4L528.5 119.4L527.5 119.4L526.5 119.4L525.5 119.4L524.5 119.4L523.5 119.4L522.5 119.4L521.5 119.4L520.5 119.4L519.5 119.4L518.5 119.4L517.5 119.4L516.5 119.4L515.5 119.4L514.5 119.4L513.5 119.4L512.5 119.4L511.5 119.4L510.5 119.4L509.5 119.4L508.5 119.4L507.5 119.4L506.5 119.4L505.5 119.4L504.5 119.4L503.5 119.4L502.5 119.4L501.5 119.4L500.5 119.4L499.5 119.4L498.5 119.4L497.5 119.4L496.5 119.4L495.5 119.4L494.5 119.4L493.5 119.4L492.5 119.4L491.5 119.4L490.5 119.4L489.5 119.4L488.5 119.4L487.5 119.4L486.5 119.4L485.5 119.4L484.5 119.4L483.5 119.4L482.5 119.4L481.5 119.4L480.5 119.4L479.5 119.4L478.5 119.4L477.5 119.4L476.5 119.4L475.5 119.4L474.5 119.4L473.5 119.4L472.5 119.4L471.5 119.4L470.5 119.4L469.5 119.4L468.5 119.4L467.5 119.4L466.5 119.4L465.5 119.4L464.5 119.4L463.5 119.4L462.5 119.4L461.5 119.4L460.5 119.4L459.5 119.4L458.5 119.4L457.5 119.4L456.5 119.4L455.5 119.4L454.5 119.4L453.5 119.4L452.5 119.4L451.5 119.4L450.5 119.4L449.5 119.4L448.5 119.4L447.5 119.4L446.5 119.4L445.5 119.4L444.5 119.4L443.5 119.4L442.5 119.4L441.5 119.4L440.5 119.4L439.5 119.4L438.5 119.4L437.5 119.4L436.5 119.4L435.5 119.4L434.5 119.4L433.5 119.4L432.5 119.4L431.5 119.4L430.5 119.4L429.5 119.4L428.5 119.4L427.5 119.4L426.5 119.4L425.5 119.4L424.5 119.4L423.5 119.4L422.5 119.4L421.5 119.4L420.5 119.4L419.5 119.4L418.5 119.4L417.5 119.4L416.5 119.4L415.5 119.4L414.5 119.4L413.5 119.4L412.5 119.4L411.5 119.4L410.5 119.4L409.5 119.4L408.5 119.4L407.5 119.4L406.5 119.4L405.5 119.4L404.5 119.4L403.5 119.4L402.5 119.4L401.5 119.4L400.5 119.4L399.5 119.4L398.5 119.4L397.5 119.4L396.5 119.4L395.5 119.4L394.5 119.4L393.5 119.4L392.5 119.4L391.5 119.4L390.5 119.4L389.5 119.4L388.5 119.4L387.5 119.4L386.5 119.4L385.5 119.4L384.5 119.4L383.5 119.4L382.5 119.4L381.5 119.4L380.5 119.4L379.5 119.4L378.5 119.4L377.5 119.4L376.5 119.4L375.5 119.4L374.5 119.4L373.5 119.4L372.5 119.4L371.5 119.4L370.5 119.4L369.5 119.4L368.5 119.4L367.5 119.4L366.5 119.4L365.5 119.4L364.5 119.4L363.5 119.4L362.5 119.4L361.5 119.4L360.5 119.4L359.5 119.4L358.5 119.4L357.5 119.4L356.5 119.4L355.5 119.4L354.5 119.4L353.5 119.4L352.5 119.4L351.5 119.4L350.5 119.4L349.5 119.4L348.5 119.4L347.5 119.4L346.5 119.4L345.5 119.4L344.5 119.4L343.5 119.4L342.5 119.4L341.5 119.4L340.5 119.4L339.5 119.4L338.5 119.4L337.5 119.4L336.5 119.4L335.5 119.4L334.5 119.4L333.5 119.4L332.5 119.4L331.5 119.4L330.5 119.4L329.5 119.4L328.5 119.4L327.5 119.4L326.5 119.4L325.5 119.4L324.5 119.4L323.5 119.4L322.5 119.4L321.5 119.4L320.5 119.4L319.5 119.4L318.5 119.4L317.5 119.4L316.5 119.4L315.5 119.4L314.5 119.4L313.5 119.4L312.5 119.4L311.5 119.4L310.5 119.4L309.5 119.4L308.5 119.4L307.5 119.4L306.5 119.4L305.5 119.4L304.5 119.4L303.5 119.4L302.5 119.4L301.5 119.4L300.5 119.4L299.5 119.4L298.5 119.4L297.5 119.4L296.5 119.4L295.5 119.4L294.5 119.4L293.5 119.4L292.5 119.4L291.5 119.4L290.5 119.4L289.5 119.4L288.5 119.4L287.5 119.4L286.5 119.4L285.5 119.4L284.5 119.4L283.5 119.4L282.5 119.4L281.5 119.4L280.5 119.4L279.5 119.4L278.5 119.4L277.5 119.4L276.5 119.4L275.5 119.4L274.5 119.4L273.5 119.4L272.5 119.4L271.5 119.4L270.5 119.4L269.5 119.4L268.5 119.4L267.5 119.4L266.5 119.4L265.5 119.4L264.5 119.4L263.5 119.4L262.5 119.4L261.5 119.4L260.5 119.4L259.5 119.4L258.5 119.4L257.5 119.4L256.5 119.4L255.5 119.4L254.5 119.4L253.5 119.3L252.5 119.4L251.5 119.5L250.5 119.5L249.5 119.5L248.5 119.4L247.5 119.3L246.5 119.4L245.5 119.5L244.5 119.5L243.5 119.5L242.5 119.3L241.5 119.3L240.5 119.5L239.5 119.6L238.5 119.6L237.5 119.4L236.5 119.2L235.5 119.4L234.5 119.6L233.5 119.6L232.5 119.6L231.5 119.4L230.5 119.2L229.5 119.5L228.5 119.8L227.5 119.8L226.5 119.6L225.5 119.2L224.5 119.2L223.5 119.7L222.5 119.9L221.5 119.9L220.5 119.6L219.5 119.0L218.5 119.3L217.5 120.0L216.5 120.2L215.5 120.1L214.5 119.4L213.5 118.6L212.5 119.5L211.5 120.6L210.5 120.6L209.5 120.2L208.5 119.1L207.5 118.7L206.5 119.8L205.5 121.7L204.5 121.7L203.5 119.6L202.5 118.9L201.5 119.8L200.5 120.7L199.5 123.7L198.5 124.0L197.5 118.8L196.5 119.6L195.5 121.5L194.5 126.6L193.5 125.5L192.5 130.7L191.5 118.0L190.5 119.4L189.5 119.4L188.5 119.4L187.5 119.4L186.5 119.4L185.5 119.4L184.5 119.4L183.5 119.4L182.5 119.4L181.5 119.4L180.5 119.4L179.5 119.4L178.5 119.4L177.5 119.4L176.5 119.4L175.5 119.4L174.5 119.4L173.5 119.4L172.5 119.4L171.5 119.4L170.5 119.4Z" class="s1 fill"/><text x="4.0" y="190.0" class="t b" text-anchor="start" >50 %</text><text x="4.0" y="208.0" class="t sm" text-anchor="start" >長く響く</text><rect x="170.0" y="162.0" width="540.0" height="64.0" rx="4" class="pl"/><line x1="190.8" y1="162.0" x2="190.8" y2="226.0" class="gr"/><text x="190.8" y="241.0" class="t sm" text-anchor="middle" ></text><line x1="294.6" y1="162.0" x2="294.6" y2="226.0" class="gr"/><text x="294.6" y="241.0" class="t sm" text-anchor="middle" ></text><line x1="398.5" y1="162.0" x2="398.5" y2="226.0" class="gr"/><text x="398.5" y="241.0" class="t sm" text-anchor="middle" ></text><line x1="502.3" y1="162.0" x2="502.3" y2="226.0" class="gr"/><text x="502.3" y="241.0" class="t sm" text-anchor="middle" ></text><line x1="606.2" y1="162.0" x2="606.2" y2="226.0" class="gr"/><text x="606.2" y="241.0" class="t sm" text-anchor="middle" ></text><path d="M170.5 193.6L171.5 193.6L172.5 193.6L173.5 193.6L174.5 193.6L175.5 193.6L176.5 193.6L177.5 193.6L178.5 193.6L179.5 193.6L180.5 193.6L181.5 193.6L182.5 193.6L183.5 193.6L184.5 193.6L185.5 193.6L186.5 193.6L187.5 193.6L188.5 193.6L189.5 193.6L190.5 187.1L191.5 179.1L192.5 192.6L193.5 191.8L194.5 196.1L195.5 185.8L196.5 187.1L197.5 190.0L198.5 192.7L199.5 195.0L200.5 193.5L201.5 188.8L202.5 188.8L203.5 192.4L204.5 194.9L205.5 194.6L206.5 191.6L207.5 190.2L208.5 190.3L209.5 193.3L210.5 196.0L211.5 193.6L212.5 191.0L213.5 190.8L214.5 191.4L215.5 194.3L216.5 195.3L217.5 192.6L218.5 191.1L219.5 191.1L220.5 192.4L221.5 195.0L222.5 194.3L223.5 192.0L224.5 191.4L225.5 191.5L226.5 193.4L227.5 195.4L228.5 193.5L229.5 191.7L230.5 191.6L231.5 192.2L232.5 194.1L233.5 194.7L234.5 192.8L235.5 191.8L236.5 191.8L237.5 192.9L238.5 194.7L239.5 194.0L240.5 192.4L241.5 192.0L242.5 192.2L243.5 193.6L244.5 194.8L245.5 193.4L246.5 192.2L247.5 192.2L248.5 192.7L249.5 194.1L250.5 194.3L251.5 192.9L252.5 192.3L253.5 192.3L254.5 193.2L255.5 194.5L256.5 193.8L257.5 192.6L258.5 192.4L259.5 192.6L260.5 193.7L261.5 194.5L262.5 193.3L263.5 192.6L264.5 192.5L265.5 193.0L266.5 194.1L267.5 194.1L268.5 193.0L269.5 192.6L270.5 192.7L271.5 193.4L272.5 194.3L273.5 193.7L274.5 192.8L275.5 192.7L276.5 192.9L277.5 193.7L278.5 194.2L279.5 193.3L280.5 192.8L281.5 192.8L282.5 193.2L283.5 194.0L284.5 193.9L285.5 193.1L286.5 192.9L287.5 192.9L288.5 193.5L289.5 194.2L290.5 193.6L291.5 193.0L292.5 192.9L293.5 193.1L294.5 193.8L295.5 194.0L296.5 193.3L297.5 193.0L298.5 193.0L299.5 193.3L300.5 193.9L301.5 193.8L302.5 193.2L303.5 193.1L304.5 193.1L305.5 193.6L306.5 194.0L307.5 193.5L308.5 193.1L309.5 193.1L310.5 193.3L311.5 193.8L312.5 193.9L313.5 193.4L314.5 193.1L315.5 193.1L316.5 193.4L317.5 193.9L318.5 193.7L319.5 193.3L320.5 193.2L321.5 193.2L322.5 193.6L323.5 193.9L324.5 193.5L325.5 193.2L326.5 193.2L327.5 193.4L328.5 193.8L329.5 193.8L330.5 193.4L331.5 193.3L332.5 193.3L333.5 193.5L334.5 193.8L335.5 193.6L336.5 193.3L337.5 193.3L338.5 193.3L339.5 193.6L340.5 193.8L341.5 193.5L342.5 193.3L343.5 193.3L344.5 193.4L345.5 193.7L346.5 193.7L347.5 193.4L348.5 193.3L349.5 193.4L350.5 193.6L351.5 193.8L352.5 193.6L353.5 193.4L354.5 193.4L355.5 193.4L356.5 193.6L357.5 193.7L358.5 193.5L359.5 193.4L360.5 193.4L361.5 193.5L362.5 193.7L363.5 193.7L364.5 193.5L365.5 193.4L366.5 193.4L367.5 193.6L368.5 193.8L369.5 193.6L370.5 193.4L371.5 193.4L372.5 193.5L373.5 193.7L374.5 193.7L375.5 193.5L376.5 193.4L377.5 193.4L378.5 193.5L379.5 193.7L380.5 193.6L381.5 193.5L382.5 193.5L383.5 193.5L384.5 193.6L385.5 193.7L386.5 193.6L387.5 193.5L388.5 193.5L389.5 193.5L390.5 193.7L391.5 193.7L392.5 193.5L393.5 193.5L394.5 193.5L395.5 193.6L396.5 193.7L397.5 193.6L398.5 193.5L399.5 193.5L400.5 193.5L401.5 193.6L402.5 193.7L403.5 193.6L404.5 193.5L405.5 193.5L406.5 193.5L407.5 193.6L408.5 193.6L409.5 193.5L410.5 193.5L411.5 193.5L412.5 193.6L413.5 193.7L414.5 193.6L415.5 193.5L416.5 193.5L417.5 193.5L418.5 193.6L419.5 193.7L420.5 193.6L421.5 193.5L422.5 193.5L423.5 193.6L424.5 193.6L425.5 193.6L426.5 193.6L427.5 193.5L428.5 193.5L429.5 193.6L430.5 193.7L431.5 193.6L432.5 193.5L433.5 193.5L434.5 193.6L435.5 193.6L436.5 193.6L437.5 193.6L438.5 193.5L439.5 193.5L440.5 193.6L441.5 193.6L442.5 193.6L443.5 193.6L444.5 193.5L445.5 193.6L446.5 193.6L447.5 193.6L448.5 193.6L449.5 193.6L450.5 193.6L451.5 193.6L452.5 193.6L453.5 193.6L454.5 193.6L455.5 193.6L456.5 193.6L457.5 193.6L458.5 193.6L459.5 193.6L460.5 193.6L461.5 193.6L462.5 193.6L463.5 193.6L464.5 193.6L465.5 193.6L466.5 193.6L467.5 193.6L468.5 193.6L469.5 193.6L470.5 193.6L471.5 193.6L472.5 193.6L473.5 193.6L474.5 193.6L475.5 193.6L476.5 193.6L477.5 193.6L478.5 193.6L479.5 193.6L480.5 193.6L481.5 193.6L482.5 193.6L483.5 193.6L484.5 193.6L485.5 193.6L486.5 193.6L487.5 193.6L488.5 193.6L489.5 193.6L490.5 193.6L491.5 193.6L492.5 193.6L493.5 193.6L494.5 193.6L495.5 193.6L496.5 193.6L497.5 193.6L498.5 193.6L499.5 193.6L500.5 193.6L501.5 193.6L502.5 193.6L503.5 193.6L504.5 193.6L505.5 193.6L506.5 193.6L507.5 193.6L508.5 193.6L509.5 193.6L510.5 193.6L511.5 193.6L512.5 193.6L513.5 193.6L514.5 193.6L515.5 193.6L516.5 193.6L517.5 193.6L518.5 193.6L519.5 193.6L520.5 193.6L521.5 193.6L522.5 193.6L523.5 193.6L524.5 193.6L525.5 193.6L526.5 193.6L527.5 193.6L528.5 193.6L529.5 193.6L530.5 193.6L531.5 193.6L532.5 193.6L533.5 193.6L534.5 193.6L535.5 193.6L536.5 193.6L537.5 193.6L538.5 193.6L539.5 193.6L540.5 193.6L541.5 193.6L542.5 193.6L543.5 193.6L544.5 193.6L545.5 193.6L546.5 193.6L547.5 193.6L548.5 193.6L549.5 193.6L550.5 193.6L551.5 193.6L552.5 193.6L553.5 193.6L554.5 193.6L555.5 193.6L556.5 193.6L557.5 193.6L558.5 193.6L559.5 193.6L560.5 193.6L561.5 193.6L562.5 193.6L563.5 193.6L564.5 193.6L565.5 193.6L566.5 193.6L567.5 193.6L568.5 193.6L569.5 193.6L570.5 193.6L571.5 193.6L572.5 193.6L573.5 193.6L574.5 193.6L575.5 193.6L576.5 193.6L577.5 193.6L578.5 193.6L579.5 193.6L580.5 193.6L581.5 193.6L582.5 193.6L583.5 193.6L584.5 193.6L585.5 193.6L586.5 193.6L587.5 193.6L588.5 193.6L589.5 193.6L590.5 193.6L591.5 193.6L592.5 193.6L593.5 193.6L594.5 193.6L595.5 193.6L596.5 193.6L597.5 193.6L598.5 193.6L599.5 193.6L600.5 193.6L601.5 193.6L602.5 193.6L603.5 193.6L604.5 193.6L605.5 193.6L606.5 193.6L607.5 193.6L608.5 193.6L609.5 193.6L610.5 193.6L611.5 193.6L612.5 193.6L613.5 193.6L614.5 193.6L615.5 193.6L616.5 193.6L617.5 193.6L618.5 193.6L619.5 193.6L620.5 193.6L621.5 193.6L622.5 193.6L623.5 193.6L624.5 193.6L625.5 193.6L626.5 193.6L627.5 193.6L628.5 193.6L629.5 193.6L630.5 193.6L631.5 193.6L632.5 193.6L633.5 193.6L634.5 193.6L635.5 193.6L636.5 193.6L637.5 193.6L638.5 193.6L639.5 193.6L640.5 193.6L641.5 193.6L642.5 193.6L643.5 193.6L644.5 193.6L645.5 193.6L646.5 193.6L647.5 193.6L648.5 193.6L649.5 193.6L650.5 193.6L651.5 193.6L652.5 193.6L653.5 193.6L654.5 193.6L655.5 193.6L656.5 193.6L657.5 193.6L658.5 193.6L659.5 193.6L660.5 193.6L661.5 193.6L662.5 193.6L663.5 193.6L664.5 193.6L665.5 193.6L666.5 193.6L667.5 193.6L668.5 193.6L669.5 193.6L670.5 193.6L671.5 193.6L672.5 193.6L673.5 193.6L674.5 193.6L675.5 193.6L676.5 193.6L677.5 193.6L678.5 193.6L679.5 193.6L680.5 193.6L681.5 193.6L682.5 193.6L683.5 193.6L684.5 193.6L685.5 193.6L686.5 193.6L687.5 193.6L688.5 193.6L689.5 193.6L690.5 193.6L691.5 193.6L692.5 193.6L693.5 193.6L694.5 193.6L695.5 193.6L696.5 193.6L697.5 193.6L698.5 193.6L699.5 193.6L700.5 193.6L701.5 193.6L702.5 193.6L703.5 193.6L704.5 193.6L705.5 193.6L706.5 193.6L707.5 193.6L708.5 193.6L709.5 193.6L709.5 194.4L708.5 194.4L707.5 194.4L706.5 194.4L705.5 194.4L704.5 194.4L703.5 194.4L702.5 194.4L701.5 194.4L700.5 194.4L699.5 194.4L698.5 194.4L697.5 194.4L696.5 194.4L695.5 194.4L694.5 194.4L693.5 194.4L692.5 194.4L691.5 194.4L690.5 194.4L689.5 194.4L688.5 194.4L687.5 194.4L686.5 194.4L685.5 194.4L684.5 194.4L683.5 194.4L682.5 194.4L681.5 194.4L680.5 194.4L679.5 194.4L678.5 194.4L677.5 194.4L676.5 194.4L675.5 194.4L674.5 194.4L673.5 194.4L672.5 194.4L671.5 194.4L670.5 194.4L669.5 194.4L668.5 194.4L667.5 194.4L666.5 194.4L665.5 194.4L664.5 194.4L663.5 194.4L662.5 194.4L661.5 194.4L660.5 194.4L659.5 194.4L658.5 194.4L657.5 194.4L656.5 194.4L655.5 194.4L654.5 194.4L653.5 194.4L652.5 194.4L651.5 194.4L650.5 194.4L649.5 194.4L648.5 194.4L647.5 194.4L646.5 194.4L645.5 194.4L644.5 194.4L643.5 194.4L642.5 194.4L641.5 194.4L640.5 194.4L639.5 194.4L638.5 194.4L637.5 194.4L636.5 194.4L635.5 194.4L634.5 194.4L633.5 194.4L632.5 194.4L631.5 194.4L630.5 194.4L629.5 194.4L628.5 194.4L627.5 194.4L626.5 194.4L625.5 194.4L624.5 194.4L623.5 194.4L622.5 194.4L621.5 194.4L620.5 194.4L619.5 194.4L618.5 194.4L617.5 194.4L616.5 194.4L615.5 194.4L614.5 194.4L613.5 194.4L612.5 194.4L611.5 194.4L610.5 194.4L609.5 194.4L608.5 194.4L607.5 194.4L606.5 194.4L605.5 194.4L604.5 194.4L603.5 194.4L602.5 194.4L601.5 194.4L600.5 194.4L599.5 194.4L598.5 194.4L597.5 194.4L596.5 194.4L595.5 194.4L594.5 194.4L593.5 194.4L592.5 194.4L591.5 194.4L590.5 194.4L589.5 194.4L588.5 194.4L587.5 194.4L586.5 194.4L585.5 194.4L584.5 194.4L583.5 194.4L582.5 194.4L581.5 194.4L580.5 194.4L579.5 194.4L578.5 194.4L577.5 194.4L576.5 194.4L575.5 194.4L574.5 194.4L573.5 194.4L572.5 194.4L571.5 194.4L570.5 194.4L569.5 194.4L568.5 194.4L567.5 194.4L566.5 194.4L565.5 194.4L564.5 194.4L563.5 194.4L562.5 194.4L561.5 194.4L560.5 194.4L559.5 194.4L558.5 194.4L557.5 194.4L556.5 194.4L555.5 194.4L554.5 194.4L553.5 194.4L552.5 194.4L551.5 194.4L550.5 194.4L549.5 194.4L548.5 194.4L547.5 194.4L546.5 194.4L545.5 194.4L544.5 194.4L543.5 194.4L542.5 194.4L541.5 194.4L540.5 194.4L539.5 194.4L538.5 194.4L537.5 194.4L536.5 194.4L535.5 194.4L534.5 194.4L533.5 194.4L532.5 194.4L531.5 194.4L530.5 194.4L529.5 194.4L528.5 194.4L527.5 194.4L526.5 194.4L525.5 194.4L524.5 194.4L523.5 194.4L522.5 194.4L521.5 194.4L520.5 194.4L519.5 194.4L518.5 194.4L517.5 194.4L516.5 194.4L515.5 194.4L514.5 194.4L513.5 194.4L512.5 194.4L511.5 194.4L510.5 194.4L509.5 194.4L508.5 194.4L507.5 194.4L506.5 194.4L505.5 194.4L504.5 194.4L503.5 194.4L502.5 194.4L501.5 194.4L500.5 194.4L499.5 194.4L498.5 194.4L497.5 194.4L496.5 194.4L495.5 194.4L494.5 194.4L493.5 194.4L492.5 194.4L491.5 194.4L490.5 194.4L489.5 194.4L488.5 194.4L487.5 194.4L486.5 194.4L485.5 194.4L484.5 194.4L483.5 194.4L482.5 194.4L481.5 194.4L480.5 194.4L479.5 194.4L478.5 194.4L477.5 194.4L476.5 194.4L475.5 194.4L474.5 194.4L473.5 194.4L472.5 194.4L471.5 194.4L470.5 194.4L469.5 194.4L468.5 194.4L467.5 194.4L466.5 194.4L465.5 194.4L464.5 194.4L463.5 194.4L462.5 194.4L461.5 194.4L460.5 194.4L459.5 194.4L458.5 194.4L457.5 194.4L456.5 194.4L455.5 194.4L454.5 194.4L453.5 194.4L452.5 194.4L451.5 194.4L450.5 194.4L449.5 194.4L448.5 194.4L447.5 194.5L446.5 194.4L445.5 194.4L444.5 194.4L443.5 194.4L442.5 194.5L441.5 194.5L440.5 194.4L439.5 194.4L438.5 194.4L437.5 194.4L436.5 194.5L435.5 194.5L434.5 194.4L433.5 194.4L432.5 194.4L431.5 194.5L430.5 194.5L429.5 194.5L428.5 194.4L427.5 194.3L426.5 194.4L425.5 194.5L424.5 194.5L423.5 194.4L422.5 194.4L421.5 194.4L420.5 194.5L419.5 194.5L418.5 194.5L417.5 194.4L416.5 194.3L415.5 194.4L414.5 194.5L413.5 194.5L412.5 194.5L411.5 194.4L410.5 194.3L409.5 194.4L408.5 194.5L407.5 194.5L406.5 194.4L405.5 194.3L404.5 194.4L403.5 194.5L402.5 194.5L401.5 194.5L400.5 194.4L399.5 194.3L398.5 194.4L397.5 194.5L396.5 194.5L395.5 194.5L394.5 194.4L393.5 194.3L392.5 194.5L391.5 194.5L390.5 194.5L389.5 194.4L388.5 194.3L387.5 194.4L386.5 194.5L385.5 194.5L384.5 194.5L383.5 194.4L382.5 194.3L381.5 194.4L380.5 194.5L379.5 194.6L378.5 194.5L377.5 194.3L376.5 194.3L375.5 194.5L374.5 194.6L373.5 194.6L372.5 194.4L371.5 194.3L370.5 194.4L369.5 194.6L368.5 194.6L367.5 194.6L366.5 194.4L365.5 194.3L364.5 194.5L363.5 194.6L362.5 194.6L361.5 194.5L360.5 194.3L359.5 194.3L358.5 194.5L357.5 194.6L356.5 194.6L355.5 194.4L354.5 194.2L353.5 194.4L352.5 194.6L351.5 194.6L350.5 194.6L349.5 194.3L348.5 194.2L347.5 194.5L346.5 194.7L345.5 194.7L344.5 194.5L343.5 194.2L342.5 194.3L341.5 194.6L340.5 194.7L339.5 194.7L338.5 194.4L337.5 194.1L336.5 194.4L335.5 194.7L334.5 194.7L333.5 194.6L332.5 194.3L331.5 194.2L330.5 194.6L329.5 194.8L328.5 194.8L327.5 194.5L326.5 194.2L325.5 194.3L324.5 194.7L323.5 194.8L322.5 194.8L321.5 194.4L320.5 194.1L319.5 194.5L318.5 194.8L317.5 194.8L316.5 194.7L315.5 194.2L314.5 194.2L313.5 194.7L312.5 194.9L311.5 194.9L310.5 194.5L309.5 194.0L308.5 194.3L307.5 194.8L306.5 194.9L305.5 194.8L304.5 194.4L303.5 194.0L302.5 194.5L301.5 195.0L300.5 195.0L299.5 194.7L298.5 194.1L297.5 194.1L296.5 194.8L295.5 195.0L294.5 195.0L293.5 194.5L292.5 193.9L291.5 194.4L290.5 195.0L289.5 195.1L288.5 195.0L287.5 194.3L286.5 193.9L285.5 194.7L284.5 195.2L283.5 195.2L282.5 194.8L281.5 194.0L280.5 194.1L279.5 195.0L278.5 195.2L277.5 195.2L276.5 194.5L275.5 193.7L274.5 194.4L273.5 195.2L272.5 195.3L271.5 195.1L270.5 194.2L269.5 193.8L268.5 194.8L267.5 195.4L266.5 195.4L265.5 194.8L264.5 193.8L263.5 194.1L262.5 195.2L261.5 195.5L260.5 195.4L259.5 194.5L258.5 193.4L257.5 194.6L256.5 195.6L255.5 195.6L254.5 195.3L253.5 194.0L252.5 193.7L251.5 195.1L250.5 195.8L249.5 195.8L248.5 194.9L247.5 193.4L246.5 194.1L245.5 195.6L244.5 195.9L243.5 195.7L242.5 194.3L241.5 193.1L240.5 194.8L239.5 196.0L238.5 196.1L237.5 195.5L236.5 193.7L235.5 193.5L234.5 195.5L233.5 196.3L232.5 196.3L231.5 194.9L230.5 192.9L229.5 194.2L228.5 196.2L227.5 196.5L226.5 196.2L225.5 194.2L224.5 192.7L223.5 195.1L222.5 196.7L221.5 196.8L220.5 195.7L219.5 193.2L218.5 193.3L217.5 196.1L216.5 197.0L215.5 197.0L214.5 195.0L213.5 192.2L212.5 194.3L211.5 197.1L210.5 197.4L209.5 196.8L208.5 194.0L207.5 192.4L206.5 195.3L205.5 198.4L204.5 198.4L203.5 195.6L202.5 193.1L201.5 194.1L200.5 195.8L199.5 200.1L198.5 200.3L197.5 193.2L196.5 193.6L195.5 196.7L194.5 202.1L193.5 201.4L192.5 206.3L191.5 192.5L190.5 194.4L189.5 194.4L188.5 194.4L187.5 194.4L186.5 194.4L185.5 194.4L184.5 194.4L183.5 194.4L182.5 194.4L181.5 194.4L180.5 194.4L179.5 194.4L178.5 194.4L177.5 194.4L176.5 194.4L175.5 194.4L174.5 194.4L173.5 194.4L172.5 194.4L171.5 194.4L170.5 194.4Z" class="s1 fill"/><text x="4.0" y="265.0" class="t b" text-anchor="start" >55 %</text><text x="4.0" y="283.0" class="t sm" text-anchor="start" >鳴り続ける</text><rect x="170.0" y="237.0" width="540.0" height="64.0" rx="4" class="pl"/><line x1="190.8" y1="237.0" x2="190.8" y2="301.0" class="gr"/><text x="190.8" y="316.0" class="t sm" text-anchor="middle" >0 s</text><line x1="294.6" y1="237.0" x2="294.6" y2="301.0" class="gr"/><text x="294.6" y="316.0" class="t sm" text-anchor="middle" >0.1 s</text><line x1="398.5" y1="237.0" x2="398.5" y2="301.0" class="gr"/><text x="398.5" y="316.0" class="t sm" text-anchor="middle" >0.2 s</text><line x1="502.3" y1="237.0" x2="502.3" y2="301.0" class="gr"/><text x="502.3" y="316.0" class="t sm" text-anchor="middle" >0.3 s</text><line x1="606.2" y1="237.0" x2="606.2" y2="301.0" class="gr"/><text x="606.2" y="316.0" class="t sm" text-anchor="middle" >0.4 s</text><path d="M170.5 268.6L171.5 268.6L172.5 268.6L173.5 268.6L174.5 268.6L175.5 268.6L176.5 268.6L177.5 268.6L178.5 268.6L179.5 268.6L180.5 268.6L181.5 268.6L182.5 268.6L183.5 268.6L184.5 268.6L185.5 268.6L186.5 268.6L187.5 268.6L188.5 268.6L189.5 268.6L190.5 261.6L191.5 253.1L192.5 266.7L193.5 268.1L194.5 271.8L195.5 258.6L196.5 259.6L197.5 263.9L198.5 268.3L199.5 272.4L200.5 266.8L201.5 259.7L202.5 259.7L203.5 265.3L204.5 273.0L205.5 271.1L206.5 262.4L207.5 260.1L208.5 260.6L209.5 268.1L210.5 275.9L211.5 267.5L212.5 260.1L213.5 259.8L214.5 262.4L215.5 272.2L216.5 273.7L217.5 263.5L218.5 259.6L219.5 259.7L220.5 265.4L221.5 275.4L222.5 270.2L223.5 260.7L224.5 259.5L225.5 260.8L226.5 269.4L227.5 275.5L228.5 266.0L229.5 259.5L230.5 259.5L231.5 263.1L232.5 273.3L233.5 272.8L234.5 262.3L235.5 259.4L236.5 259.8L237.5 266.6L238.5 276.3L239.5 269.0L240.5 260.1L241.5 259.4L242.5 261.4L243.5 270.8L244.5 274.7L245.5 264.7L246.5 259.4L247.5 259.4L248.5 264.1L249.5 274.4L250.5 271.7L251.5 261.5L252.5 259.4L253.5 260.1L254.5 267.8L255.5 276.3L256.5 267.6L257.5 259.7L258.5 259.4L259.5 262.1L260.5 272.1L261.5 274.0L262.5 263.6L263.5 259.4L264.5 259.5L265.5 265.1L266.5 275.3L267.5 270.5L268.5 260.7L269.5 259.4L270.5 260.6L271.5 269.2L272.5 275.6L273.5 266.3L274.5 259.5L275.5 259.4L276.5 262.9L277.5 273.1L278.5 273.0L279.5 262.5L280.5 259.4L281.5 259.7L282.5 266.3L283.5 276.1L284.5 269.2L285.5 260.2L286.5 259.4L287.5 261.2L288.5 270.5L289.5 274.9L290.5 265.0L291.5 259.4L292.5 259.4L293.5 263.9L294.5 274.2L295.5 272.0L296.5 261.6L297.5 259.4L298.5 260.1L299.5 267.6L300.5 276.4L301.5 267.9L302.5 259.8L303.5 259.4L304.5 261.9L305.5 271.8L306.5 274.2L307.5 263.8L308.5 259.4L309.5 259.5L310.5 264.9L311.5 275.1L312.5 270.8L313.5 260.9L314.5 259.4L315.5 260.5L316.5 268.9L317.5 275.8L318.5 266.6L319.5 259.5L320.5 259.4L321.5 262.7L322.5 272.8L323.5 273.3L324.5 262.7L325.5 259.4L326.5 259.7L327.5 266.1L328.5 276.0L329.5 269.5L330.5 260.3L331.5 259.4L332.5 261.1L333.5 270.2L334.5 275.1L335.5 265.3L336.5 259.4L337.5 259.4L338.5 263.6L339.5 273.9L340.5 272.2L341.5 261.8L342.5 259.4L343.5 260.0L344.5 267.3L345.5 276.5L346.5 268.2L347.5 259.9L348.5 259.4L349.5 261.7L350.5 271.5L351.5 274.4L352.5 264.1L353.5 259.4L354.5 259.5L355.5 264.7L356.5 274.9L357.5 271.0L358.5 261.0L359.5 259.4L360.5 260.4L361.5 268.6L362.5 275.9L363.5 266.9L364.5 259.6L365.5 259.4L366.5 262.5L367.5 272.5L368.5 273.5L369.5 263.0L370.5 259.4L371.5 259.6L372.5 265.8L373.5 275.8L374.5 269.8L375.5 260.4L376.5 259.4L377.5 260.9L378.5 269.9L379.5 275.2L380.5 265.5L381.5 259.5L382.5 259.4L383.5 263.4L384.5 273.7L385.5 272.4L386.5 262.0L387.5 259.4L388.5 259.9L389.5 267.0L390.5 276.5L391.5 268.5L392.5 259.9L393.5 259.4L394.5 261.6L395.5 271.3L396.5 274.6L397.5 264.3L398.5 259.4L399.5 259.4L400.5 264.4L401.5 274.7L402.5 271.3L403.5 261.2L404.5 259.4L405.5 260.3L406.5 268.3L407.5 276.1L408.5 267.1L409.5 259.6L410.5 259.4L411.5 262.4L412.5 272.3L413.5 273.7L414.5 263.2L415.5 259.4L416.5 259.6L417.5 265.5L418.5 275.6L419.5 270.1L420.5 260.5L421.5 259.4L422.5 260.8L423.5 269.6L424.5 275.4L425.5 265.8L426.5 259.5L427.5 259.4L428.5 263.2L429.5 273.5L430.5 272.7L431.5 262.2L432.5 259.4L433.5 259.8L434.5 266.7L435.5 276.4L436.5 268.8L437.5 260.0L438.5 259.4L439.5 261.4L440.5 271.0L441.5 274.8L442.5 264.6L443.5 259.4L444.5 259.4L445.5 264.2L446.5 274.5L447.5 271.5L448.5 261.3L449.5 259.4L450.5 260.2L451.5 268.0L452.5 276.2L453.5 267.4L454.5 259.7L455.5 259.4L456.5 262.2L457.5 272.0L458.5 273.9L459.5 263.4L460.5 259.4L461.5 259.5L462.5 265.3L463.5 275.4L464.5 270.3L465.5 260.7L466.5 259.4L467.5 260.7L468.5 269.4L469.5 275.6L470.5 266.1L471.5 259.5L472.5 259.4L473.5 263.0L474.5 273.2L475.5 272.9L476.5 262.4L477.5 259.4L478.5 259.8L479.5 266.5L480.5 276.2L481.5 269.1L482.5 260.1L483.5 259.4L484.5 261.3L485.5 270.7L486.5 274.9L487.5 264.8L488.5 259.4L489.5 259.4L490.5 264.0L491.5 274.3L492.5 271.8L493.5 261.5L494.5 259.4L495.5 260.1L496.5 267.7L497.5 276.3L498.5 267.7L499.5 259.8L500.5 259.4L501.5 262.0L502.5 271.7L503.5 274.1L504.5 263.6L505.5 259.4L506.5 259.5L507.5 265.1L508.5 275.3L509.5 270.6L510.5 260.8L511.5 259.4L512.5 260.6L513.5 269.1L514.5 275.7L515.5 266.4L516.5 259.6L517.5 259.4L518.5 262.8L519.5 273.0L520.5 273.1L521.5 262.6L522.5 259.4L523.5 259.7L524.5 266.2L525.5 276.1L526.5 269.3L527.5 260.2L528.5 259.4L529.5 261.2L530.5 270.4L531.5 275.1L532.5 265.1L533.5 259.4L534.5 259.4L535.5 263.8L536.5 274.1L537.5 272.0L538.5 261.7L539.5 259.4L540.5 260.0L541.5 267.5L542.5 276.5L543.5 268.0L544.5 259.8L545.5 259.4L546.5 261.9L547.5 271.5L548.5 274.3L549.5 263.9L550.5 259.4L551.5 259.5L552.5 264.8L553.5 275.1L554.5 270.9L555.5 260.9L556.5 259.4L557.5 260.5L558.5 268.8L559.5 275.9L560.5 266.7L561.5 259.6L562.5 259.4L563.5 262.7L564.5 272.7L565.5 273.3L566.5 262.8L567.5 259.4L568.5 259.6L569.5 266.0L570.5 275.9L571.5 269.6L572.5 260.3L573.5 259.4L574.5 261.0L575.5 270.1L576.5 275.3L577.5 265.4L578.5 259.5L579.5 259.4L580.5 263.6L581.5 273.9L582.5 272.3L583.5 261.9L584.5 259.4L585.5 259.9L586.5 267.2L587.5 276.6L588.5 268.3L589.5 259.9L590.5 259.4L591.5 261.7L592.5 271.2L593.5 274.5L594.5 264.1L595.5 259.4L596.5 259.5L597.5 264.6L598.5 274.9L599.5 271.1L600.5 261.1L601.5 259.4L602.5 260.4L603.5 268.5L604.5 276.0L605.5 267.0L606.5 259.6L607.5 259.4L608.5 262.5L609.5 272.5L610.5 273.5L611.5 263.0L612.5 259.4L613.5 259.6L614.5 265.7L615.5 275.7L616.5 269.9L617.5 260.5L618.5 259.4L619.5 260.9L620.5 269.8L621.5 275.4L622.5 265.6L623.5 259.5L624.5 259.4L625.5 263.4L626.5 273.6L627.5 272.5L628.5 262.1L629.5 259.4L630.5 259.9L631.5 266.9L632.5 276.4L633.5 268.6L634.5 260.0L635.5 259.4L636.5 261.5L637.5 270.9L638.5 274.6L639.5 264.4L640.5 259.4L641.5 259.4L642.5 264.4L643.5 274.7L644.5 271.4L645.5 261.2L646.5 259.4L647.5 260.3L648.5 268.2L649.5 276.1L650.5 267.2L651.5 259.7L652.5 259.4L653.5 262.3L654.5 272.2L655.5 273.7L656.5 263.3L657.5 259.4L658.5 259.6L659.5 265.5L660.5 275.6L661.5 270.2L662.5 260.6L663.5 259.4L664.5 260.8L665.5 269.5L666.5 275.6L667.5 265.9L668.5 259.5L669.5 259.4L670.5 263.2L671.5 273.4L672.5 272.7L673.5 262.2L674.5 259.4L675.5 259.8L676.5 266.7L677.5 276.3L678.5 268.9L679.5 260.1L680.5 259.4L681.5 261.4L682.5 270.6L683.5 274.8L684.5 264.6L685.5 259.4L686.5 259.4L687.5 264.1L688.5 274.5L689.5 271.6L690.5 261.4L691.5 259.4L692.5 260.2L693.5 267.9L694.5 276.3L695.5 267.5L696.5 259.8L697.5 259.4L698.5 262.1L699.5 271.9L700.5 273.9L701.5 263.5L702.5 259.4L703.5 259.5L704.5 265.2L705.5 275.4L706.5 270.4L707.5 260.7L708.5 259.4L709.5 260.7L709.5 269.8L708.5 261.4L707.5 271.0L706.5 278.0L705.5 278.6L704.5 276.0L703.5 265.8L702.5 264.1L701.5 274.6L700.5 278.6L699.5 278.6L698.5 272.5L697.5 262.8L696.5 268.1L695.5 276.9L694.5 278.6L693.5 277.6L692.5 268.5L691.5 262.0L690.5 272.2L689.5 278.3L688.5 278.6L687.5 275.1L686.5 264.7L685.5 265.2L684.5 275.5L683.5 278.6L682.5 278.4L681.5 271.2L680.5 262.1L679.5 269.4L678.5 277.5L677.5 278.6L676.5 277.0L675.5 267.2L674.5 262.9L673.5 273.3L672.5 278.5L671.5 278.6L670.5 274.0L669.5 263.8L668.5 266.5L667.5 276.2L666.5 278.6L665.5 278.1L664.5 270.1L663.5 261.5L662.5 270.7L661.5 277.9L660.5 278.6L659.5 276.2L658.5 266.0L657.5 263.8L656.5 274.4L655.5 278.6L654.5 278.6L653.5 272.7L652.5 262.9L651.5 267.8L650.5 276.8L649.5 278.6L648.5 277.7L647.5 268.8L646.5 261.9L645.5 271.9L644.5 278.3L643.5 278.6L642.5 275.3L641.5 265.0L640.5 265.0L639.5 275.3L638.5 278.6L637.5 278.5L636.5 271.4L635.5 262.2L634.5 269.1L633.5 277.4L632.5 278.6L631.5 277.1L630.5 267.5L629.5 262.7L628.5 273.1L627.5 278.5L626.5 278.6L625.5 274.2L624.5 264.0L623.5 266.2L622.5 276.1L621.5 278.6L620.5 278.2L619.5 270.4L618.5 261.6L617.5 270.4L616.5 277.9L615.5 278.6L614.5 276.4L613.5 266.3L612.5 263.6L611.5 274.1L610.5 278.6L609.5 278.6L608.5 273.0L607.5 263.1L606.5 267.5L605.5 276.7L604.5 278.6L603.5 277.8L602.5 269.0L601.5 261.7L600.5 271.7L599.5 278.2L598.5 278.6L597.5 275.5L596.5 265.2L595.5 264.7L594.5 275.1L593.5 278.6L592.5 278.5L591.5 271.7L590.5 262.4L589.5 268.8L588.5 277.3L587.5 278.6L586.5 277.3L585.5 267.7L584.5 262.5L583.5 272.9L582.5 278.5L581.5 278.6L580.5 274.4L579.5 264.2L578.5 265.9L577.5 275.9L576.5 278.6L575.5 278.3L574.5 270.7L573.5 261.7L572.5 270.2L571.5 277.8L570.5 278.6L569.5 276.6L568.5 266.5L567.5 263.4L566.5 273.9L565.5 278.6L564.5 278.6L563.5 273.3L562.5 263.3L561.5 267.2L560.5 276.5L559.5 278.6L558.5 277.9L557.5 269.3L556.5 261.6L555.5 271.4L554.5 278.2L553.5 278.6L552.5 275.7L551.5 265.4L550.5 264.5L549.5 274.9L548.5 278.6L547.5 278.5L546.5 272.0L545.5 262.5L544.5 268.5L543.5 277.1L542.5 278.6L541.5 277.4L540.5 268.0L539.5 262.3L538.5 272.6L537.5 278.4L536.5 278.6L535.5 274.7L534.5 264.4L533.5 265.6L532.5 275.8L531.5 278.6L530.5 278.3L529.5 270.9L528.5 261.8L527.5 269.9L526.5 277.7L525.5 278.6L524.5 276.7L523.5 266.8L522.5 263.2L521.5 273.7L520.5 278.6L519.5 278.6L518.5 273.5L517.5 263.5L516.5 266.9L515.5 276.4L514.5 278.6L513.5 278.0L512.5 269.6L511.5 261.5L510.5 271.2L509.5 278.1L508.5 278.6L507.5 275.9L506.5 265.6L505.5 264.2L504.5 274.7L503.5 278.6L502.5 278.5L501.5 272.3L500.5 262.7L499.5 268.3L498.5 277.0L497.5 278.6L496.5 277.5L495.5 268.3L494.5 262.2L493.5 272.4L492.5 278.4L491.5 278.6L490.5 274.9L489.5 264.6L488.5 265.4L487.5 275.6L486.5 278.6L485.5 278.4L484.5 271.2L483.5 262.0L482.5 269.6L481.5 277.6L480.5 278.6L479.5 276.9L478.5 267.0L477.5 263.0L476.5 273.5L475.5 278.5L474.5 278.6L473.5 273.8L472.5 263.7L471.5 266.6L470.5 276.2L469.5 278.6L468.5 278.1L467.5 269.9L466.5 261.4L465.5 270.9L464.5 278.0L463.5 278.6L462.5 276.1L461.5 265.9L460.5 264.0L459.5 274.5L458.5 278.6L457.5 278.6L456.5 272.6L455.5 262.8L454.5 268.0L453.5 276.9L452.5 278.6L451.5 277.6L450.5 268.6L449.5 262.0L448.5 272.1L447.5 278.3L446.5 278.6L445.5 275.1L444.5 264.8L443.5 265.1L442.5 275.4L441.5 278.6L440.5 278.4L439.5 271.5L438.5 262.1L437.5 269.3L436.5 277.5L435.5 278.6L434.5 277.0L433.5 267.3L432.5 262.8L431.5 273.3L430.5 278.5L429.5 278.6L428.5 274.0L427.5 263.8L426.5 266.4L425.5 276.0L424.5 278.6L423.5 278.2L422.5 270.2L421.5 261.5L420.5 270.6L419.5 277.9L418.5 278.6L417.5 276.3L416.5 266.1L415.5 263.8L414.5 274.3L413.5 278.6L412.5 278.6L411.5 272.8L410.5 263.0L409.5 267.7L408.5 276.8L407.5 278.6L406.5 277.7L405.5 268.8L404.5 261.8L403.5 271.9L402.5 278.3L401.5 278.6L400.5 275.3L399.5 265.0L398.5 264.9L397.5 275.2L396.5 278.6L395.5 278.5L394.5 271.8L393.5 262.3L392.5 269.0L391.5 277.3L390.5 278.6L389.5 277.2L388.5 267.6L387.5 262.6L386.5 273.0L385.5 278.5L384.5 278.6L383.5 274.3L382.5 264.0L381.5 266.1L380.5 275.9L379.5 278.6L378.5 278.2L377.5 270.5L376.5 261.6L375.5 270.3L374.5 277.8L373.5 278.6L372.5 276.4L371.5 266.4L370.5 263.5L369.5 274.1L368.5 278.6L367.5 278.6L366.5 273.1L365.5 263.2L364.5 267.4L363.5 276.6L362.5 278.6L361.5 277.8L360.5 269.1L359.5 261.7L358.5 271.6L357.5 278.2L356.5 278.6L355.5 275.6L354.5 265.3L353.5 264.6L352.5 275.0L351.5 278.6L350.5 278.5L349.5 272.1L348.5 262.4L347.5 268.7L346.5 277.2L345.5 278.6L344.5 277.3L343.5 267.8L342.5 262.4L341.5 272.8L340.5 278.4L339.5 278.6L338.5 274.5L337.5 264.2L336.5 265.8L335.5 275.7L334.5 278.6L333.5 278.3L332.5 270.8L331.5 261.7L330.5 270.1L329.5 277.7L328.5 278.6L327.5 276.6L326.5 266.6L325.5 263.3L324.5 273.9L323.5 278.6L322.5 278.6L321.5 273.4L320.5 263.3L319.5 267.1L318.5 276.5L317.5 278.6L316.5 277.9L315.5 269.4L314.5 261.6L313.5 271.3L312.5 278.1L311.5 278.6L310.5 275.8L309.5 265.5L308.5 264.4L307.5 274.8L306.5 278.6L305.5 278.5L304.5 272.4L303.5 262.6L302.5 268.4L301.5 277.1L300.5 278.6L299.5 277.4L298.5 268.1L297.5 262.3L296.5 272.5L295.5 278.4L294.5 278.6L293.5 274.8L292.5 264.5L291.5 265.5L290.5 275.5L289.5 278.6L288.5 278.3L287.5 271.0L286.5 261.9L285.5 269.8L284.5 277.6L283.5 278.6L282.5 276.8L281.5 266.9L280.5 263.1L279.5 273.6L278.5 278.5L277.5 278.6L276.5 273.6L275.5 263.5L274.5 266.8L273.5 276.3L272.5 278.6L271.5 278.0L270.5 269.7L269.5 261.4L268.5 271.1L267.5 278.1L266.5 278.6L265.5 276.0L264.5 265.7L263.5 264.1L262.5 274.6L261.5 278.6L260.5 278.5L259.5 272.6L258.5 262.7L257.5 268.1L256.5 277.0L255.5 278.6L254.5 277.6L253.5 268.4L252.5 262.1L251.5 272.3L250.5 278.3L249.5 278.6L248.5 275.0L247.5 264.7L246.5 265.3L245.5 275.3L244.5 278.6L243.5 278.4L242.5 271.3L241.5 262.0L240.5 269.5L239.5 277.5L238.5 278.6L237.5 276.9L236.5 267.1L235.5 262.9L234.5 273.4L233.5 278.5L232.5 278.5L231.5 273.9L230.5 263.7L229.5 266.6L228.5 276.1L227.5 278.5L226.5 278.0L225.5 270.0L224.5 261.5L223.5 270.8L222.5 277.9L221.5 278.5L220.5 276.0L219.5 266.0L218.5 264.1L217.5 274.3L216.5 278.3L215.5 278.3L214.5 272.7L213.5 263.0L212.5 268.0L211.5 276.6L210.5 278.0L209.5 277.0L208.5 268.7L207.5 263.0L206.5 271.7L205.5 277.9L204.5 278.1L203.5 273.6L202.5 265.9L201.5 267.4L200.5 273.1L199.5 278.5L198.5 278.6L197.5 268.7L196.5 266.2L195.5 272.0L194.5 278.2L193.5 278.0L192.5 282.4L191.5 266.5L190.5 269.4L189.5 269.4L188.5 269.4L187.5 269.4L186.5 269.4L185.5 269.4L184.5 269.4L183.5 269.4L182.5 269.4L181.5 269.4L180.5 269.4L179.5 269.4L178.5 269.4L177.5 269.4L176.5 269.4L175.5 269.4L174.5 269.4L173.5 269.4L172.5 269.4L171.5 269.4L170.5 269.4Z" class="s2 fill"/></svg></div>
+
+<p class="cap"><strong>170Hz</strong> を +6 dB にして、短い音を 1 つ入れたときの出力。左の数字は <strong>feedback</strong>。実際のモジュールで測定。</p>
+<p>響きが長く伸びるのは、鳴り続ける直前の<strong>ごく狭い範囲</strong>です。右クリックで数値を入れるか、Ctrl（Mac は Cmd）を押しながらゆっくり動かして合わせます。もっと高い響きにするには、<strong>170Hz</strong> の代わりに <strong>310Hz</strong> を上げます。</p>
+<p>スライダーを高く上げるほど、少しの <strong>feedback</strong> で鳴り続けるようになります。1 本だけ上げたときの目安です。</p>
+<table>
+<thead>
+<tr>
+<th>スライダー（<strong>170Hz</strong>〜<strong>1kHz</strong>）</th>
+<th>鳴り続ける <strong>feedback</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+3 dB</td>
+<td>約 70 %</td>
+</tr>
+<tr>
+<td>+6 dB</td>
+<td>約 50 %</td>
+</tr>
+<tr>
+<td>+12 dB</td>
+<td>約 25 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>60Hz</strong> と <strong>3kHz</strong> 以上は、もう少し多めに必要です。<strong>12kHz</strong> だけを上げても鳴り続けません。</p>
+<h3 id="feedback">feedback の右と左<a class="headerlink" href="#feedback" title="Permanent link">&para;</a></h3>
+<div class="figw" style="--w:720px"><svg class="fig" viewBox="0 0 720 220" role="img" aria-label="feedback +50 % と −50 % の周波数特性" xmlns="http://www.w3.org/2000/svg"><rect x="58.0" y="24.0" width="652.0" height="160.0" rx="4" class="pl"/><line x1="209.9" y1="24.0" x2="209.9" y2="184.0" class="gr"/><text x="209.9" y="199.0" class="t sm" text-anchor="middle" >100 Hz</text><line x1="427.2" y1="24.0" x2="427.2" y2="184.0" class="gr"/><text x="427.2" y="199.0" class="t sm" text-anchor="middle" >1 kHz</text><line x1="644.6" y1="24.0" x2="644.6" y2="184.0" class="gr"/><text x="644.6" y="199.0" class="t sm" text-anchor="middle" >10 kHz</text><line x1="58.0" y1="52.2" x2="710.0" y2="52.2" class="gr"/><text x="52.0" y="56.2" class="t sm" text-anchor="end" >+6 dB</text><line x1="58.0" y1="108.7" x2="710.0" y2="108.7" class="gr"/><text x="52.0" y="112.7" class="t sm" text-anchor="end" >0</text><line x1="58.0" y1="165.2" x2="710.0" y2="165.2" class="gr"/><text x="52.0" y="169.2" class="t sm" text-anchor="end" >−6 dB</text><path d="M58.0 108.7L710.0 108.7" class="s0"/><path d="M58.0 89.4L59.6 88.9L61.3 88.5L62.9 88.1L64.5 87.6L66.2 87.2L67.8 86.7L69.4 86.3L71.1 85.8L72.7 85.4L74.3 84.9L76.0 84.4L77.6 84.0L79.2 83.5L80.9 83.0L82.5 82.6L84.1 82.1L85.8 81.6L87.4 81.2L89.0 80.7L90.7 80.2L92.3 79.7L93.9 79.2L95.6 78.8L97.2 78.3L98.9 77.8L100.5 77.4L102.1 76.9L103.8 76.4L105.4 75.9L107.0 75.5L108.7 75.0L110.3 74.6L111.9 74.1L113.6 73.6L115.2 73.2L116.8 72.8L118.5 72.3L120.1 71.9L121.7 71.4L123.4 71.0L125.0 70.6L126.6 70.2L128.3 69.7L129.9 69.3L131.5 68.9L133.2 68.5L134.8 68.1L136.4 67.7L138.1 67.3L139.7 67.0L141.3 66.6L143.0 66.2L144.6 65.9L146.2 65.5L147.9 65.1L149.5 64.8L151.1 64.5L152.8 64.1L154.4 63.8L156.0 63.5L157.7 63.2L159.3 62.8L160.9 62.5L162.6 62.2L164.2 62.0L165.8 61.7L167.5 61.4L169.1 61.1L170.8 60.9L172.4 60.6L174.0 60.3L175.7 60.1L177.3 59.8L178.9 59.6L180.6 59.4L182.2 59.1L183.8 58.9L185.5 58.7L187.1 58.5L188.7 58.3L190.4 58.1L192.0 57.9L193.6 57.7L195.3 57.5L196.9 57.3L198.5 57.2L200.2 57.0L201.8 56.8L203.4 56.7L205.1 56.5L206.7 56.3L208.3 56.2L210.0 56.1L211.6 55.9L213.2 55.8L214.9 55.6L216.5 55.5L218.1 55.4L219.8 55.3L221.4 55.1L223.0 55.0L224.7 54.9L226.3 54.8L227.9 54.7L229.6 54.6L231.2 54.5L232.8 54.4L234.5 54.3L236.1 54.2L237.7 54.1L239.4 54.1L241.0 54.0L242.7 53.9L244.3 53.8L245.9 53.8L247.6 53.7L249.2 53.6L250.8 53.5L252.5 53.5L254.1 53.4L255.7 53.4L257.4 53.3L259.0 53.2L260.6 53.2L262.3 53.1L263.9 53.1L265.5 53.0L267.2 53.0L268.8 52.9L270.4 52.9L272.1 52.9L273.7 52.8L275.3 52.8L277.0 52.7L278.6 52.7L280.2 52.7L281.9 52.6L283.5 52.6L285.1 52.6L286.8 52.5L288.4 52.5L290.0 52.5L291.7 52.4L293.3 52.4L294.9 52.4L296.6 52.4L298.2 52.4L299.8 52.3L301.5 52.3L303.1 52.3L304.7 52.3L306.4 52.3L308.0 52.2L309.6 52.2L311.3 52.2L312.9 52.2L314.6 52.2L316.2 52.2L317.8 52.2L319.5 52.1L321.1 52.1L322.7 52.1L324.4 52.1L326.0 52.1L327.6 52.1L329.3 52.1L330.9 52.1L332.5 52.1L334.2 52.1L335.8 52.1L337.4 52.1L339.1 52.1L340.7 52.1L342.3 52.1L344.0 52.1L345.6 52.1L347.2 52.1L348.9 52.1L350.5 52.1L352.1 52.1L353.8 52.1L355.4 52.1L357.0 52.1L358.7 52.1L360.3 52.1L361.9 52.1L363.6 52.1L365.2 52.1L366.8 52.1L368.5 52.1L370.1 52.1L371.7 52.2L373.4 52.2L375.0 52.2L376.6 52.2L378.3 52.2L379.9 52.2L381.5 52.2L383.2 52.3L384.8 52.3L386.5 52.3L388.1 52.3L389.7 52.3L391.4 52.4L393.0 52.4L394.6 52.4L396.3 52.4L397.9 52.5L399.5 52.5L401.2 52.5L402.8 52.6L404.4 52.6L406.1 52.6L407.7 52.7L409.3 52.7L411.0 52.7L412.6 52.8L414.2 52.8L415.9 52.8L417.5 52.9L419.1 52.9L420.8 53.0L422.4 53.0L424.0 53.1L425.7 53.1L427.3 53.2L428.9 53.2L430.6 53.3L432.2 53.4L433.8 53.4L435.5 53.5L437.1 53.5L438.7 53.6L440.4 53.7L442.0 53.8L443.6 53.8L445.3 53.9L446.9 54.0L448.5 54.1L450.2 54.2L451.8 54.2L453.4 54.3L455.1 54.4L456.7 54.5L458.4 54.6L460.0 54.7L461.6 54.8L463.3 55.0L464.9 55.1L466.5 55.2L468.2 55.3L469.8 55.4L471.4 55.6L473.1 55.7L474.7 55.8L476.3 56.0L478.0 56.1L479.6 56.3L481.2 56.5L482.9 56.6L484.5 56.8L486.1 57.0L487.8 57.1L489.4 57.3L491.0 57.5L492.7 57.7L494.3 57.9L495.9 58.1L497.6 58.3L499.2 58.5L500.8 58.8L502.5 59.0L504.1 59.2L505.7 59.5L507.4 59.7L509.0 60.0L510.6 60.3L512.3 60.5L513.9 60.8L515.5 61.1L517.2 61.4L518.8 61.7L520.4 62.0L522.1 62.3L523.7 62.7L525.3 63.0L527.0 63.4L528.6 63.7L530.3 64.1L531.9 64.4L533.5 64.8L535.2 65.2L536.8 65.6L538.4 66.0L540.1 66.5L541.7 66.9L543.3 67.3L545.0 67.8L546.6 68.2L548.2 68.7L549.9 69.2L551.5 69.7L553.1 70.2L554.8 70.7L556.4 71.2L558.0 71.8L559.7 72.3L561.3 72.9L562.9 73.4L564.6 74.0L566.2 74.6L567.8 75.2L569.5 75.8L571.1 76.4L572.7 77.0L574.4 77.7L576.0 78.3L577.6 79.0L579.3 79.6L580.9 80.3L582.5 81.0L584.2 81.7L585.8 82.4L587.4 83.1L589.1 83.9L590.7 84.6L592.3 85.4L594.0 86.1L595.6 86.9L597.2 87.6L598.9 88.4L600.5 89.2L602.2 90.0L603.8 90.8L605.4 91.6L607.1 92.5L608.7 93.3L610.3 94.1L612.0 95.0L613.6 95.8L615.2 96.7L616.9 97.5L618.5 98.4L620.1 99.3L621.8 100.2L623.4 101.0L625.0 101.9L626.7 102.8L628.3 103.7L629.9 104.6L631.6 105.5L633.2 106.4L634.8 107.3L636.5 108.2L638.1 109.1L639.7 110.0L641.4 110.9L643.0 111.9L644.6 112.8L646.3 113.7L647.9 114.6L649.5 115.5L651.2 116.4L652.8 117.3L654.4 118.2L656.1 119.0L657.7 119.9L659.3 120.8L661.0 121.7L662.6 122.5L664.2 123.4L665.9 124.2L667.5 125.1L669.1 125.9L670.8 126.7L672.4 127.6L674.1 128.4L675.7 129.1L677.3 129.9L679.0 130.7L680.6 131.4L682.2 132.2L683.9 132.9L685.5 133.6L687.1 134.2L688.8 134.9L690.4 135.5L692.0 136.2L693.7 136.7L695.3 137.3L696.9 137.9L698.6 138.4L700.2 138.9L701.8 139.3L703.5 139.7L705.1 140.1L706.7 140.5L708.4 140.8L710.0 141.1" class="s1"/><path d="M58.0 128.4L59.6 128.6L61.3 128.9L62.9 129.2L64.5 129.4L66.2 129.7L67.8 130.0L69.4 130.2L71.1 130.5L72.7 130.7L74.3 131.0L76.0 131.2L77.6 131.5L79.2 131.7L80.9 132.0L82.5 132.2L84.1 132.4L85.8 132.7L87.4 132.9L89.0 133.1L90.7 133.3L92.3 133.6L93.9 133.8L95.6 134.0L97.2 134.2L98.9 134.4L100.5 134.6L102.1 134.8L103.8 135.0L105.4 135.2L107.0 135.3L108.7 135.5L110.3 135.7L111.9 135.9L113.6 136.0L115.2 136.2L116.8 136.4L118.5 136.5L120.1 136.7L121.7 136.8L123.4 137.0L125.0 137.1L126.6 137.3L128.3 137.4L129.9 137.5L131.5 137.7L133.2 137.8L134.8 137.9L136.4 138.0L138.1 138.2L139.7 138.3L141.3 138.4L143.0 138.5L144.6 138.6L146.2 138.7L147.9 138.8L149.5 138.9L151.1 139.0L152.8 139.1L154.4 139.2L156.0 139.3L157.7 139.4L159.3 139.5L160.9 139.5L162.6 139.6L164.2 139.7L165.8 139.8L167.5 139.8L169.1 139.9L170.8 140.0L172.4 140.0L174.0 140.1L175.7 140.2L177.3 140.2L178.9 140.3L180.6 140.3L182.2 140.4L183.8 140.5L185.5 140.5L187.1 140.6L188.7 140.6L190.4 140.6L192.0 140.7L193.6 140.7L195.3 140.8L196.9 140.8L198.5 140.9L200.2 140.9L201.8 140.9L203.4 141.0L205.1 141.0L206.7 141.0L208.3 141.1L210.0 141.1L211.6 141.1L213.2 141.1L214.9 141.2L216.5 141.2L218.1 141.2L219.8 141.2L221.4 141.3L223.0 141.3L224.7 141.3L226.3 141.3L227.9 141.4L229.6 141.4L231.2 141.4L232.8 141.4L234.5 141.4L236.1 141.4L237.7 141.5L239.4 141.5L241.0 141.5L242.7 141.5L244.3 141.5L245.9 141.5L247.6 141.5L249.2 141.6L250.8 141.6L252.5 141.6L254.1 141.6L255.7 141.6L257.4 141.6L259.0 141.6L260.6 141.6L262.3 141.6L263.9 141.7L265.5 141.7L267.2 141.7L268.8 141.7L270.4 141.7L272.1 141.7L273.7 141.7L275.3 141.7L277.0 141.7L278.6 141.7L280.2 141.7L281.9 141.7L283.5 141.7L285.1 141.7L286.8 141.8L288.4 141.8L290.0 141.8L291.7 141.8L293.3 141.8L294.9 141.8L296.6 141.8L298.2 141.8L299.8 141.8L301.5 141.8L303.1 141.8L304.7 141.8L306.4 141.8L308.0 141.8L309.6 141.8L311.3 141.8L312.9 141.8L314.6 141.8L316.2 141.8L317.8 141.8L319.5 141.8L321.1 141.8L322.7 141.8L324.4 141.8L326.0 141.8L327.6 141.8L329.3 141.8L330.9 141.8L332.5 141.8L334.2 141.8L335.8 141.8L337.4 141.8L339.1 141.8L340.7 141.8L342.3 141.8L344.0 141.8L345.6 141.8L347.2 141.8L348.9 141.8L350.5 141.8L352.1 141.8L353.8 141.8L355.4 141.8L357.0 141.8L358.7 141.8L360.3 141.8L361.9 141.8L363.6 141.8L365.2 141.8L366.8 141.8L368.5 141.8L370.1 141.8L371.7 141.8L373.4 141.8L375.0 141.8L376.6 141.8L378.3 141.8L379.9 141.8L381.5 141.8L383.2 141.8L384.8 141.8L386.5 141.8L388.1 141.8L389.7 141.8L391.4 141.8L393.0 141.8L394.6 141.8L396.3 141.8L397.9 141.8L399.5 141.8L401.2 141.8L402.8 141.8L404.4 141.8L406.1 141.8L407.7 141.8L409.3 141.8L411.0 141.8L412.6 141.8L414.2 141.8L415.9 141.8L417.5 141.8L419.1 141.8L420.8 141.8L422.4 141.7L424.0 141.7L425.7 141.7L427.3 141.7L428.9 141.7L430.6 141.7L432.2 141.7L433.8 141.7L435.5 141.7L437.1 141.7L438.7 141.7L440.4 141.7L442.0 141.7L443.6 141.7L445.3 141.6L446.9 141.6L448.5 141.6L450.2 141.6L451.8 141.6L453.4 141.6L455.1 141.6L456.7 141.6L458.4 141.6L460.0 141.5L461.6 141.5L463.3 141.5L464.9 141.5L466.5 141.5L468.2 141.5L469.8 141.5L471.4 141.4L473.1 141.4L474.7 141.4L476.3 141.4L478.0 141.4L479.6 141.4L481.2 141.3L482.9 141.3L484.5 141.3L486.1 141.3L487.8 141.3L489.4 141.2L491.0 141.2L492.7 141.2L494.3 141.2L495.9 141.1L497.6 141.1L499.2 141.1L500.8 141.0L502.5 141.0L504.1 141.0L505.7 140.9L507.4 140.9L509.0 140.9L510.6 140.8L512.3 140.8L513.9 140.8L515.5 140.7L517.2 140.7L518.8 140.6L520.4 140.6L522.1 140.5L523.7 140.5L525.3 140.4L527.0 140.4L528.6 140.3L530.3 140.3L531.9 140.2L533.5 140.2L535.2 140.1L536.8 140.0L538.4 140.0L540.1 139.9L541.7 139.8L543.3 139.8L545.0 139.7L546.6 139.6L548.2 139.5L549.9 139.4L551.5 139.3L553.1 139.2L554.8 139.2L556.4 139.1L558.0 138.9L559.7 138.8L561.3 138.7L562.9 138.6L564.6 138.5L566.2 138.4L567.8 138.3L569.5 138.1L571.1 138.0L572.7 137.8L574.4 137.7L576.0 137.6L577.6 137.4L579.3 137.2L580.9 137.1L582.5 136.9L584.2 136.7L585.8 136.5L587.4 136.3L589.1 136.1L590.7 135.9L592.3 135.7L594.0 135.5L595.6 135.3L597.2 135.0L598.9 134.8L600.5 134.5L602.2 134.2L603.8 134.0L605.4 133.7L607.1 133.4L608.7 133.1L610.3 132.8L612.0 132.4L613.6 132.1L615.2 131.7L616.9 131.3L618.5 131.0L620.1 130.6L621.8 130.1L623.4 129.7L625.0 129.3L626.7 128.8L628.3 128.3L629.9 127.8L631.6 127.3L633.2 126.8L634.8 126.2L636.5 125.6L638.1 125.0L639.7 124.4L641.4 123.7L643.0 123.1L644.6 122.4L646.3 121.6L647.9 120.9L649.5 120.1L651.2 119.3L652.8 118.4L654.4 117.5L656.1 116.6L657.7 115.7L659.3 114.7L661.0 113.6L662.6 112.5L664.2 111.4L665.9 110.3L667.5 109.0L669.1 107.8L670.8 106.5L672.4 105.1L674.1 103.7L675.7 102.2L677.3 100.6L679.0 99.0L680.6 97.4L682.2 95.6L683.9 93.8L685.5 92.0L687.1 90.0L688.8 88.0L690.4 85.9L692.0 83.8L693.7 81.6L695.3 79.3L696.9 77.0L698.6 74.6L700.2 72.2L701.8 69.8L703.5 67.4L705.1 65.0L706.7 62.7L708.4 60.5L710.0 58.4" class="s2"/><text x="361.8" y="78.0" class="t b g" text-anchor="middle" >右（+50 %）: 大きくなる</text><text x="361.8" y="166.0" class="t b" text-anchor="middle" style="fill:var(--blue)">左（−50 %）: 小さくなる</text><text x="58.0" y="14.0" class="t b" text-anchor="start" >← 低い音</text><text x="710.0" y="14.0" class="t b" text-anchor="end" >高い音 →</text></svg></div>
+
+<p class="cap">8 本すべて中央のまま、<strong>feedback</strong> だけを動かしたときの音量の変化。実際のモジュールで測定。</p>
+<p>響かせたいときは<strong>右</strong>を使います。左へ動かすと、戻った音が元の音を打ち消し、音が細く小さくなります。最初は右だけで十分です。</p>
+<h3 id="eq8">EQ8 との使い分け<a class="headerlink" href="#eq8" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>使うモジュール</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>音を整える。こもりを取る</td>
+<td><a href="../eq8/">EQ8</a></td>
+</tr>
+<tr>
+<td>響きを足す。ハウリングのような音を作る</td>
+<td><strong>Feedback EQ8</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>feedback</strong> が中央なら、EQ8 と同じ効き方です。</p>
+<h2 id="_3">つまみ<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>名前</th>
+<th>働き</th>
+<th>範囲（初期値）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k" data-k="A">A</span></td>
+<td><strong>12kHz</strong>〜<strong>60Hz</strong></td>
+<td>右で大きく、左で小さくする。上げた音域が響く</td>
+<td>−12〜+12 dB（0 dB）</td>
+</tr>
+<tr>
+<td><span class="k" data-k="B">B</span></td>
+<td><strong>feedback</strong></td>
+<td>出た音を戻す量。パネルの −1 と 1 は、−95 % と +95 % のこと。今の値はマウスを載せると出る。光は出力の音量</td>
+<td>−95〜+95 %<br>（0 %）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">設定例<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<div class="recipes">
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Feedback EQ8: drone"><image href="../../assets/shots/feedback-eq8-drone.webp?v=67a78b3c" x="0.0" y="0.0" width="120.0" height="380"/><rect class="ring" x="17.0" y="191.8" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="277.5" width="85.1" height="12.0" rx="5"/></svg></div>
+<div>
+<h3 id="_5">鳴り続けるドローン<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>短い音を 1 つ入れると、310 Hz あたりの音が鳴り続けます。後ろの <abbr title="信号で操作できる音量つまみ">VCA</abbr> やミキサーの音量で出し入れします。</p>
+<p class="set"><span class="chip"><b>310Hz</b> 6.00 dB</span><span class="chip"><b>feedback</b> 55.0 %</span></p>
+<p>ほかのスライダーを少しずつ動かすと、音色が変わります。止めるには <strong>feedback</strong> を中央へ。</p>
+</div>
+</div>
+<div class="recipe">
+<div class="shotw"><svg class="shot" style="--w:126px" viewBox="0 0 120.0 380" role="img" aria-label="Feedback EQ8: thin"><image href="../../assets/shots/feedback-eq8-thin.webp?v=cb4feab5" x="0.0" y="0.0" width="120.0" height="380"/><rect class="ring" x="17.0" y="103.3" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="250.9" width="85.1" height="12.0" rx="5"/><rect class="ring" x="17.0" y="277.5" width="85.1" height="12.0" rx="5"/></svg></div>
+<div>
+<h3 id="_6">細く乾いた音<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><strong>feedback</strong> を左に使った例。鳴り続けることはなく、低音が引っ込みます。重ねすぎて濁ったシンセに。</p>
+<p class="set"><span class="chip"><b>3kHz</b> 4.00 dB</span><span class="chip"><b>60Hz</b> -6.00 dB</span><span class="chip"><b>feedback</b> -57.0 %</span></p>
+</div>
+</div>
+</div>
+<h2 id="_7">端子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>名前</th>
+<th>信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="k n" data-k="1">1</span></td>
+<td><strong>inL / inR</strong></td>
+<td>オーディオ入力。片方だけつなぐと左右両方に入る</td>
+</tr>
+<tr>
+<td><span class="k n" data-k="2">2</span></td>
+<td><strong>outL / outR</strong></td>
+<td>オーディオ出力。大きな音が出ることがある</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">右クリックメニュー<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>働き</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reset All</strong></td>
+<td>8 本のスライダーと <strong>feedback</strong> をすべて中央に戻す。音が暴れたときに</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_9">困ったとき<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>音が止まらない</strong> — <strong>feedback</strong> をダブルクリックして中央に戻します。入力の音を止めても、鳴り続ける音は止まりません。</li>
+<li><strong>響かない・鳴り続けない</strong> — スライダーを 1 本 +6 dB 以上に上げ、<strong>feedback</strong> を右へ動かします。きっかけになる音も必要です。入力に何もつながないと音は出ません。</li>
+<li><strong>少し動かしただけで鳴り続ける</strong> — 右クリックで数値を直接入れます。スライダーを +3 dB くらいまで下げるのも有効です。</li>
+<li><strong>音が変に小さい、割れる</strong> — <strong>feedback</strong> を左へ大きく動かして <strong>12kHz</strong> を上げると、耳に聞こえない高い音が鳴ることがあります。<strong>12kHz</strong> を中央以下にしてください。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../eq8/" class="md-footer__link md-footer__link--prev" aria-label="前: EQ8">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                EQ8
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../vowel-space/" class="md-footer__link md-footer__link--next" aria-label="次: Vowel Space">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                Vowel Space
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "navigation.footer", "search.highlight", "toc.follow", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/manual.js"></script>
+      
+    
+  </body>
+</html>
