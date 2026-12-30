@@ -300,6 +300,7 @@ def on_post_build(config, **_):
     """旧 URL（<slug>/manual/ と <slug>/manual_jp/）から新しいページへ転送する。"""
     for f in os.listdir(os.path.join(ROOT, "data/modules")):
         slug = f[:-4]
+        if not os.path.exists(os.path.join(config["site_dir"], slug, "index.html")): continue  # 公開しないモジュール
         for old, new in (("manual", "../"), ("manual_jp", f"../../ja/{slug}/")):
             d = os.path.join(config["site_dir"], slug, old); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(

@@ -6,7 +6,6 @@
 
 - **[Loop](loop/index.md)**: Stereo tape looper. Press the red key to record, press again to loop, hold to erase. Overdub, freeze, undo, forward / reverse speed, and loops saved with the patch.
 - **[Hive](hive/index.md)**: Slowly shifting spectral filter with a built-in drone. Plug in your own audio to filter it instead.
-- **[Glitch Osc](glitch-osc/index.md)**: Stereo polyphonic oscillator made of two loops that bend each other's pitch.
 - **[Forbidden Boids](forbidden-boids/index.md)**: Noise source and spectral filter where a flock of birds decides which pitches you hear.
 - **[Refractor](refractor/index.md)**: Reverb whose sound changes each time it goes around, with six modes, freeze, and eight presets.
 - **[Codec Decay](codec-decay/index.md)**: Breaks sound the way low-bitrate audio does, with dropouts, a decaying tail, and freeze.

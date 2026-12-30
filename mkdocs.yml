@@ -41,9 +41,12 @@ extra_javascript:
 hooks:
   - hooks/manual.py
 
-# 開発者向けメモ。内容は本体リポジトリの docs/technical/ にあるため公開しない
+# delay の開発者向けメモは、本体リポジトリの docs/technical/ にあるため公開しない
+# Glitch Osc はリリースしないので公開しない。戻すときは、ここを消して nav と data/gallery.yml に足す
 exclude_docs: |
   delay/SIGNAL_PROCESSING.md
+  /glitch-osc/
+  /assets/shots/glitch-osc-*
 
 plugins:
   - search
@@ -98,7 +101,6 @@ nav:
       - Rain: rain/index.md
       - Gurgling: gurgling/index.md
       - Hive: hive/index.md
-      - Glitch Osc: glitch-osc/index.md
       - Forbidden Boids: forbidden-boids/index.md
   - Sequencer:
       - Seq8: seq8/index.md

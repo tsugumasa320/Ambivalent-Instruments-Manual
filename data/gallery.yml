@@ -10,7 +10,7 @@
   modules: [lowsn, cheby, modulo, codec-decay]
 - id: sound-sources
   title: {en: "Sound sources", ja: "音源"}
-  modules: [xfmn01, noise-err, crackl, rain, gurgling, hive, glitch-osc, forbidden-boids]
+  modules: [xfmn01, noise-err, crackl, rain, gurgling, hive, forbidden-boids]
 - id: sequencer
   title: {en: "Sequencer", ja: "シーケンサー"}
   modules: [seq8]
